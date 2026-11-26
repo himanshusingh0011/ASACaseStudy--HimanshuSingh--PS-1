@@ -1,0 +1,6 @@
+# Test-data generation
+reportlab>=4.2
+pymupdf>=1.24
+pillow>=10.4
+numpy>=2.0
+pyyaml>=6.0

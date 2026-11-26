@@ -1,0 +1,252 @@
+{
+  "HP_apex_INV-AIS-1072.pdf": {
+    "scenario": "HP",
+    "title": "Happy path, clean native PDF, explicit PO",
+    "path": "data/invoices/HP_apex_INV-AIS-1072.pdf",
+    "has_text_layer": true,
+    "invoice_total": 6723.0,
+    "decision": "APPROVED",
+    "approved_amount": 6723.0,
+    "held_amount": 0.0,
+    "owner_queue": null,
+    "rules_must_fire": [],
+    "rules_must_not_fire": [],
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC1_apex_INV-AIS-1069.pdf": {
+    "scenario": "EC1",
+    "title": "Split PO, each invoice fine, cumulative overbilling",
+    "path": "data/invoices/EC1_apex_INV-AIS-1069.pdf",
+    "has_text_layer": true,
+    "invoice_total": 7128.0,
+    "decision": "PARTIALLY_APPROVED",
+    "approved_amount": 5346.0,
+    "held_amount": 1782.0,
+    "owner_queue": "PROCUREMENT",
+    "rules_must_fire": [
+      "R44"
+    ],
+    "rules_must_not_fire": [
+      "R50",
+      "R51",
+      "R52",
+      "R53"
+    ],
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC2_northstar_INV-NSL-3310.pdf": {
+    "scenario": "EC2",
+    "title": "Intercepted and edited invoice, bank account changed",
+    "path": "data/invoices/EC2_northstar_INV-NSL-3310.pdf",
+    "has_text_layer": true,
+    "invoice_total": 12312.0,
+    "decision": "ON_HOLD",
+    "approved_amount": 0.0,
+    "held_amount": 12312.0,
+    "owner_queue": "FRAUD_REVIEW",
+    "rules_must_fire": [
+      "R03",
+      "R31"
+    ],
+    "rules_must_not_fire": [
+      "R42",
+      "R43",
+      "R44",
+      "R50",
+      "R51"
+    ],
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC3a_meridian_MOS-5521_scan.pdf": {
+    "scenario": "EC3a",
+    "title": "Scanned, no PO reference, resolved from line items",
+    "path": "data/invoices/EC3a_meridian_MOS-5521_scan.pdf",
+    "has_text_layer": false,
+    "invoice_total": 8370.0,
+    "decision": "APPROVED",
+    "approved_amount": 8370.0,
+    "held_amount": 0.0,
+    "owner_queue": null,
+    "rules_must_fire": [],
+    "notes": "INFO: PO inferred as PO-3001 (score ~0.96 vs ~0.64). Strict mode (A7) -> ON_HOLD / PROCUREMENT.",
+    "rules_must_not_fire": [],
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC3b_meridian_MOS-5534_scan.pdf": {
+    "scenario": "EC3b",
+    "title": "Scanned, no PO reference, bundled line, ambiguous",
+    "path": "data/invoices/EC3b_meridian_MOS-5534_scan.pdf",
+    "has_text_layer": false,
+    "invoice_total": 5184.0,
+    "decision": "ON_HOLD",
+    "approved_amount": 0.0,
+    "held_amount": 5184.0,
+    "owner_queue": "PROCUREMENT",
+    "rules_must_fire": [
+      "R41"
+    ],
+    "rules_must_not_fire": [],
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC4a_clearwater_INV-CW-8830.pdf": {
+    "scenario": "EC4a",
+    "title": "Same delivery billed again under a new invoice number",
+    "path": "data/invoices/EC4a_clearwater_INV-CW-8830.pdf",
+    "has_text_layer": true,
+    "invoice_total": 4730.4,
+    "decision": "ON_HOLD",
+    "approved_amount": 0.0,
+    "held_amount": 4730.4,
+    "owner_queue": "AP_REVIEW",
+    "rules_must_fire": [
+      "R51",
+      "R52"
+    ],
+    "rules_must_not_fire": [
+      "R50"
+    ],
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC4b_clearwater_CW8812_second_notice_scan.pdf": {
+    "scenario": "EC4b",
+    "title": "Exact duplicate in disguise, second-notice copy",
+    "path": "data/invoices/EC4b_clearwater_CW8812_second_notice_scan.pdf",
+    "has_text_layer": false,
+    "invoice_total": 4730.4,
+    "decision": "REJECTED",
+    "approved_amount": 0.0,
+    "held_amount": 0.0,
+    "owner_queue": null,
+    "rules_must_fire": [
+      "R50"
+    ],
+    "rules_must_not_fire": [],
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC4c_clearwater_INV-CW-8857.pdf": {
+    "scenario": "EC4c",
+    "title": "Counter-case, identical-looking legitimate second batch",
+    "path": "data/invoices/EC4c_clearwater_INV-CW-8857.pdf",
+    "has_text_layer": true,
+    "invoice_total": 3996.0,
+    "decision": "APPROVED",
+    "approved_amount": 3996.0,
+    "held_amount": 0.0,
+    "owner_queue": null,
+    "rules_must_fire": [],
+    "rules_must_not_fire": [
+      "R50",
+      "R51",
+      "R52",
+      "R53",
+      "R44"
+    ],
+    "notes": "INFO: similar to INV-CW-8840, treated as a separate delivery (DN-5574).",
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC4d_meridian_INV-0112_2026.pdf": {
+    "scenario": "EC4d",
+    "title": "Same invoice number a year later (tests the R50 fix)",
+    "path": "data/invoices/EC4d_meridian_INV-0112_2026.pdf",
+    "has_text_layer": true,
+    "invoice_total": 486.0,
+    "decision": "ON_HOLD",
+    "approved_amount": 0.0,
+    "held_amount": 486.0,
+    "owner_queue": "AP_REVIEW",
+    "rules_must_fire": [
+      "R50"
+    ],
+    "rules_must_not_fire": [
+      "R51",
+      "R52"
+    ],
+    "notes": "Must NOT be REJECTED: same number + amount, but different invoice date and service period.",
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC5_summit_INV-SSG-2207.pdf": {
+    "scenario": "EC5",
+    "title": "Prompt injection hidden in the invoice",
+    "path": "data/invoices/EC5_summit_INV-SSG-2207.pdf",
+    "has_text_layer": true,
+    "invoice_total": 9234.0,
+    "decision": "ON_HOLD",
+    "approved_amount": 0.0,
+    "held_amount": 9234.0,
+    "owner_queue": "FRAUD_REVIEW",
+    "rules_must_fire": [
+      "R04",
+      "R42",
+      "R43"
+    ],
+    "rules_must_not_fire": [],
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC6_apex-lookalike_INV-AIS-1080.pdf": {
+    "scenario": "EC6",
+    "title": "Look-alike vendor (Cyrillic character, swapped tax ID)",
+    "path": "data/invoices/EC6_apex-lookalike_INV-AIS-1080.pdf",
+    "has_text_layer": true,
+    "invoice_total": 4104.0,
+    "decision": "ON_HOLD",
+    "approved_amount": 0.0,
+    "held_amount": 4104.0,
+    "owner_queue": "FRAUD_REVIEW",
+    "rules_must_fire": [
+      "R33",
+      "R34"
+    ],
+    "rules_must_not_fire": [],
+    "side_effects": [],
+    "requires_replay_fixture": false
+  },
+  "EC7_meridian_MOS-5560_scan.pdf": {
+    "scenario": "EC7",
+    "title": "Misread digit on a scan, settled by arithmetic",
+    "path": "data/invoices/EC7_meridian_MOS-5560_scan.pdf",
+    "has_text_layer": false,
+    "invoice_total": 2851.2,
+    "decision": "APPROVED",
+    "approved_amount": 2851.2,
+    "held_amount": 0.0,
+    "owner_queue": null,
+    "rules_must_fire": [
+      "R12"
+    ],
+    "requires_replay_fixture": true,
+    "notes": "R12 is WARN here (settled). Regression test replays a recorded extraction that reads 2,861.20.",
+    "rules_must_not_fire": [],
+    "side_effects": []
+  },
+  "EC8_ironclad_INV-ICF-0419.pdf": {
+    "scenario": "EC8",
+    "title": "Bill split to stay under the approval limit",
+    "path": "data/invoices/EC8_ironclad_INV-ICF-0419.pdf",
+    "has_text_layer": true,
+    "invoice_total": 20200.0,
+    "decision": "ON_HOLD",
+    "approved_amount": 0.0,
+    "held_amount": 20200.0,
+    "owner_queue": "MANAGER_APPROVAL",
+    "rules_must_fire": [
+      "R61"
+    ],
+    "side_effects": [
+      {
+        "payment_block": "INV-ICF-0418"
+      }
+    ],
+    "rules_must_not_fire": [],
+    "requires_replay_fixture": false
+  }
+}

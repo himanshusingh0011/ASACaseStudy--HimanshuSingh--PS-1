@@ -1,0 +1,8 @@
+vendor_id,legal_name,aliases,tax_id,bank_name,bank_account,bank_routing,phone,email,address,country,status,payment_terms_days
+V001,Apex Industrial Supply LLC,Apex Industrial Supply|Apex Industrial,84-1234567,First Lakeshore Bank,000111227730,071000013,+1 312 555 0141,ar@apex-industrial.example,"1180 W Fulton St, Chicago, IL 60607",US,active,30
+V002,Northstar Freight Inc.,Northstar Freight,36-7654321,Prairie State Bank,000222337730,071000039,+1 773 555 0188,billing@northstar-freight.example,"4400 S Pulaski Rd, Chicago, IL 60632",US,active,30
+V003,Meridian Office Solutions Co.,Meridian Office Solutions|Meridian Office,27-1928374,Hudson Commerce Bank,000333448812,021000021,+1 646 555 0110,ar@meridian-office.example,"220 W 36th St, New York, NY 10018",US,active,30
+V004,Clearwater Packaging Co.,Clearwater Packaging,45-5647382,Bayside Savings Bank,000444559901,121000248,+1 415 555 0177,invoices@clearwater-pack.example,"77 Harbor Way, Oakland, CA 94607",US,active,30
+V005,Brightwave IT Services LLC,Brightwave IT,91-3344556,Cascade National Bank,000555660012,026009593,+1 206 555 0123,billing@brightwave-it.example,"1500 4th Ave, Seattle, WA 98101",US,inactive,30
+V006,Summit Safety Gear Inc.,Summit Safety Gear|Summit Safety,52-8899001,Harborview Trust,000666771234,011000138,+1 617 555 0150,ar@summit-safety.example,"9 Summer St, Boston, MA 02110",US,active,30
+V007,Ironclad Facility Services LLC,Ironclad Facility Services|Ironclad Facilities,33-4455667,Northwoods Bank,000777882345,091000019,+1 612 555 0166,accounts@ironclad-fs.example,"600 Hennepin Ave, Minneapolis, MN 55403",US,active,15

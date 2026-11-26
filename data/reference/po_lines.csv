@@ -1,0 +1,22 @@
+po_number,line_no,sku,description,qty,unit_price,line_value
+PO-1001,1,SB-200,Steel mounting bracket,600,20.00,12000.00
+PO-1001,2,BK-M8,M8 bolt kit,1000,6.50,6500.00
+PO-1002,1,HH-12,Hydraulic hose assembly,120,42.50,5100.00
+PO-1002,2,QC-3,Quick coupler,60,18.75,1125.00
+PO-1003,1,GL-N,"Nitrile gloves, box of 100",400,9.50,3800.00
+PO-2001,1,FTL-CHI-DAL,Full truckload Chicago to Dallas,4,2850.00,11400.00
+PO-2001,2,FUEL,Fuel surcharge,1,912.00,912.00
+PO-3001,1,CH-ERG,"Ergonomic office chair, mesh",25,310.00,7750.00
+PO-3002,1,DK-STD,Electric standing desk,10,775.00,7750.00
+PO-3003,1,MA-2,Dual monitor arm,50,96.00,4800.00
+PO-3004,1,KT-1,Under-desk keyboard tray,60,80.00,4800.00
+PO-3005,1,WB-6,Whiteboard 6 ft,12,185.00,2220.00
+PO-3005,2,MK-12,Marker set,30,14.00,420.00
+PO-3006,1,CPL-1,"Copier lease, monthly",24,450.00,10800.00
+PO-4001,1,CB-18,Corrugated box 18 in,2000,1.85,3700.00
+PO-4001,2,PT-48,Packing tape 48mm,200,3.40,680.00
+PO-4002,1,CB-18,Corrugated box 18 in,6000,1.85,11100.00
+PO-5001,1,SG-HV,Hi-vis safety vest,300,12.00,3600.00
+PO-5001,2,SG-HH,Hard hat,150,28.00,4200.00
+PO-6001,1,HVAC-P1,"HVAC overhaul, Plant 2, phase 1",1,19800.00,19800.00
+PO-6002,1,HVAC-P2,"HVAC overhaul, Plant 2, phase 2",1,20200.00,20200.00

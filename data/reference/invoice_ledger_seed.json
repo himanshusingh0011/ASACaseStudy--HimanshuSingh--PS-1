@@ -1,0 +1,197 @@
+[
+  {
+    "run_id": "seed_01",
+    "invoice_no": "INV-AIS-1041",
+    "vendor_id": "V001",
+    "po_number": "PO-1001",
+    "invoice_date": "2026-10-08",
+    "due_date": "2026-11-07",
+    "delivery_ref": "DN-AIS-7701",
+    "delivery_date": "2026-10-06",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SB-200",
+        "description": "Steel mounting bracket",
+        "qty": 250,
+        "unit_price": 20.0,
+        "amount": 5000.0
+      },
+      {
+        "sku": "BK-M8",
+        "description": "M8 bolt kit",
+        "qty": 400,
+        "unit_price": 6.5,
+        "amount": 2600.0
+      }
+    ],
+    "subtotal": 7600.0,
+    "tax_rate": 0.08,
+    "tax": 608.0,
+    "total": 8208.0,
+    "decision": "APPROVED",
+    "approved_amount": 8208.0,
+    "paid_date": "2026-11-07",
+    "source_file": "data/invoices/history/INV-AIS-1041.pdf"
+  },
+  {
+    "run_id": "seed_02",
+    "invoice_no": "INV-AIS-1057",
+    "vendor_id": "V001",
+    "po_number": "PO-1001",
+    "invoice_date": "2026-10-29",
+    "due_date": "2026-11-28",
+    "delivery_ref": "DN-AIS-7745",
+    "delivery_date": "2026-10-27",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SB-200",
+        "description": "Steel mounting bracket",
+        "qty": 200,
+        "unit_price": 20.0,
+        "amount": 4000.0
+      },
+      {
+        "sku": "BK-M8",
+        "description": "M8 bolt kit",
+        "qty": 300,
+        "unit_price": 6.5,
+        "amount": 1950.0
+      }
+    ],
+    "subtotal": 5950.0,
+    "tax_rate": 0.08,
+    "tax": 476.0,
+    "total": 6426.0,
+    "decision": "APPROVED",
+    "approved_amount": 6426.0,
+    "paid_date": null,
+    "source_file": "data/invoices/history/INV-AIS-1057.pdf"
+  },
+  {
+    "run_id": "seed_03",
+    "invoice_no": "INV-CW-8812",
+    "vendor_id": "V004",
+    "po_number": "PO-4001",
+    "invoice_date": "2026-10-03",
+    "due_date": "2026-11-02",
+    "delivery_ref": "DN-5531",
+    "delivery_date": "2026-10-02",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "CB-18",
+        "description": "Corrugated box 18 in",
+        "qty": 2000,
+        "unit_price": 1.85,
+        "amount": 3700.0
+      },
+      {
+        "sku": "PT-48",
+        "description": "Packing tape 48mm",
+        "qty": 200,
+        "unit_price": 3.4,
+        "amount": 680.0
+      }
+    ],
+    "subtotal": 4380.0,
+    "tax_rate": 0.08,
+    "tax": 350.4,
+    "total": 4730.4,
+    "decision": "APPROVED",
+    "approved_amount": 4730.4,
+    "paid_date": "2026-10-28",
+    "source_file": "data/invoices/history/INV-CW-8812.pdf"
+  },
+  {
+    "run_id": "seed_04",
+    "invoice_no": "INV-CW-8840",
+    "vendor_id": "V004",
+    "po_number": "PO-4002",
+    "invoice_date": "2026-11-02",
+    "due_date": "2026-12-02",
+    "delivery_ref": "DN-5560",
+    "delivery_date": "2026-10-31",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "CB-18",
+        "description": "Corrugated box 18 in",
+        "qty": 2000,
+        "unit_price": 1.85,
+        "amount": 3700.0
+      }
+    ],
+    "subtotal": 3700.0,
+    "tax_rate": 0.08,
+    "tax": 296.0,
+    "total": 3996.0,
+    "decision": "APPROVED",
+    "approved_amount": 3996.0,
+    "paid_date": null,
+    "source_file": "data/invoices/history/INV-CW-8840.pdf"
+  },
+  {
+    "run_id": "seed_05",
+    "invoice_no": "INV-0112",
+    "vendor_id": "V003",
+    "po_number": "PO-3006",
+    "invoice_date": "2025-11-03",
+    "due_date": "2025-12-03",
+    "delivery_ref": null,
+    "delivery_date": null,
+    "service_period": "November 2025",
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "CPL-1",
+        "description": "Copier lease, monthly",
+        "qty": 1,
+        "unit_price": 450.0,
+        "amount": 450.0
+      }
+    ],
+    "subtotal": 450.0,
+    "tax_rate": 0.08,
+    "tax": 36.0,
+    "total": 486.0,
+    "decision": "APPROVED",
+    "approved_amount": 486.0,
+    "paid_date": "2025-11-28",
+    "source_file": "data/invoices/history/INV-0112.pdf"
+  },
+  {
+    "run_id": "seed_06",
+    "invoice_no": "INV-ICF-0418",
+    "vendor_id": "V007",
+    "po_number": "PO-6001",
+    "invoice_date": "2026-11-24",
+    "due_date": "2026-12-09",
+    "delivery_ref": "SVC-2231",
+    "delivery_date": null,
+    "service_period": "Phase 1: 2026-11-11 to 2026-11-20",
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "HVAC-P1",
+        "description": "HVAC overhaul, Plant 2, phase 1",
+        "qty": 1,
+        "unit_price": 19800.0,
+        "amount": 19800.0
+      }
+    ],
+    "subtotal": 19800.0,
+    "tax_rate": 0.0,
+    "tax": 0.0,
+    "total": 19800.0,
+    "decision": "APPROVED",
+    "approved_amount": 19800.0,
+    "paid_date": null,
+    "source_file": "data/invoices/history/INV-ICF-0418.pdf"
+  }
+]
