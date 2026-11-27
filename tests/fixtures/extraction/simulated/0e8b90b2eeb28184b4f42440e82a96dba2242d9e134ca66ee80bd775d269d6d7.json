@@ -1,0 +1,126 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "INV-0112.pdf",
+  "scenario": "INV-0112",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Meridian Office Solutions Co.",
+      "confidence": 0.97,
+      "source_text": "Meridian Office Solutions Co."
+    },
+    "vendor_address": {
+      "value": "220 W 36th St, New York, NY 10018",
+      "confidence": 0.97,
+      "source_text": "220 W 36th St, New York, NY 10018"
+    },
+    "vendor_tax_id": {
+      "value": "27-1928374",
+      "confidence": 0.97,
+      "source_text": "27-1928374"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.97,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-0112",
+      "confidence": 0.97,
+      "source_text": "INV-0112"
+    },
+    "invoice_date": {
+      "value": "2025-11-03",
+      "confidence": 0.97,
+      "source_text": "3 November 2025"
+    },
+    "due_date": {
+      "value": "2025-12-03",
+      "confidence": 0.97,
+      "source_text": "3 December 2025"
+    },
+    "po_reference": {
+      "value": "PO-3006",
+      "confidence": 0.97,
+      "source_text": "PO-3006"
+    },
+    "delivery_reference": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "delivery_date": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "service_period": {
+      "value": "November 2025",
+      "confidence": 0.97,
+      "source_text": "November 2025"
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "CPL-1",
+        "description": "Copier lease, monthly",
+        "quantity": 1.0,
+        "unit_price": 450.0,
+        "amount": 450.0,
+        "confidence": 0.97,
+        "source_text": "Copier lease, monthly (CPL-1)  1  $450.00  $450.00"
+      }
+    ],
+    "subtotal": {
+      "value": 450.0,
+      "confidence": 0.97,
+      "source_text": "$450.00"
+    },
+    "tax_amount": {
+      "value": 36.0,
+      "confidence": 0.97,
+      "source_text": "$36.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 0.97,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 486.0,
+      "confidence": 0.97,
+      "source_text": "$486.00"
+    },
+    "bank_name": {
+      "value": "Hudson Commerce Bank",
+      "confidence": 0.97,
+      "source_text": "Hudson Commerce Bank"
+    },
+    "bank_account": {
+      "value": "000333448812",
+      "confidence": 0.97,
+      "source_text": "000333448812"
+    },
+    "bank_routing": {
+      "value": "021000021",
+      "confidence": 0.97,
+      "source_text": "021000021"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

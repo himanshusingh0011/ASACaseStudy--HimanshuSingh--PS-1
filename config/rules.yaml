@@ -1,0 +1,20 @@
+# Rule thresholds. Every run records this version, so a decision can be replayed
+# against the exact rules that produced it.
+version: "2026.11.27-1"
+
+ingest:                      # S1
+  max_upload_mb: 10
+  max_pages: 20
+  native_min_chars: 40       # a page with fewer visible characters is treated as scanned
+
+integrity:                   # S2
+  micro_text_pt: 2.0         # text smaller than this is not readable by a person
+  min_colour_distance: 0.12  # RGB distance (0-1.73) between text and its background
+  min_opacity: 0.1
+  covered_ratio: 0.8         # share of a text box hidden under a later opaque shape
+  editor_producers: [QuickEdit, PDFelement, Sejda, Smallpdf, iLovePDF, PDF-XChange, Foxit PhantomPDF, PDF Candy]
+
+extraction:                  # S3
+  render_dpi: 150
+  jpeg_quality: 80
+  timeout_s: 60

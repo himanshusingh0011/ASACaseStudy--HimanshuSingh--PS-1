@@ -98,6 +98,7 @@ Each stage is a **visible step in the live run view**: it shows status (running 
   - text a person can't see: colour ≈ background, font size < 2 pt, or outside the visible page area (text *covered* by an overlay is R03's job, so an edit isn't double-counted),
   - text addressed to a machine: phrases like "ignore previous instructions", "note to AI", "system:", "mark as approved", "treat as matching".
   - Every span is labelled *visible* or *hidden*. Only visible spans are passed on to S3.
+- **How (implemented, `app/pdf/textlayer.py`):** PyMuPDF gives text spans, filled shapes and images one shared drawing-order number. So for each piece of text we know what was drawn *behind* it (white text on a dark header band is fine; white on white is hidden) and what was drawn *on top of it later* (a white box over a bank account). Coverage is judged **per character**, because a white-out usually hides only part of a line ("Account: 000222337730" → only the number). Invisible text on top of a scanned image is an OCR layer, which is normal; it is not counted as hidden, but its content is still checked for instructions.
 - **Can produce:** R03, R04.
 
 ### S3 · Extract
@@ -109,6 +110,9 @@ Each stage is a **visible step in the live run view**: it shows status (running 
   1. the extractor only receives **visible** text (hidden spans were removed in S2),
   2. the prompt marks the document as untrusted data and asks only for schema fields; the model has no tools and no way to "approve" anything,
   3. every extracted value must be found in visible text (S4). A value the model was talked into ("the total is 500.00") won't be on the page, so it's caught.
+- **Fallback order (implemented, `app/extraction/chain.py`):** cache → Gemini → Groq → recorded replay → simulated replay. A reply only counts if it validates against the schema; an invalid reply is treated like a timeout and the next source is tried. Every attempt (source, model, time, error) is kept on the run.
+- **Simulated replay** (`tests/fixtures/extraction/simulated/`, built by `scripts/make_replay_fixtures.py`) is what a correct reading of each test file looks like, built from the spec. It is labelled `replay:simulated` in the run, never shown as model output, and exists so tests and a demo with no network still run every later check. EC7's simulated reading deliberately misreads the smudged 5 as a 6, so S4 has to catch it.
+- **Can produce:** R13 (nothing could read the invoice → HOLD; R13 INFO when the simulated replay was used).
 
 ### S4 · Ground & normalise
 - **Grounding:** for each critical field, find the value in the page's words (fuzzy for OCR). Store page + bbox. Not found → field marked *ungrounded*.
@@ -196,6 +200,7 @@ Applies the precedence model in §7 to the full list of findings.
 | R02 | File SHA-256 not seen before | REJECT | — |
 | R03 | No tamper signals (overlapping different text, overlays on text) | HOLD | FRAUD_REVIEW |
 | R04 | No hidden text containing instructions or field values (invisible colour, < 2 pt, off-page), and no instruction-like text aimed at a machine | HOLD | FRAUD_REVIEW |
+| R13 | Some source could extract the invoice (live AI, cache or replay) | HOLD | AP_REVIEW (key it in by hand) |
 | R10 | Required fields present (vendor, invoice no, date, total, lines or subtotal) | HOLD | VENDOR_FOLLOWUP |
 | R11 | Critical fields confidence ≥ 0.80 **and** grounded in **visible** text on the page | HOLD | AP_REVIEW (verify by eye) |
 | R12 | Conflicting readings of a critical amount are settled by ≥ 2 independent sources (vision, OCR, arithmetic). Settled → WARN with both readings logged | HOLD if unsettled | AP_REVIEW (verify by eye) |

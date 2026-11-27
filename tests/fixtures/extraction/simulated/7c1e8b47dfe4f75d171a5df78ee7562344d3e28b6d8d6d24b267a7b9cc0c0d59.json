@@ -1,0 +1,135 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "EC1_apex_INV-AIS-1069.pdf",
+  "scenario": "EC1",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Apex Industrial Supply LLC",
+      "confidence": 0.97,
+      "source_text": "Apex Industrial Supply LLC"
+    },
+    "vendor_address": {
+      "value": "1180 W Fulton St, Chicago, IL 60607",
+      "confidence": 0.97,
+      "source_text": "1180 W Fulton St, Chicago, IL 60607"
+    },
+    "vendor_tax_id": {
+      "value": "84-1234567",
+      "confidence": 0.97,
+      "source_text": "84-1234567"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.97,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-AIS-1069",
+      "confidence": 0.97,
+      "source_text": "INV-AIS-1069"
+    },
+    "invoice_date": {
+      "value": "2026-11-19",
+      "confidence": 0.97,
+      "source_text": "2026-11-19"
+    },
+    "due_date": {
+      "value": "2026-12-19",
+      "confidence": 0.97,
+      "source_text": "2026-12-19"
+    },
+    "po_reference": {
+      "value": "PO-1001",
+      "confidence": 0.97,
+      "source_text": "PO-1001"
+    },
+    "delivery_reference": {
+      "value": "DN-AIS-7790",
+      "confidence": 0.97,
+      "source_text": "DN-AIS-7790"
+    },
+    "delivery_date": {
+      "value": "2026-11-18",
+      "confidence": 0.97,
+      "source_text": "2026-11-18"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "SB-200",
+        "description": "Steel mounting bracket",
+        "quantity": 200.0,
+        "unit_price": 20.0,
+        "amount": 4000.0,
+        "confidence": 0.97,
+        "source_text": "Steel mounting bracket (SB-200)  200  $20.00  $4,000.00"
+      },
+      {
+        "sku": "BK-M8",
+        "description": "M8 bolt kit",
+        "quantity": 400.0,
+        "unit_price": 6.5,
+        "amount": 2600.0,
+        "confidence": 0.97,
+        "source_text": "M8 bolt kit (BK-M8)  400  $6.50  $2,600.00"
+      }
+    ],
+    "subtotal": {
+      "value": 6600.0,
+      "confidence": 0.97,
+      "source_text": "$6,600.00"
+    },
+    "tax_amount": {
+      "value": 528.0,
+      "confidence": 0.97,
+      "source_text": "$528.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 0.97,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 7128.0,
+      "confidence": 0.97,
+      "source_text": "$7,128.00"
+    },
+    "bank_name": {
+      "value": "First Lakeshore Bank",
+      "confidence": 0.97,
+      "source_text": "First Lakeshore Bank"
+    },
+    "bank_account": {
+      "value": "000111227730",
+      "confidence": 0.97,
+      "source_text": "000111227730"
+    },
+    "bank_routing": {
+      "value": "071000013",
+      "confidence": 0.97,
+      "source_text": "071000013"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

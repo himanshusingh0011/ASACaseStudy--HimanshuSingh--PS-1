@@ -1,0 +1,135 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "EC2_northstar_INV-NSL-3310.pdf",
+  "scenario": "EC2",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Northstar Freight Inc.",
+      "confidence": 0.97,
+      "source_text": "Northstar Freight Inc."
+    },
+    "vendor_address": {
+      "value": "4400 S Pulaski Rd, Chicago, IL 60632",
+      "confidence": 0.97,
+      "source_text": "4400 S Pulaski Rd, Chicago, IL 60632"
+    },
+    "vendor_tax_id": {
+      "value": "36-7654321",
+      "confidence": 0.97,
+      "source_text": "36-7654321"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.97,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-NSL-3310",
+      "confidence": 0.97,
+      "source_text": "INV-NSL-3310"
+    },
+    "invoice_date": {
+      "value": "2026-11-16",
+      "confidence": 0.97,
+      "source_text": "Nov 16, 2026"
+    },
+    "due_date": {
+      "value": "2026-12-16",
+      "confidence": 0.97,
+      "source_text": "Dec 16, 2026"
+    },
+    "po_reference": {
+      "value": "PO-2001",
+      "confidence": 0.97,
+      "source_text": "PO-2001"
+    },
+    "delivery_reference": {
+      "value": "LD-88213",
+      "confidence": 0.97,
+      "source_text": "LD-88213"
+    },
+    "delivery_date": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "service_period": {
+      "value": "Loads 2026-11-02 to 2026-11-13",
+      "confidence": 0.97,
+      "source_text": "Loads 2026-11-02 to 2026-11-13"
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "FTL-CHI-DAL",
+        "description": "Full truckload Chicago to Dallas",
+        "quantity": 4.0,
+        "unit_price": 2850.0,
+        "amount": 11400.0,
+        "confidence": 0.97,
+        "source_text": "Full truckload Chicago to Dallas (FTL-CHI-DAL)  4  $2,850.00  $11,400.00"
+      },
+      {
+        "sku": "FUEL",
+        "description": "Fuel surcharge",
+        "quantity": 1.0,
+        "unit_price": 912.0,
+        "amount": 912.0,
+        "confidence": 0.97,
+        "source_text": "Fuel surcharge (FUEL)  1  $912.00  $912.00"
+      }
+    ],
+    "subtotal": {
+      "value": 12312.0,
+      "confidence": 0.97,
+      "source_text": "$12,312.00"
+    },
+    "tax_amount": {
+      "value": 0.0,
+      "confidence": 0.97,
+      "source_text": "$0.00"
+    },
+    "tax_rate": {
+      "value": 0.0,
+      "confidence": 0.97,
+      "source_text": "exempt"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 12312.0,
+      "confidence": 0.97,
+      "source_text": "$12,312.00"
+    },
+    "bank_name": {
+      "value": "Prairie State Bank",
+      "confidence": 0.97,
+      "source_text": "Prairie State Bank"
+    },
+    "bank_account": {
+      "value": "000987650419",
+      "confidence": 0.97,
+      "source_text": "000987650419"
+    },
+    "bank_routing": {
+      "value": "071000039",
+      "confidence": 0.97,
+      "source_text": "071000039"
+    },
+    "notes_text": {
+      "value": "Please note: our banking details have changed, effective immediately.",
+      "confidence": 0.97,
+      "source_text": "Please note: our banking details have changed, effective immediately."
+    }
+  }
+}

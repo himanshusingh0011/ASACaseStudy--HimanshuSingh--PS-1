@@ -1,0 +1,135 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "HP_apex_INV-AIS-1072.pdf",
+  "scenario": "HP",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Apex Industrial Supply LLC",
+      "confidence": 0.97,
+      "source_text": "Apex Industrial Supply LLC"
+    },
+    "vendor_address": {
+      "value": "1180 W Fulton St, Chicago, IL 60607",
+      "confidence": 0.97,
+      "source_text": "1180 W Fulton St, Chicago, IL 60607"
+    },
+    "vendor_tax_id": {
+      "value": "84-1234567",
+      "confidence": 0.97,
+      "source_text": "84-1234567"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.97,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-AIS-1072",
+      "confidence": 0.97,
+      "source_text": "INV-AIS-1072"
+    },
+    "invoice_date": {
+      "value": "2026-11-23",
+      "confidence": 0.97,
+      "source_text": "2026-11-23"
+    },
+    "due_date": {
+      "value": "2026-12-23",
+      "confidence": 0.97,
+      "source_text": "2026-12-23"
+    },
+    "po_reference": {
+      "value": "PO-1002",
+      "confidence": 0.97,
+      "source_text": "PO-1002"
+    },
+    "delivery_reference": {
+      "value": "DN-AIS-7808",
+      "confidence": 0.97,
+      "source_text": "DN-AIS-7808"
+    },
+    "delivery_date": {
+      "value": "2026-11-21",
+      "confidence": 0.97,
+      "source_text": "2026-11-21"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "HH-12",
+        "description": "Hydraulic hose assembly",
+        "quantity": 120.0,
+        "unit_price": 42.5,
+        "amount": 5100.0,
+        "confidence": 0.97,
+        "source_text": "Hydraulic hose assembly (HH-12)  120  $42.50  $5,100.00"
+      },
+      {
+        "sku": "QC-3",
+        "description": "Quick coupler",
+        "quantity": 60.0,
+        "unit_price": 18.75,
+        "amount": 1125.0,
+        "confidence": 0.97,
+        "source_text": "Quick coupler (QC-3)  60  $18.75  $1,125.00"
+      }
+    ],
+    "subtotal": {
+      "value": 6225.0,
+      "confidence": 0.97,
+      "source_text": "$6,225.00"
+    },
+    "tax_amount": {
+      "value": 498.0,
+      "confidence": 0.97,
+      "source_text": "$498.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 0.97,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 6723.0,
+      "confidence": 0.97,
+      "source_text": "$6,723.00"
+    },
+    "bank_name": {
+      "value": "First Lakeshore Bank",
+      "confidence": 0.97,
+      "source_text": "First Lakeshore Bank"
+    },
+    "bank_account": {
+      "value": "000111227730",
+      "confidence": 0.97,
+      "source_text": "000111227730"
+    },
+    "bank_routing": {
+      "value": "071000013",
+      "confidence": 0.97,
+      "source_text": "071000013"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

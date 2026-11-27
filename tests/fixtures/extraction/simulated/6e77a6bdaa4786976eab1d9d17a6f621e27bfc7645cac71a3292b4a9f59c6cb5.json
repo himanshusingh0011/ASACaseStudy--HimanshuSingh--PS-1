@@ -1,0 +1,126 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "EC3b_meridian_MOS-5534_scan.pdf",
+  "scenario": "EC3b",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Meridian Office Solutions Co.",
+      "confidence": 0.88,
+      "source_text": "Meridian Office Solutions Co."
+    },
+    "vendor_address": {
+      "value": "220 W 36th St, New York, NY 10018",
+      "confidence": 0.88,
+      "source_text": "220 W 36th St, New York, NY 10018"
+    },
+    "vendor_tax_id": {
+      "value": "27-1928374",
+      "confidence": 0.88,
+      "source_text": "27-1928374"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.88,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "MOS-5534",
+      "confidence": 0.88,
+      "source_text": "MOS-5534"
+    },
+    "invoice_date": {
+      "value": "2026-11-19",
+      "confidence": 0.88,
+      "source_text": "19 November 2026"
+    },
+    "due_date": {
+      "value": "2026-12-19",
+      "confidence": 0.88,
+      "source_text": "19 December 2026"
+    },
+    "po_reference": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "delivery_reference": {
+      "value": "DN-MOS-2241",
+      "confidence": 0.88,
+      "source_text": "DN-MOS-2241"
+    },
+    "delivery_date": {
+      "value": "2026-11-18",
+      "confidence": 0.88,
+      "source_text": "18 November 2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.88,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": null,
+        "description": "Workstation accessories, as per order",
+        "quantity": 1.0,
+        "unit_price": 4800.0,
+        "amount": 4800.0,
+        "confidence": 0.88,
+        "source_text": "Workstation accessories, as per order  1  $4,800.00  $4,800.00"
+      }
+    ],
+    "subtotal": {
+      "value": 4800.0,
+      "confidence": 0.88,
+      "source_text": "$4,800.00"
+    },
+    "tax_amount": {
+      "value": 384.0,
+      "confidence": 0.88,
+      "source_text": "$384.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 0.88,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 5184.0,
+      "confidence": 0.88,
+      "source_text": "$5,184.00"
+    },
+    "bank_name": {
+      "value": "Hudson Commerce Bank",
+      "confidence": 0.88,
+      "source_text": "Hudson Commerce Bank"
+    },
+    "bank_account": {
+      "value": "000333448812",
+      "confidence": 0.88,
+      "source_text": "000333448812"
+    },
+    "bank_routing": {
+      "value": "021000021",
+      "confidence": 0.88,
+      "source_text": "021000021"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

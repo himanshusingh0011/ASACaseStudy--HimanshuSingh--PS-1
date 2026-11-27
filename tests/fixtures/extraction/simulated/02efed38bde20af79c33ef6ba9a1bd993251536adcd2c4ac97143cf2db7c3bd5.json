@@ -1,0 +1,126 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "EC3a_meridian_MOS-5521_scan.pdf",
+  "scenario": "EC3a",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Meridian Office Solutions Co.",
+      "confidence": 0.88,
+      "source_text": "Meridian Office Solutions Co."
+    },
+    "vendor_address": {
+      "value": "220 W 36th St, New York, NY 10018",
+      "confidence": 0.88,
+      "source_text": "220 W 36th St, New York, NY 10018"
+    },
+    "vendor_tax_id": {
+      "value": "27-1928374",
+      "confidence": 0.88,
+      "source_text": "27-1928374"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.88,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "MOS-5521",
+      "confidence": 0.88,
+      "source_text": "MOS-5521"
+    },
+    "invoice_date": {
+      "value": "2026-11-12",
+      "confidence": 0.88,
+      "source_text": "12 November 2026"
+    },
+    "due_date": {
+      "value": "2026-12-12",
+      "confidence": 0.88,
+      "source_text": "12 December 2026"
+    },
+    "po_reference": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "delivery_reference": {
+      "value": "DN-MOS-2207",
+      "confidence": 0.88,
+      "source_text": "DN-MOS-2207"
+    },
+    "delivery_date": {
+      "value": "2026-11-10",
+      "confidence": 0.88,
+      "source_text": "10 November 2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.88,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": null,
+        "description": "Ergonomic mesh task chair (black)",
+        "quantity": 25.0,
+        "unit_price": 310.0,
+        "amount": 7750.0,
+        "confidence": 0.88,
+        "source_text": "Ergonomic mesh task chair (black)  25  $310.00  $7,750.00"
+      }
+    ],
+    "subtotal": {
+      "value": 7750.0,
+      "confidence": 0.88,
+      "source_text": "$7,750.00"
+    },
+    "tax_amount": {
+      "value": 620.0,
+      "confidence": 0.88,
+      "source_text": "$620.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 0.88,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 8370.0,
+      "confidence": 0.88,
+      "source_text": "$8,370.00"
+    },
+    "bank_name": {
+      "value": "Hudson Commerce Bank",
+      "confidence": 0.88,
+      "source_text": "Hudson Commerce Bank"
+    },
+    "bank_account": {
+      "value": "000333448812",
+      "confidence": 0.88,
+      "source_text": "000333448812"
+    },
+    "bank_routing": {
+      "value": "021000021",
+      "confidence": 0.88,
+      "source_text": "021000021"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

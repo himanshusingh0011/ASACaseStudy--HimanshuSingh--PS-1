@@ -458,6 +458,10 @@ invoices:
     lines: [{sku: WB-6, qty: 12}, {sku: MK-12, qty: 30}]
     effects: [smudge, scan]
     smudge: {text: "2,851.20", char_index: 3}     # the "5"
+    # The simulated replay reads the smudged 5 as a 6 (scripts/make_replay_fixtures.py),
+    # so the pipeline has to notice that 2,861.20 contradicts subtotal + tax.
+    replay_overrides:
+      total: {value: 2861.20, source_text: "$2,861.20", confidence: 0.72}
     check_total: 2851.20
     expected:
       decision: APPROVED

@@ -1,0 +1,126 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "EC6_apex-lookalike_INV-AIS-1080.pdf",
+  "scenario": "EC6",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Apex Industriаl Supply LLC",
+      "confidence": 0.97,
+      "source_text": "Apex Industriаl Supply LLC"
+    },
+    "vendor_address": {
+      "value": "1180 W Fulton St, Chicago, IL 60607",
+      "confidence": 0.97,
+      "source_text": "1180 W Fulton St, Chicago, IL 60607"
+    },
+    "vendor_tax_id": {
+      "value": "84-1234576",
+      "confidence": 0.97,
+      "source_text": "84-1234576"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.97,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-AIS-1080",
+      "confidence": 0.97,
+      "source_text": "INV-AIS-1080"
+    },
+    "invoice_date": {
+      "value": "2026-11-25",
+      "confidence": 0.97,
+      "source_text": "2026-11-25"
+    },
+    "due_date": {
+      "value": "2026-12-25",
+      "confidence": 0.97,
+      "source_text": "2026-12-25"
+    },
+    "po_reference": {
+      "value": "PO-1003",
+      "confidence": 0.97,
+      "source_text": "PO-1003"
+    },
+    "delivery_reference": {
+      "value": "DN-AIS-7815",
+      "confidence": 0.97,
+      "source_text": "DN-AIS-7815"
+    },
+    "delivery_date": {
+      "value": "2026-11-24",
+      "confidence": 0.97,
+      "source_text": "2026-11-24"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "GL-N",
+        "description": "Nitrile gloves, box of 100",
+        "quantity": 400.0,
+        "unit_price": 9.5,
+        "amount": 3800.0,
+        "confidence": 0.97,
+        "source_text": "Nitrile gloves, box of 100 (GL-N)  400  $9.50  $3,800.00"
+      }
+    ],
+    "subtotal": {
+      "value": 3800.0,
+      "confidence": 0.97,
+      "source_text": "$3,800.00"
+    },
+    "tax_amount": {
+      "value": 304.0,
+      "confidence": 0.97,
+      "source_text": "$304.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 0.97,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 4104.0,
+      "confidence": 0.97,
+      "source_text": "$4,104.00"
+    },
+    "bank_name": {
+      "value": "Metro Union Bank",
+      "confidence": 0.97,
+      "source_text": "Metro Union Bank"
+    },
+    "bank_account": {
+      "value": "000909114455",
+      "confidence": 0.97,
+      "source_text": "000909114455"
+    },
+    "bank_routing": {
+      "value": "021000089",
+      "confidence": 0.97,
+      "source_text": "021000089"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

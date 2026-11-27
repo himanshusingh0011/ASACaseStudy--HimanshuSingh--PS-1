@@ -1,0 +1,126 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "EC8_ironclad_INV-ICF-0419.pdf",
+  "scenario": "EC8",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Ironclad Facility Services LLC",
+      "confidence": 0.97,
+      "source_text": "Ironclad Facility Services LLC"
+    },
+    "vendor_address": {
+      "value": "600 Hennepin Ave, Minneapolis, MN 55403",
+      "confidence": 0.97,
+      "source_text": "600 Hennepin Ave, Minneapolis, MN 55403"
+    },
+    "vendor_tax_id": {
+      "value": "33-4455667",
+      "confidence": 0.97,
+      "source_text": "33-4455667"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.97,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-ICF-0419",
+      "confidence": 0.97,
+      "source_text": "INV-ICF-0419"
+    },
+    "invoice_date": {
+      "value": "2026-11-24",
+      "confidence": 0.97,
+      "source_text": "Nov 24, 2026"
+    },
+    "due_date": {
+      "value": "2026-12-09",
+      "confidence": 0.97,
+      "source_text": "Dec 9, 2026"
+    },
+    "po_reference": {
+      "value": "PO-6002",
+      "confidence": 0.97,
+      "source_text": "PO-6002"
+    },
+    "delivery_reference": {
+      "value": "SVC-2232",
+      "confidence": 0.97,
+      "source_text": "SVC-2232"
+    },
+    "delivery_date": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "service_period": {
+      "value": "Phase 2: 2026-11-12 to 2026-11-21",
+      "confidence": 0.97,
+      "source_text": "Phase 2: 2026-11-12 to 2026-11-21"
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "HVAC-P2",
+        "description": "HVAC overhaul, Plant 2, phase 2",
+        "quantity": 1.0,
+        "unit_price": 20200.0,
+        "amount": 20200.0,
+        "confidence": 0.97,
+        "source_text": "HVAC overhaul, Plant 2, phase 2 (HVAC-P2)  1  $20,200.00  $20,200.00"
+      }
+    ],
+    "subtotal": {
+      "value": 20200.0,
+      "confidence": 0.97,
+      "source_text": "$20,200.00"
+    },
+    "tax_amount": {
+      "value": 0.0,
+      "confidence": 0.97,
+      "source_text": "$0.00"
+    },
+    "tax_rate": {
+      "value": 0.0,
+      "confidence": 0.97,
+      "source_text": "exempt"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 20200.0,
+      "confidence": 0.97,
+      "source_text": "$20,200.00"
+    },
+    "bank_name": {
+      "value": "Northwoods Bank",
+      "confidence": 0.97,
+      "source_text": "Northwoods Bank"
+    },
+    "bank_account": {
+      "value": "000777882345",
+      "confidence": 0.97,
+      "source_text": "000777882345"
+    },
+    "bank_routing": {
+      "value": "091000019",
+      "confidence": 0.97,
+      "source_text": "091000019"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}
