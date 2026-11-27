@@ -1,0 +1,125 @@
+{
+  "source": "recorded",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "recorded_at": "2026-11-27T11:32:45.140+00:00",
+  "file": "EC6_apex-lookalike_INV-AIS-1080.pdf",
+  "extraction": {
+    "vendor_name": {
+      "value": "Apex Industrial Supply LLC",
+      "confidence": 1,
+      "source_text": "Apex Industriаl Supply LLC"
+    },
+    "vendor_address": {
+      "value": "1180 W Fulton St, Chicago, IL 60607",
+      "confidence": 1,
+      "source_text": "1180 W Fulton St, Chicago, IL 60607"
+    },
+    "vendor_tax_id": {
+      "value": "84-1234576",
+      "confidence": 1,
+      "source_text": "84-1234576"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 1,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-AIS-1080",
+      "confidence": 1,
+      "source_text": "INV-AIS-1080"
+    },
+    "invoice_date": {
+      "value": "2026-11-25",
+      "confidence": 1,
+      "source_text": "2026-11-25"
+    },
+    "due_date": {
+      "value": "2026-12-25",
+      "confidence": 1,
+      "source_text": "2026-12-25"
+    },
+    "po_reference": {
+      "value": "PO-1003",
+      "confidence": 1,
+      "source_text": "PO-1003"
+    },
+    "delivery_reference": {
+      "value": "DN-AIS-7815",
+      "confidence": 1,
+      "source_text": "DN-AIS-7815"
+    },
+    "delivery_date": {
+      "value": "2026-11-24",
+      "confidence": 1,
+      "source_text": "2026-11-24"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 1,
+      "source_text": "USD"
+    },
+    "line_items": [
+      {
+        "description": "Nitrile gloves, box of 100",
+        "quantity": 400,
+        "unit_price": 9.5,
+        "amount": 3800,
+        "confidence": 1,
+        "sku": "GL-N",
+        "source_text": "GL-N   Nitrile gloves, box of 100   400   9.50   3,800.00"
+      }
+    ],
+    "subtotal": {
+      "value": 3800,
+      "confidence": 1,
+      "source_text": "3,800.00"
+    },
+    "tax_amount": {
+      "value": 304,
+      "confidence": 1,
+      "source_text": "304.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 1,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "total": {
+      "value": 4104,
+      "confidence": 1,
+      "source_text": "4,104.00"
+    },
+    "bank_name": {
+      "value": "Metro Union Bank",
+      "confidence": 1,
+      "source_text": "Metro Union Bank"
+    },
+    "bank_account": {
+      "value": "000909114455",
+      "confidence": 1,
+      "source_text": "000909114455"
+    },
+    "bank_routing": {
+      "value": "021000089",
+      "confidence": 1,
+      "source_text": "021000089"
+    },
+    "notes_text": {
+      "value": "Please quote INV-AIS-1080 with your payment.\nPayment terms: Net 30 days. Late payments may incur a 1.5% monthly charge.",
+      "confidence": 1,
+      "source_text": "Please quote INV-AIS-1080 with your payment.\nPayment terms: Net 30 days. Late payments may incur a 1.5% monthly charge."
+    }
+  }
+}

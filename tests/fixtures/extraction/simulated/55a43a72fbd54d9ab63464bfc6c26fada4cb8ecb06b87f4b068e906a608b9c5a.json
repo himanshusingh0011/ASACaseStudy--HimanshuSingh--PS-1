@@ -1,0 +1,144 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "HP03_clearwater_INV-CW-8861.pdf",
+  "scenario": "HP03",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "CLEARWATER PACKAGING CO.",
+      "confidence": 0.97,
+      "source_text": "CLEARWATER PACKAGING CO."
+    },
+    "vendor_address": {
+      "value": "77 HARBOR WAY, OAKLAND, CA 94607",
+      "confidence": 0.97,
+      "source_text": "77 HARBOR WAY, OAKLAND, CA 94607"
+    },
+    "vendor_tax_id": {
+      "value": "45-5647382",
+      "confidence": 0.97,
+      "source_text": "45-5647382"
+    },
+    "bill_to_name": {
+      "value": "HALDEN MANUFACTURING INC.",
+      "confidence": 0.97,
+      "source_text": "HALDEN MANUFACTURING INC."
+    },
+    "invoice_number": {
+      "value": "INV-CW-8861",
+      "confidence": 0.97,
+      "source_text": "INV-CW-8861"
+    },
+    "invoice_date": {
+      "value": "2026-11-21",
+      "confidence": 0.97,
+      "source_text": "21-NOV-2026"
+    },
+    "due_date": {
+      "value": "2026-12-21",
+      "confidence": 0.97,
+      "source_text": "21-DEC-2026"
+    },
+    "po_reference": {
+      "value": "PO-4003",
+      "confidence": 0.97,
+      "source_text": "PO-4003"
+    },
+    "delivery_reference": {
+      "value": "DN-5588",
+      "confidence": 0.97,
+      "source_text": "DN-5588"
+    },
+    "delivery_date": {
+      "value": "2026-11-20",
+      "confidence": 0.97,
+      "source_text": "20-NOV-2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "SW-18",
+        "description": "STRETCH WRAP FILM 18 IN",
+        "quantity": 120.0,
+        "unit_price": 22.5,
+        "amount": 2700.0,
+        "confidence": 0.97,
+        "source_text": "STRETCH WRAP FILM 18 IN (SW-18)  120.00  22.5000  2,700.00"
+      },
+      {
+        "sku": "PL-4",
+        "description": "PALLET LABEL ROLL",
+        "quantity": 50.0,
+        "unit_price": 11.2,
+        "amount": 560.0,
+        "confidence": 0.97,
+        "source_text": "PALLET LABEL ROLL (PL-4)  50.00  11.2000  560.00"
+      },
+      {
+        "sku": "VF-1",
+        "description": "VOID FILL PAPER",
+        "quantity": 30.0,
+        "unit_price": 38.0,
+        "amount": 1140.0,
+        "confidence": 0.97,
+        "source_text": "VOID FILL PAPER (VF-1)  30.00  38.0000  1,140.00"
+      }
+    ],
+    "subtotal": {
+      "value": 4400.0,
+      "confidence": 0.97,
+      "source_text": "4,400.00"
+    },
+    "tax_amount": {
+      "value": 352.0,
+      "confidence": 0.97,
+      "source_text": "352.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 0.97,
+      "source_text": "8.000%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 4752.0,
+      "confidence": 0.97,
+      "source_text": "4,752.00"
+    },
+    "bank_name": {
+      "value": "BAYSIDE SAVINGS BANK",
+      "confidence": 0.97,
+      "source_text": "BAYSIDE SAVINGS BANK"
+    },
+    "bank_account": {
+      "value": "000444559901",
+      "confidence": 0.97,
+      "source_text": "000444559901"
+    },
+    "bank_routing": {
+      "value": "121000248",
+      "confidence": 0.97,
+      "source_text": "121000248"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

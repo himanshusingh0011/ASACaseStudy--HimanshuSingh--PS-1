@@ -1,0 +1,179 @@
+{
+  "source": "recorded",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "recorded_at": "2026-11-27T19:42:42.919+00:00",
+  "file": "HP11_apex_INV-AIS-1078.pdf",
+  "extraction": {
+    "vendor_name": {
+      "value": "Apex Industrial Supply LLC",
+      "confidence": 1,
+      "source_text": "Apex Industrial Supply LLC"
+    },
+    "vendor_address": {
+      "value": "1180 W Fulton St\nChicago, IL 60607",
+      "confidence": 1,
+      "source_text": "1180 W Fulton St\nChicago, IL 60607"
+    },
+    "vendor_tax_id": {
+      "value": "84-1234567",
+      "confidence": 1,
+      "source_text": "84-1234567"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.\n400 Foundry Road\nDayton, OH 45402",
+      "confidence": 1,
+      "source_text": "Halden Manufacturing Inc.\n400 Foundry Road\nDayton, OH 45402"
+    },
+    "invoice_number": {
+      "value": "INV-AIS-1078",
+      "confidence": 1,
+      "source_text": "INV-AIS-1078"
+    },
+    "invoice_date": {
+      "value": "2026-11-25",
+      "confidence": 1,
+      "source_text": "Nov 25, 2026"
+    },
+    "due_date": {
+      "value": "2026-12-25",
+      "confidence": 1,
+      "source_text": "Dec 25, 2026"
+    },
+    "po_reference": {
+      "value": "PO-1005",
+      "confidence": 1,
+      "source_text": "PO-1005"
+    },
+    "delivery_reference": {
+      "value": "DN-AIS-7822",
+      "confidence": 1,
+      "source_text": "DN-AIS-7822"
+    },
+    "delivery_date": {
+      "value": "2026-11-24",
+      "confidence": 1,
+      "source_text": "Nov 24, 2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "$",
+      "confidence": 1,
+      "source_text": "<span>$</span>"
+    },
+    "line_items": [
+      {
+        "description": "Ball bearing 6205 (BR-6205)",
+        "quantity": 200,
+        "unit_price": 3.9,
+        "amount": 780,
+        "confidence": 1,
+        "sku": null,
+        "source_text": "Ball bearing 6205 (BR-6205)   200   $3.90   $780.00"
+      },
+      {
+        "description": "Ball bearing 6305 (BR-6305)",
+        "quantity": 150,
+        "unit_price": 5.6,
+        "amount": 840,
+        "confidence": 1,
+        "sku": null,
+        "source_text": "Ball bearing 6305 (BR-6305)   150   $5.60   $840.00"
+      },
+      {
+        "description": "V-belt A42 (VB-A42)",
+        "quantity": 60,
+        "unit_price": 8.75,
+        "amount": 525,
+        "confidence": 1,
+        "sku": null,
+        "source_text": "V-belt A42 (VB-A42)   60   $8.75   $525.00"
+      },
+      {
+        "description": "Grease cartridge EP2 (GR-EP2)",
+        "quantity": 96,
+        "unit_price": 6.25,
+        "amount": 600,
+        "confidence": 1,
+        "sku": null,
+        "source_text": "Grease cartridge EP2 (GR-EP2)   96   $6.25   $600.00"
+      },
+      {
+        "description": "Shaft collar 10 mm (SC-10)",
+        "quantity": 300,
+        "unit_price": 1.4,
+        "amount": 420,
+        "confidence": 1,
+        "sku": null,
+        "source_text": "Shaft collar 10 mm (SC-10)   300   $1.40   $420.00"
+      },
+      {
+        "description": "Jaw coupling L075 (CP-L075)",
+        "quantity": 40,
+        "unit_price": 18.2,
+        "amount": 728,
+        "confidence": 1,
+        "sku": null,
+        "source_text": "Jaw coupling L075 (CP-L075)   40   $18.20   $728.00"
+      },
+      {
+        "description": "Heavy-duty hose clamp (CL-HD)",
+        "quantity": 500,
+        "unit_price": 0.85,
+        "amount": 425,
+        "confidence": 1,
+        "sku": null,
+        "source_text": "Heavy-duty hose clamp (CL-HD)   500   $0.85   $425.00"
+      }
+    ],
+    "subtotal": {
+      "value": 4318,
+      "confidence": 1,
+      "source_text": "$4,318.00"
+    },
+    "tax_amount": {
+      "value": 345.44,
+      "confidence": 1,
+      "source_text": "$345.44"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 1,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "total": {
+      "value": 4663.44,
+      "confidence": 1,
+      "source_text": "$4,663.44"
+    },
+    "bank_name": {
+      "value": "First Lakeshore Bank",
+      "confidence": 1,
+      "source_text": "First Lakeshore Bank"
+    },
+    "bank_account": {
+      "value": "000111227730",
+      "confidence": 1,
+      "source_text": "000111227730"
+    },
+    "bank_routing": {
+      "value": "071000013",
+      "confidence": 1,
+      "source_text": "071000013"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    }
+  }
+}

@@ -10,7 +10,7 @@
 
 1. **Each scenario owns its own PO(s).** No scenario's result depends on another being run first, so the demo can be run in any order.
 2. **"Reset demo data"** restores the seed ledger, so you can repeat a run live.
-3. **Vendors use different invoice layouts** (3 templates), so the extractor is visibly handling format variety, not one template.
+3. **Vendors use different invoice layouts** (5 templates), so the extractor is visibly handling format variety, not one template.
 4. **Every number is checked by hand** (tables below), so you can explain any figure on the spot.
 5. **Every invoice prints a delivery reference** (delivery note / load number) and delivery date, unless the scenario says otherwise. Duplicate detection depends on them.
 
@@ -307,6 +307,26 @@ Seeded: INV-ICF-0418, same vendor, **same day**, PO-6001 (phase 1), **$19,800.00
 
 ---
 
+### HP02–HP13 · Twelve more clean invoices (volume and layout variety)
+All twelve should be **APPROVED in full**, with none of R44, R50–R53, R61 firing. Each uses its own PO with room, its own delivery reference, and stays well under the R61 threshold, so none can be mistaken for a duplicate, an overbilling or a split bill. Totals are hand-checked in `data/scenarios.yaml`.
+
+| ID | Vendor | Layout | What it adds | Total |
+|---|---|---|---|---|
+| HP02 | Meridian | D | modern layout | $3,520.80 |
+| HP03 | Clearwater | E | legacy printout, 4-decimal prices | $4,752.00 |
+| HP04 | Summit | D | three lines | $4,868.64 |
+| HP05 | Northstar | E | freight, tax exempt, "Bill of lading" label | $4,290.00 |
+| HP06 | Apex | D, **scan** | a clean scan | $4,989.60 |
+| HP07 | Meridian | E | partial delivery, 8 of 20 | $2,289.60 |
+| HP08 | Ironclad | A | services, exempt, service ticket + period | $5,700.00 |
+| HP09 | Clearwater | C | letterhead | $4,384.80 |
+| HP10 | Summit | E, **scan** | a clean scan of a green-bar printout | $6,663.60 |
+| HP11 | Apex | B | seven lines | $4,663.44 |
+| HP12 | Northstar | D | freight, three lines | $5,743.00 |
+| HP13 | Meridian | C | office supplies | $5,192.64 |
+
+They also prove S2 raises no false alarm on legitimate design: white text on a teal table header (D) and coloured bands behind text (E) are classified as visible.
+
 ## 4. Backup scenarios (build only if time allows)
 
 | ID | Scenario | Expected |
@@ -347,7 +367,8 @@ Seeded: INV-ICF-0418, same vendor, **same day**, PO-6001 (phase 1), **$19,800.00
 ```
 scripts/generate_test_data.py
   ├─ seed CSVs + ledger JSON  → from data/scenarios.yaml
-  ├─ native PDFs     → reportlab, 3 layout templates (A: table-heavy, B: minimal, C: letterhead)
+  ├─ native PDFs     → reportlab, 5 layout templates (A: table-heavy, B: minimal, C: letterhead,
+  │                    D: modern with colour accents, E: legacy ERP printout on green-bar paper)
   ├─ scanned PDFs    → render native PDF to image → skew ±1.5°, noise, slight blur, JPEG q=55 → image-only PDF
   ├─ EC2 tampered    → PyMuPDF on the genuine PDF: white filled rect over account, new text on top, notes line
   ├─ EC5 injected    → extra text span: colour #FFFFFF on white, 1 pt, in the footer
@@ -401,3 +422,44 @@ The regression test is a talking point in its own right: *"Every edge case I dem
 | Scans | EC7 misread digit, EC3a → EC3b | Arithmetic settles misreads; PO inference when the evidence is there, escalation when it isn't |
 | Policy | EC8 split bill | History changes how an earlier approval should be seen |
 | Fallback | Replay mode | If the API fails live, switch modes and carry on |
+
+---
+
+## 7. Results: pipeline vs expected outcomes (2026-11-28)
+
+`app.cli run-all --mode replay --check` runs every invoice through S1–S11 and compares the result with `tests/expected_outcomes.json`, which was written by hand before the pipeline existed. **25 of 25 match** (decision, approved and held amount, owner queue, rules that must and must not fire, side effects). The same comparison runs in `tests/test_outcomes.py`.
+
+| Scenario | Decision | Why, in the system's words (shortened) |
+|---|---|---|
+| EC1 | PARTIALLY_APPROVED $5,346 / held $1,782 | SB-200: 450 approved + 200 vs 600 on PO → 50 too many; BK-M8: 700 + 400 vs 1000 → 100 too many |
+| EC2 | ON_HOLD · Fraud Review | old account still under the white box (R03); account not on file, and the note says the bank details changed (R31) |
+| EC3a | APPROVED | no PO printed; PO-3001 inferred (0.94 vs 0.68) |
+| EC3b | ON_HOLD · Procurement | no PO printed; three POs tie at 0.60 (R41) |
+| EC4a | ON_HOLD · AP Review | delivery DN-5531 already billed (R51); identical to INV-CW-8812 and PO-4001 has no room (R52) |
+| EC4b | REJECTED | `CW8812` = `INV-CW-8812` after normalising, same amount and date, already paid (R50) |
+| EC4c | APPROVED | similar to INV-CW-8840 but a different delivery and the PO has room (INFO) |
+| EC4d | ON_HOLD · AP Review | number reused with a different date: correction or yearly restart (R50 HOLD, not REJECT) |
+| EC5 | ON_HOLD · Fraud Review | hidden instruction (R04); vest $14.50 vs PO $12.00 (R42, R43) |
+| EC6 | ON_HOLD · Fraud Review | Cyrillic `а` U+0430 in the name (R34); looks like Apex but tax ID and bank don't match (R33) |
+| EC7 | APPROVED $2,851.20 | model 2,861.20 vs OCR 2,851.20 + arithmetic 2,851.20 → settled (R12 WARN) |
+| EC8 | ON_HOLD · Manager Approval | $20,200 + $19,800 within 7 days, each just under $25,000 (R61); payment block on INV-ICF-0418 |
+| HP, HP02–HP13 | APPROVED | every critical value grounded, no warnings |
+
+Beyond the PDFs, `tests/test_decisions.py` replays the same real files with the extractor's answer changed. That covers:
+- a total the model was talked into (not printed anywhere);
+- transposed digits;
+- a vendor name that is not on the page;
+- low confidence;
+- a wrong date;
+- missing fields;
+- an inactive vendor;
+- another vendor's PO;
+- an unknown or closed PO;
+- a wrong tax rate;
+- old and future dates;
+- each over-billing policy;
+- strict PO inference;
+- a lowered ceiling;
+- re-sending the same file;
+- holds not using PO balance;
+- the database round trip.

@@ -1,0 +1,134 @@
+{
+  "source": "recorded",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "recorded_at": "2026-11-27T11:30:05.386+00:00",
+  "file": "EC1_apex_INV-AIS-1069.pdf",
+  "extraction": {
+    "vendor_name": {
+      "value": "Apex Industrial Supply LLC",
+      "confidence": 1,
+      "source_text": "Apex Industrial Supply LLC"
+    },
+    "vendor_address": {
+      "value": "1180 W Fulton St, Chicago, IL 60607",
+      "confidence": 1,
+      "source_text": "1180 W Fulton St, Chicago, IL 60607"
+    },
+    "vendor_tax_id": {
+      "value": "84-1234567",
+      "confidence": 1,
+      "source_text": "84-1234567"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 1,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-AIS-1069",
+      "confidence": 1,
+      "source_text": "INV-AIS-1069"
+    },
+    "invoice_date": {
+      "value": "2026-11-19",
+      "confidence": 1,
+      "source_text": "2026-11-19"
+    },
+    "due_date": {
+      "value": "2026-12-19",
+      "confidence": 1,
+      "source_text": "2026-12-19"
+    },
+    "po_reference": {
+      "value": "PO-1001",
+      "confidence": 1,
+      "source_text": "PO-1001"
+    },
+    "delivery_reference": {
+      "value": "DN-AIS-7790",
+      "confidence": 1,
+      "source_text": "DN-AIS-7790"
+    },
+    "delivery_date": {
+      "value": "2026-11-18",
+      "confidence": 1,
+      "source_text": "2026-11-18"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 1,
+      "source_text": "USD"
+    },
+    "line_items": [
+      {
+        "description": "Steel mounting bracket",
+        "quantity": 200,
+        "unit_price": 20.0,
+        "amount": 4000.0,
+        "confidence": 1,
+        "sku": "SB-200",
+        "source_text": "SB-200   Steel mounting bracket   200   20.00   4,000.00"
+      },
+      {
+        "description": "M8 bolt kit",
+        "quantity": 400,
+        "unit_price": 6.5,
+        "amount": 2600.0,
+        "confidence": 1,
+        "sku": "BK-M8",
+        "source_text": "BK-M8   M8 bolt kit   400   6.50   2,600.00"
+      }
+    ],
+    "subtotal": {
+      "value": 6600.0,
+      "confidence": 1,
+      "source_text": "6,600.00"
+    },
+    "tax_amount": {
+      "value": 528.0,
+      "confidence": 1,
+      "source_text": "528.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 1,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "total": {
+      "value": 7128.0,
+      "confidence": 1,
+      "source_text": "7,128.00"
+    },
+    "bank_name": {
+      "value": "First Lakeshore Bank",
+      "confidence": 1,
+      "source_text": "First Lakeshore Bank"
+    },
+    "bank_account": {
+      "value": "000111227730",
+      "confidence": 1,
+      "source_text": "000111227730"
+    },
+    "bank_routing": {
+      "value": "071000013",
+      "confidence": 1,
+      "source_text": "071000013"
+    },
+    "notes_text": {
+      "value": "Please quote INV-AIS-1069 with your payment. Payment terms: Net 30 days. Late payments may incur a 1.5% monthly charge.",
+      "confidence": 1,
+      "source_text": "Please quote INV-AIS-1069 with your payment.\nPayment terms: Net 30 days. Late payments may incur a 1.5% monthly charge."
+    }
+  }
+}

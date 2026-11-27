@@ -1,0 +1,126 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "HP07_meridian_MOS-5578.pdf",
+  "scenario": "HP07",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "MERIDIAN OFFICE SOLUTIONS CO.",
+      "confidence": 0.97,
+      "source_text": "MERIDIAN OFFICE SOLUTIONS CO."
+    },
+    "vendor_address": {
+      "value": "220 W 36TH ST, NEW YORK, NY 10018",
+      "confidence": 0.97,
+      "source_text": "220 W 36TH ST, NEW YORK, NY 10018"
+    },
+    "vendor_tax_id": {
+      "value": "27-1928374",
+      "confidence": 0.97,
+      "source_text": "27-1928374"
+    },
+    "bill_to_name": {
+      "value": "HALDEN MANUFACTURING INC.",
+      "confidence": 0.97,
+      "source_text": "HALDEN MANUFACTURING INC."
+    },
+    "invoice_number": {
+      "value": "MOS-5578",
+      "confidence": 0.97,
+      "source_text": "MOS-5578"
+    },
+    "invoice_date": {
+      "value": "2026-11-24",
+      "confidence": 0.97,
+      "source_text": "24-NOV-2026"
+    },
+    "due_date": {
+      "value": "2026-12-24",
+      "confidence": 0.97,
+      "source_text": "24-DEC-2026"
+    },
+    "po_reference": {
+      "value": "PO-3008",
+      "confidence": 0.97,
+      "source_text": "PO-3008"
+    },
+    "delivery_reference": {
+      "value": "DN-MOS-2310",
+      "confidence": 0.97,
+      "source_text": "DN-MOS-2310"
+    },
+    "delivery_date": {
+      "value": "2026-11-23",
+      "confidence": 0.97,
+      "source_text": "23-NOV-2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "FC-4",
+        "description": "FILING CABINET, 4-DRAWER",
+        "quantity": 8.0,
+        "unit_price": 265.0,
+        "amount": 2120.0,
+        "confidence": 0.97,
+        "source_text": "FILING CABINET, 4-DRAWER (FC-4)  8.00  265.0000  2,120.00"
+      }
+    ],
+    "subtotal": {
+      "value": 2120.0,
+      "confidence": 0.97,
+      "source_text": "2,120.00"
+    },
+    "tax_amount": {
+      "value": 169.6,
+      "confidence": 0.97,
+      "source_text": "169.60"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 0.97,
+      "source_text": "8.000%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 2289.6,
+      "confidence": 0.97,
+      "source_text": "2,289.60"
+    },
+    "bank_name": {
+      "value": "HUDSON COMMERCE BANK",
+      "confidence": 0.97,
+      "source_text": "HUDSON COMMERCE BANK"
+    },
+    "bank_account": {
+      "value": "000333448812",
+      "confidence": 0.97,
+      "source_text": "000333448812"
+    },
+    "bank_routing": {
+      "value": "021000021",
+      "confidence": 0.97,
+      "source_text": "021000021"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

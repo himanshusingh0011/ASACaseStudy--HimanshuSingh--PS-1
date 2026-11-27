@@ -113,6 +113,14 @@ Each stage is a **visible step in the live run view**: it shows status (running 
 - **Fallback order (implemented, `app/extraction/chain.py`):** cache → Gemini → Groq → recorded replay → simulated replay. A reply only counts if it validates against the schema; an invalid reply is treated like a timeout and the next source is tried. Every attempt (source, model, time, error) is kept on the run.
 - **Simulated replay** (`tests/fixtures/extraction/simulated/`, built by `scripts/make_replay_fixtures.py`) is what a correct reading of each test file looks like, built from the spec. It is labelled `replay:simulated` in the run, never shown as model output, and exists so tests and a demo with no network still run every later check. EC7's simulated reading deliberately misreads the smudged 5 as a 6, so S4 has to catch it.
 - **Can produce:** R13 (nothing could read the invoice → HOLD; R13 INFO when the simulated replay was used).
+- **What the first live run on all 13 files showed (2026-11-27, Gemini free tier):**
+  - Every amount, invoice number, date, PO reference and bank account was read correctly, scans included.
+  - **The model silently "corrected" EC6's look-alike name.** The PDF prints `Apex Industriаl` with a Cyrillic а; Gemini returned the Latin spelling. A vendor check on the model's text would have matched the real Apex. So S4 takes the *exact characters* of a grounded value from the text layer, never the model's string. EC6 is also caught by its unknown bank account, independent of the name.
+  - **Self-reported confidence was 1.0 on every field of every file, including the smudged scan.** It carries no signal, so P5 cannot rely on it: S4 uses grounding, an OCR second reading and the invoice's own arithmetic instead.
+  - The scan model returned HTTP 503 (overloaded) on every scan. The provider now falls back to a second Gemini model before giving up; each attempt is logged.
+  - Smaller normalisation work for S4: currency came back as `$` instead of `USD`; on two templates, bill-to included the address lines and the SKU stayed inside the description ("Desc (SKU)").
+  - EC7: the live model read the smudged total correctly. The regression test keeps the simulated misread (2,861.20) so the arithmetic check stays tested; `scripts/record_fixtures.py` never overwrites it.
+- **Second live run, the 12 extra clean invoices HP02–HP13 (2026-11-28):** all read correctly, every critical value grounded, all approved in full. On both scans the vision model was busy (HTTP 503 / timeout) and the fallback model answered. 24 of 25 files now replay a real recorded model answer; only EC7 keeps its deliberate simulated misread.
 
 ### S4 · Ground & normalise
 - **Grounding:** for each critical field, find the value in the page's words (fuzzy for OCR). Store page + bbox. Not found → field marked *ungrounded*.
@@ -123,9 +131,18 @@ Each stage is a **visible step in the live run view**: it shows status (running 
   - vendor names: strip legal suffixes (`LLC`, `Inc.`, `Co.`), punctuation, case. Look-alike characters are mapped to a "skeleton" for comparison (Cyrillic `а` → `a`, `l` → `I`), but the **original** characters are kept so S6 can flag them.
 - **Reconcile conflicting readings (scans especially):** for each critical amount, collect independent readings: vision model, OCR, and the value implied by the invoice's own arithmetic (Σ lines → subtotal; subtotal + tax + shipping → total). If they disagree, a value is accepted only when **at least two independent sources agree**. The disagreement is logged either way. No agreement → R12.
 - **Can produce:** R11, R12.
+- **How (implemented, `app/pipeline/s4_ground.py`, `app/pdf/pagetext.py`, `app/pdf/ocr.py`):**
+  - The page text is the *visible* text-layer spans (native pages) plus **RapidOCR** boxes (scanned pages, run locally, cached by file hash). Hidden and covered text is never in it, so a value that exists only in hidden text is ungrounded.
+  - Search runs on a folded copy (letters and digits only, case folded, look-alikes mapped), so `Invoice number: MOS-5560`, OCR's `Invoicenumber:MOS-5560` and the model's `MOS-5560` line up. Each folded character remembers where it came from, so a match returns the page, the box and **the page's original characters**.
+  - When those characters differ from the model's but only by look-alikes, the page wins. That is how EC6's Cyrillic `а` survives the model's "correction" and reaches S6. Spacing or case differences (OCR drops spaces) keep the model's tidy string.
+  - A quote from the model only grounds a value if it contains that value. A model that returns `PO-2001` while quoting `PO-1002` is ungrounded, not silently corrected.
+  - **Amounts get three readings:** the model, the page at the spot the model read (an exact number, or one whose digits differ in exactly one place = the same print read differently), and the invoice's own arithmetic (Σ lines → subtotal, subtotal × rate → tax, subtotal + tax + shipping → total). EC7: the model 2,861.20, OCR 2,851.20, arithmetic 2,851.20. Two agree, so 2,851.20 is used (R12 WARN).
+  - **R11 uses grounding, not the model's confidence alone.** A critical value must be on the page. A confidence below 0.80 is accepted only if two independent readings confirm the value. Live confidence was always 1.0 (§S3), so it cannot be the gate.
+  - **Normalising:** bill-to and vendor name keep only the first line; `$` → USD (a missing currency is assumed USD per A1, with a note); SKU taken out of `Description (SKU)`; the date is parsed from the *printed* text, not the model's ISO string (ambiguous numeric dates follow the vendor locale and are noted).
 
 ### S5 · Internal consistency
-Is the invoice consistent with itself, before comparing it to anything else? Line maths, subtotal, tax, total, required fields, dates, currency, bill-to entity. → R10, R20–R26.
+Is the invoice consistent with itself, before comparing it to anything else? Line maths, subtotal, tax, total, required fields, dates, bill-to entity. → R10, R20–R22, R24, R26. (R23 tax rate needs the PO, so it runs in S9; R25 currency runs in S7.)
+- A bill-to that is clearly another company (similarity < 60%) is the only REJECT here. A partial match holds for a person (P4), and so does a missing bill-to.
 
 ### S6 · Vendor match
 Match against `vendor_master` by tax ID first (exact), then by normalised name / aliases (fuzzy). Check status, tax ID consistency and **remit-to bank account**.
@@ -134,11 +151,16 @@ Match against `vendor_master` by tax ID first (exact), then by normalised name /
 
 → R30–R34.
 
+- **How (implemented):** link by tax ID, then bank account, exact. If the tax ID belongs to one vendor and the account to another → R31. A linked vendor whose account differs → R31, and if the invoice's own note says the bank details changed, the message says that this is the classic wording of payment-redirection fraud and names the phone number **on file** to call (A9).
+- With no hard match, a name match (≥ 88%) is only a candidate. If the invoice prints a tax ID or account that doesn't match → R33 FRAUD_REVIEW. If it prints neither → R33 VENDOR_FOLLOWUP: unconfirmed, not evidence of fraud. PO and duplicate checks still run against the candidate so the reviewer sees the whole picture, and the headline names the vendor *as printed* with "(identity not confirmed)", never as the master record it resembles.
+
 ### S7 · PO match
 - **Explicit PO reference:** look it up; must exist, belong to this vendor and be open.
 - **No PO reference:** candidate search across the vendor's open POs with a scoring model (R41).
 - **Line matching:** each invoice line is mapped to a PO line by SKU (exact) or description similarity (fuzzy token match; semantic similarity as tie-break, with its score logged). Unit price is checked against tolerance.
-- → R40–R43.
+- → R40–R43, R25.
+- **How (implemented):** R43 compares the subtotal with the *same quantities at PO prices* (Σ invoice qty × PO price), so a partial delivery (HP07: 8 of 20 cabinets) passes, and a price change shows up as money (EC5: $750 over an allowed $156).
+- **Inferred PO scores on the test data:** EC3a, PO-3001 0.94 vs PO-3002 0.68 → inferred (INFO). EC3b, PO-3003, PO-3004 and PO-3009 all at 0.60 → R41 HOLD with the ranked list. `po_match.inference: strict` holds every inferred PO.
 
 ### S8 · Duplicate check
 The question is **"is this invoice billing a delivery we've already been billed for?"**, not "does it look like an earlier invoice?". Amount, items and PO describe *what* was ordered. A legitimate split delivery (several batches billed separately) looks exactly like a duplicate on those fields. So similarity alone is never treated as evidence.
@@ -158,6 +180,8 @@ The question is **"is this invoice billing a delivery we've already been billed 
 - **Cumulative check:** quantity and value already approved against this PO + this invoice ≤ PO. Any overage is calculated **per line** (R44).
 - **Split-to-avoid-approval check (R61):** looks at this vendor's recent invoices (7 days). Two or more invoices each just under the auto-approve ceiling (between 75% and 100% of it) that together exceed it → manager approval. If an earlier invoice in the group is approved but not yet paid, the system also **requests a payment block** on it.
 
+- **Over-billing policy (R44), a switch in `config/rules.yaml`:** `partial` (default: pay what fits, hold the excess for Procurement; standard "short-pay"), `hold_all`, or `reject_and_request_new_invoice` (for companies or ERPs that never pay part of an invoice). R44 stays PARTIAL even when nothing fits. S10 then holds the invoice for Procurement, unless a more specific hold already owns it. EC4a: the whole invoice is over PO-4001, but the real problem is "same delivery billed twice" (AP review), not a PO amendment.
+
 ### S10 · Decide
 Applies the precedence model in §7 to the full list of findings.
 
@@ -165,6 +189,9 @@ Applies the precedence model in §7 to the full list of findings.
 - Writes the run to `invoice_ledger` (only the approved portion consumes PO balance).
 - Stores the full **audit trail**: stage timings, extraction output, grounding, every finding, rule-set version, decision.
 - Produces the **decision record** (§8) and a **next action** (e.g. a drafted message to the vendor asking for a missing invoice number, or a fraud-review ticket).
+- **How (implemented, `app/db.py`):** one SQLite file (`data/runtime/invoices.db`, stdlib, nothing to install), seeded with the history and resettable for a fresh demo. A partial records the approved quantity per line. A hold records 0 but still counts for duplicates (A8). Nothing is written for an unreadable file or an exact file re-send. The full run (every stage, finding and grounded value) is saved as JSON for the run view and the audit trail.
+- **A10 as built:** S8–S11 run under one lock (read history → decide → write as one step). That is stricter than a per-PO lock, because duplicate and split-bill checks span POs. Extraction (the slow part) runs outside the lock.
+- **Fail-safe:** if anything crashes, the run still ends in S10/S11 with ON_HOLD. A bug can never approve an invoice.
 
 ---
 
@@ -257,7 +284,7 @@ Applies the precedence model in §7 to the full list of findings.
 3. **Confidence gate (P5):** if any critical field failed R11, the best possible outcome is `ON_HOLD`.
 4. If several HOLDs fire, the **highest-priority queue owns the invoice**, and the others are listed:
    `FRAUD_REVIEW > MANAGER_APPROVAL > PROCUREMENT > VENDOR_FOLLOWUP > AP_REVIEW`.
-5. `PARTIALLY_APPROVED` → approve up to the remaining PO balance per line (with proportional tax) and hold the overage.
+5. `PARTIALLY_APPROVED` → approve up to the remaining PO balance per line (with proportional tax) and hold the overage. If nothing is approvable, the invoice is `ON_HOLD` for Procurement instead.
 
 | Outcome | Meaning | Money moves? |
 |---|---|---|

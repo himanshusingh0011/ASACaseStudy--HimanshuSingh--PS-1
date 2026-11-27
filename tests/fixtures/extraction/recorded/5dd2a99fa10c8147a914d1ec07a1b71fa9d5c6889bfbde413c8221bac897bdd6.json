@@ -1,0 +1,134 @@
+{
+  "source": "recorded",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "recorded_at": "2026-11-27T19:41:00.512+00:00",
+  "file": "HP02_meridian_MOS-5571.pdf",
+  "extraction": {
+    "vendor_name": {
+      "value": "Meridian Office Solutions Co.",
+      "confidence": 1.0,
+      "source_text": "Meridian Office Solutions Co."
+    },
+    "vendor_address": {
+      "value": "220 W 36th St, New York, NY 10018",
+      "confidence": 1.0,
+      "source_text": "220 W 36th St, New York, NY 10018"
+    },
+    "vendor_tax_id": {
+      "value": "27-1928374",
+      "confidence": 1.0,
+      "source_text": "27-1928374"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.\n400 Foundry Road\nDayton, OH 45402",
+      "confidence": 1.0,
+      "source_text": "Halden Manufacturing Inc.\n400 Foundry Road\nDayton, OH 45402"
+    },
+    "invoice_number": {
+      "value": "MOS-5571",
+      "confidence": 1.0,
+      "source_text": "MOS-5571"
+    },
+    "invoice_date": {
+      "value": "2026-11-20",
+      "confidence": 1.0,
+      "source_text": "11/20/2026"
+    },
+    "due_date": {
+      "value": "2026-12-20",
+      "confidence": 1.0,
+      "source_text": "12/20/2026"
+    },
+    "po_reference": {
+      "value": "PO-3007",
+      "confidence": 1.0,
+      "source_text": "PO-3007"
+    },
+    "delivery_reference": {
+      "value": "DN-MOS-2301",
+      "confidence": 1.0,
+      "source_text": "DN-MOS-2301"
+    },
+    "delivery_date": {
+      "value": "2026-11-19",
+      "confidence": 1.0,
+      "source_text": "11/19/2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 1.0,
+      "source_text": "USD"
+    },
+    "line_items": [
+      {
+        "description": "Stackable guest chair",
+        "quantity": 40,
+        "unit_price": 68.0,
+        "amount": 2720.0,
+        "confidence": 1.0,
+        "sku": "SC-4",
+        "source_text": "Stackable guest chair   SC-4   40   $68.00   $2,720.00"
+      },
+      {
+        "description": "Coat rack",
+        "quantity": 10,
+        "unit_price": 54.0,
+        "amount": 540.0,
+        "confidence": 1.0,
+        "sku": "CR-2",
+        "source_text": "Coat rack   CR-2   10   $54.00   $540.00"
+      }
+    ],
+    "subtotal": {
+      "value": 3260.0,
+      "confidence": 1.0,
+      "source_text": "$3,260.00"
+    },
+    "tax_amount": {
+      "value": 260.8,
+      "confidence": 1.0,
+      "source_text": "$260.80"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 1.0,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 3520.8,
+      "confidence": 1.0,
+      "source_text": "$3,520.80"
+    },
+    "bank_name": {
+      "value": "Hudson Commerce Bank",
+      "confidence": 1.0,
+      "source_text": "Hudson Commerce Bank"
+    },
+    "bank_account": {
+      "value": "000333448812",
+      "confidence": 1.0,
+      "source_text": "000333448812"
+    },
+    "bank_routing": {
+      "value": "021000021",
+      "confidence": 1.0,
+      "source_text": "021000021"
+    },
+    "notes_text": {
+      "value": "Payment due by 12/20/2026 (net 30 days). Thank you!",
+      "confidence": 1.0,
+      "source_text": "Payment due by 12/20/2026 (net 30 days). Thank you!"
+    }
+  }
+}

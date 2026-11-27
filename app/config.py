@@ -1,6 +1,7 @@
 """Paths, settings (from environment / .env) and rule thresholds."""
 from __future__ import annotations
 
+import datetime as dt
 import os
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -36,17 +37,26 @@ class Settings:
     # live   = cache -> live providers only
     # replay = recorded replay -> simulated replay only (no network)
     extraction_mode: str = "auto"
-    gemini_api_key: str | None = None
+    # repr=False: keys never appear when settings are printed (logs, test failures, tracebacks)
+    gemini_api_key: str | None = field(default=None, repr=False)
     gemini_model_text: str = "gemini-flash-lite-latest"   # native PDFs (text layer + image)
     gemini_model_vision: str = "gemini-flash-latest"      # scanned pages
-    groq_api_key: str | None = None
+    gemini_model_fallback: str | None = "gemini-flash-lite-latest"   # when the first model is busy
+    groq_api_key: str | None = field(default=None, repr=False)
     groq_model: str | None = None                          # must support image input
     cache_dir: Path = field(default_factory=lambda: RUNTIME_DIR / "extraction_cache")
+    ocr_cache_dir: Path | None = field(default_factory=lambda: RUNTIME_DIR / "ocr_cache")
+    db_path: Path = field(default_factory=lambda: RUNTIME_DIR / "invoices.db")
+    as_of_date: str | None = None       # "today" for date rules (R24); None = the real date
     rules: dict = field(default_factory=dict)
 
     @property
     def rules_version(self) -> str:
         return str(self.rules.get("version", "unversioned"))
+
+    @property
+    def today(self) -> dt.date:
+        return dt.date.fromisoformat(self.as_of_date) if self.as_of_date else dt.date.today()
 
 
 def load_rules(path: Path = RULES_FILE) -> dict:
@@ -62,7 +72,9 @@ def get_settings() -> Settings:
         gemini_api_key=env("GEMINI_API_KEY") or None,
         gemini_model_text=env("GEMINI_MODEL_TEXT", "gemini-flash-lite-latest"),
         gemini_model_vision=env("GEMINI_MODEL_VISION", "gemini-flash-latest"),
+        gemini_model_fallback=env("GEMINI_MODEL_FALLBACK", "gemini-flash-lite-latest") or None,
         groq_api_key=env("GROQ_API_KEY") or None,
         groq_model=env("GROQ_MODEL") or None,
+        as_of_date=env("AS_OF_DATE") or None,
         rules=load_rules(),
     )

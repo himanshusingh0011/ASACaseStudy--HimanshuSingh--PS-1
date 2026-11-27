@@ -6,7 +6,7 @@ import pytest
 
 from app.config import REPLAY_RECORDED_DIR, REPLAY_SIMULATED_DIR
 from app.extraction.chain import ExtractionChain
-from app.extraction.providers.base import ExtractionRequest, ProviderError, RateLimited
+from app.extraction.providers.base import ExtractionRequest, Overloaded, ProviderError, RateLimited
 from app.extraction.providers.gemini import GeminiProvider
 from app.extraction.providers.groq import GroqProvider
 from app.extraction.store import ExtractionCache, ReplayStore
@@ -19,20 +19,23 @@ REQ = ExtractionRequest("sys", "user", [b"\xff\xd8jpeg"], scanned=False)
 
 
 class Fake:
-    def __init__(self, name, result=None, error=None, available=True):
-        self.name, self.result, self.error, self._available = name, result, error, available
+    """errors: {model: exception}; models without an error return `result`."""
+    def __init__(self, name, result=None, error=None, available=True, models=None, errors=None):
+        self.name, self.result, self._available = name, result, available
+        self.models = models or [f"{name}-model"]
+        self.errors = errors or ({self.models[0]: error} if error else {})
         self.calls = 0
 
     def available(self):
         return self._available
 
-    def model_for(self, request):
-        return f"{self.name}-model"
+    def models_for(self, request):
+        return self.models
 
-    def extract(self, request):
+    def extract(self, request, model):
         self.calls += 1
-        if self.error:
-            raise self.error
+        if model in self.errors:
+            raise self.errors[model]
         return self.result
 
 
@@ -47,7 +50,7 @@ def chain(tmp_path, providers, mode="auto", replay=True):
 def test_every_scenario_extracts_in_replay_mode(make_ctx, settings, tmp_path, path):
     ctx = make_ctx(path)
     findings, summary = s3_extract.run(ctx, chain(tmp_path, [], mode="replay"))
-    assert ctx.extraction is not None and summary["source"] == "replay:simulated"
+    assert ctx.extraction is not None and summary["source"] in {"replay:recorded", "replay:simulated"}
     assert not [f for f in findings if f.severity == Severity.HOLD]
 
 
@@ -94,6 +97,15 @@ def test_falls_back_on_rate_limit_then_caches(tmp_path):
     assert r.attempts[0]["kind"] == "rate_limited"
     r2 = c.run("abc", REQ)                       # second time: cache, no provider call
     assert r2.source == "cache" and groq.calls == 1
+
+
+def test_busy_model_falls_back_to_second_model_of_same_provider(tmp_path):
+    gem = Fake("gemini", result=GOOD, models=["flash", "flash-lite"],
+               errors={"flash": Overloaded("HTTP 503")})
+    r = chain(tmp_path, [gem]).run("abc", REQ)
+    assert r.source == "gemini" and r.model == "flash-lite"
+    assert [(a["model"], a["ok"], a.get("kind")) for a in r.attempts] == [
+        ("flash", False, "overloaded"), ("flash-lite", True, None)]
 
 
 def test_schema_invalid_reply_moves_to_next_provider(tmp_path):
@@ -151,7 +163,7 @@ def test_gemini_request_shape_and_parse():
         return httpx.Response(200, json=_gemini_reply(GOOD))
 
     g = GeminiProvider("k-test", "lite", "vision", client=httpx.Client(transport=httpx.MockTransport(handler)))
-    out = g.extract(REQ)
+    out = g.extract(REQ, "lite")
     assert out == GOOD
     assert seen["url"].endswith("/lite:generateContent") and seen["key"] == "k-test"
     assert "k-test" not in seen["url"]                                  # key never in the URL
@@ -160,24 +172,33 @@ def test_gemini_request_shape_and_parse():
     assert seen["body"]["contents"][0]["parts"][1]["inline_data"]["mime_type"] == "image/jpeg"
 
 
-def test_gemini_uses_vision_model_for_scans():
-    g = GeminiProvider("k", "lite", "vision")
-    assert g.model_for(ExtractionRequest("s", "u", scanned=True)) == "vision"
+def test_gemini_model_order():
+    g = GeminiProvider("k", "lite", "vision", model_fallback="lite")
+    assert g.models_for(ExtractionRequest("s", "u", scanned=True)) == ["vision", "lite"]
+    assert g.models_for(ExtractionRequest("s", "u", scanned=False)) == ["lite"]   # no duplicate call
 
 
-@pytest.mark.parametrize("status,exc", [(429, RateLimited), (500, ProviderError)])
+def test_gemini_timeout_is_overloaded():
+    def handler(request):
+        raise httpx.ReadTimeout("slow", request=request)
+    g = GeminiProvider("k", "m", "m", client=httpx.Client(transport=httpx.MockTransport(handler)))
+    with pytest.raises(Overloaded):
+        g.extract(REQ, "m")
+
+
+@pytest.mark.parametrize("status,exc", [(429, RateLimited), (503, Overloaded), (400, ProviderError)])
 def test_gemini_http_errors(status, exc):
     g = GeminiProvider("k", "m", "m", client=httpx.Client(
         transport=httpx.MockTransport(lambda r: httpx.Response(status, text="no"))))
     with pytest.raises(exc):
-        g.extract(REQ)
+        g.extract(REQ, "m")
 
 
 def test_gemini_blocked_reply_is_an_error():
     g = GeminiProvider("k", "m", "m", client=httpx.Client(transport=httpx.MockTransport(
         lambda r: httpx.Response(200, json={"promptFeedback": {"blockReason": "OTHER"}}))))
     with pytest.raises(ProviderError):
-        g.extract(REQ)
+        g.extract(REQ, "m")
 
 
 def test_groq_request_shape_and_fenced_json():
@@ -190,7 +211,7 @@ def test_groq_request_shape_and_fenced_json():
             "content": "```json\n" + json.dumps(GOOD) + "\n```"}}]})
 
     g = GroqProvider("g-test", "some-vision-model", client=httpx.Client(transport=httpx.MockTransport(handler)))
-    assert g.extract(REQ) == GOOD
+    assert g.extract(REQ, "some-vision-model") == GOOD
     assert seen["auth"] == "Bearer g-test"
     assert seen["body"]["response_format"] == {"type": "json_object"}
     assert seen["body"]["messages"][1]["content"][1]["image_url"]["url"].startswith("data:image/jpeg;base64,")

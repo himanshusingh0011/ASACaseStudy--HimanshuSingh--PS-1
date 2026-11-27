@@ -1,0 +1,135 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "HP06_apex_INV-AIS-1075_scan.pdf",
+  "scenario": "HP06",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Apex Industrial Supply LLC",
+      "confidence": 0.88,
+      "source_text": "Apex Industrial Supply LLC"
+    },
+    "vendor_address": {
+      "value": "1180 W Fulton St, Chicago, IL 60607",
+      "confidence": 0.88,
+      "source_text": "1180 W Fulton St, Chicago, IL 60607"
+    },
+    "vendor_tax_id": {
+      "value": "84-1234567",
+      "confidence": 0.88,
+      "source_text": "84-1234567"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.88,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-AIS-1075",
+      "confidence": 0.88,
+      "source_text": "INV-AIS-1075"
+    },
+    "invoice_date": {
+      "value": "2026-11-24",
+      "confidence": 0.88,
+      "source_text": "11/24/2026"
+    },
+    "due_date": {
+      "value": "2026-12-24",
+      "confidence": 0.88,
+      "source_text": "12/24/2026"
+    },
+    "po_reference": {
+      "value": "PO-1004",
+      "confidence": 0.88,
+      "source_text": "PO-1004"
+    },
+    "delivery_reference": {
+      "value": "DN-AIS-7819",
+      "confidence": 0.88,
+      "source_text": "DN-AIS-7819"
+    },
+    "delivery_date": {
+      "value": "2026-11-23",
+      "confidence": 0.88,
+      "source_text": "11/23/2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.88,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "PF-K",
+        "description": "Pneumatic fitting kit",
+        "quantity": 80.0,
+        "unit_price": 34.0,
+        "amount": 2720.0,
+        "confidence": 0.88,
+        "source_text": "Pneumatic fitting kit (PF-K)  80  $34.00  $2,720.00"
+      },
+      {
+        "sku": "AH-50",
+        "description": "Air hose 50 ft",
+        "quantity": 40.0,
+        "unit_price": 47.5,
+        "amount": 1900.0,
+        "confidence": 0.88,
+        "source_text": "Air hose 50 ft (AH-50)  40  $47.50  $1,900.00"
+      }
+    ],
+    "subtotal": {
+      "value": 4620.0,
+      "confidence": 0.88,
+      "source_text": "$4,620.00"
+    },
+    "tax_amount": {
+      "value": 369.6,
+      "confidence": 0.88,
+      "source_text": "$369.60"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 0.88,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 4989.6,
+      "confidence": 0.88,
+      "source_text": "$4,989.60"
+    },
+    "bank_name": {
+      "value": "First Lakeshore Bank",
+      "confidence": 0.88,
+      "source_text": "First Lakeshore Bank"
+    },
+    "bank_account": {
+      "value": "000111227730",
+      "confidence": 0.88,
+      "source_text": "000111227730"
+    },
+    "bank_routing": {
+      "value": "071000013",
+      "confidence": 0.88,
+      "source_text": "071000013"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

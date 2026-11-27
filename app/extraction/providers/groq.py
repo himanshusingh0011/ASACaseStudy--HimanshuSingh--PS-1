@@ -10,7 +10,7 @@ import base64
 import httpx
 
 from ..prompt import schema_instructions
-from .base import ExtractionRequest, ProviderError, RateLimited, parse_json_text
+from .base import ExtractionRequest, Overloaded, ProviderError, RateLimited, parse_json_text
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
 
@@ -27,16 +27,16 @@ class GroqProvider:
     def available(self) -> bool:
         return bool(self.api_key and self.model)
 
-    def model_for(self, request: ExtractionRequest) -> str:
-        return self.model or ""
+    def models_for(self, request: ExtractionRequest) -> list[str]:
+        return [self.model] if self.model else []
 
-    def build_payload(self, request: ExtractionRequest) -> dict:
+    def build_payload(self, request: ExtractionRequest, model: str | None = None) -> dict:
         content: list[dict] = [{"type": "text", "text": request.user_prompt}]
         for img in request.images_jpeg[:5]:   # keep requests small for free-tier limits
             content.append({"type": "image_url", "image_url": {
                 "url": "data:image/jpeg;base64," + base64.b64encode(img).decode("ascii")}})
         return {
-            "model": self.model,
+            "model": model or self.model,
             "temperature": 0,
             "response_format": {"type": "json_object"},
             "messages": [
@@ -45,14 +45,18 @@ class GroqProvider:
             ],
         }
 
-    def extract(self, request: ExtractionRequest) -> dict:
+    def extract(self, request: ExtractionRequest, model: str | None = None) -> dict:
         try:
             resp = self.client.post(URL, headers={"Authorization": f"Bearer {self.api_key}"},
-                                    json=self.build_payload(request))
+                                    json=self.build_payload(request, model))
+        except httpx.TimeoutException as exc:
+            raise Overloaded(f"timed out: {exc}") from exc
         except httpx.HTTPError as exc:
             raise ProviderError(f"network error: {exc}") from exc
         if resp.status_code == 429:
             raise RateLimited("Groq rate limit reached (HTTP 429)")
+        if resp.status_code in (500, 503, 504):
+            raise Overloaded(f"Groq HTTP {resp.status_code}: model busy")
         if resp.status_code >= 400:
             raise ProviderError(f"Groq HTTP {resp.status_code}: {resp.text[:300]}")
         try:

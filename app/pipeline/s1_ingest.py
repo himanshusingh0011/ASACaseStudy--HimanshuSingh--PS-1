@@ -80,7 +80,9 @@ def run(ctx: RunContext) -> tuple[list[Finding], dict]:
             "R02", Severity.REJECT, STAGE,
             f"This exact file was already processed as {seen['invoice_no']} "
             f"({seen.get('decision', 'unknown')}"
-            + (f", paid {seen['paid_date']}" if seen.get("paid_date") else "") + ").",
+            + (f", paid {seen['paid_date']}" if seen.get("paid_date") else "") + ")."
+            + (f" The original is still waiting in {seen['owner_queue'].replace('_', ' ').title()}; this "
+               "copy adds nothing." if seen.get("decision") == "ON_HOLD" and seen.get("owner_queue") else ""),
             {"previous_run": seen.get("run_id"), "invoice_no": seen.get("invoice_no"),
              "sha256": ctx.sha256}))
     return findings, summary

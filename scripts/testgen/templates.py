@@ -1,8 +1,12 @@
-"""Three invoice layouts, so the extractor visibly handles format variety.
+"""Five invoice layouts, so the extractor visibly handles format variety.
 
 A  "ERP printout"  DejaVu Sans, dark header band, gridded table, ISO dates, plain numbers
 B  "Minimal"       Helvetica, no grid, "Nov 23, 2026" dates, "$1,234.50"
 C  "Letterhead"    Times, centred letterhead, shaded rows, "23 November 2026" dates
+D  "Modern"        Helvetica, colour accent bar, monogram, label-above-value fields,
+                   zebra table, "11/23/2026" dates, "Amount due" box
+E  "Legacy ERP"    Courier on green-bar paper, ALL CAPS, "23-NOV-2026" dates,
+                   quantities "120.00", 4-decimal unit prices, no currency symbols
 
 Each template also supports: hidden white micro-text (EC5), a rubber stamp (EC4b),
 a missing PO field (EC3), delivery/service references with custom labels, and
@@ -60,6 +64,22 @@ def _date_us(d: dt.date) -> str:
 
 def _date_long(d: dt.date) -> str:
     return f"{d.day} {d.strftime('%B %Y')}"
+
+
+def _date_numeric(d: dt.date) -> str:
+    return f"{d.month:02d}/{d.day:02d}/{d.year}"
+
+
+def _date_erp(d: dt.date) -> str:
+    return d.strftime("%d-%b-%Y").upper()
+
+
+def _qty2(q: int) -> str:
+    return f"{q:,.2f}"
+
+
+def _unit4(d: Decimal) -> str:
+    return f"{d:,.4f}"
 
 
 def _tax_label(inv: Invoice) -> str:
@@ -370,11 +390,227 @@ def template_c(c: canvas.Canvas, inv: Invoice) -> None:
     _hidden_text(c, inv, font)
 
 
+# ---------------------------------------------------------------- template D
+def template_d(c: canvas.Canvas, inv: Invoice) -> None:
+    font, bold = "Helvetica", "Helvetica-Bold"
+    teal, light, grey = colors.HexColor("#0f766e"), colors.HexColor("#eef5f4"), colors.HexColor("#5b6b73")
+    v = inv.vendor
+
+    # Accent bar and monogram (white initials on a coloured tile)
+    c.setFillColor(teal)
+    c.rect(0, 0, 14, H, fill=1, stroke=0)
+    c.roundRect(MARGIN, H - 88, 42, 42, 7, fill=1, stroke=0)
+    initials = "".join(w[0] for w in v["legal_name"].split()[:2]).upper()
+    c.setFillColor(colors.white)
+    c.setFont(bold, 16)
+    c.drawCentredString(MARGIN + 21, H - 73, initials)
+
+    c.setFillColor(colors.black)
+    c.setFont(bold, 13)
+    c.drawString(MARGIN + 54, H - 60, v["legal_name"])
+    c.setFont(font, 8.5)
+    c.setFillColor(grey)
+    c.drawString(MARGIN + 54, H - 73, ", ".join(v["address"]))
+    c.drawString(MARGIN + 54, H - 84, f"{v['email']}   /   {v['phone']}   /   TIN {v['tax_id']}")
+
+    c.setFillColor(teal)
+    c.setFont(font, 30)
+    c.drawRightString(W - MARGIN, H - 66, "Invoice")
+    c.setFont(font, 8)
+    c.setFillColor(grey)
+    c.drawRightString(W - MARGIN, H - 84, f"Amount due  {_usd(inv.total)}")
+
+    # Billed to (left) and details as label-above-value pairs (right, two columns)
+    top = H - 128
+    c.setFont(bold, 7.5)
+    c.setFillColor(grey)
+    c.drawString(MARGIN, top, "BILLED TO")
+    c.setFillColor(colors.black)
+    c.setFont(bold, 10)
+    c.drawString(MARGIN, top - 14, inv.buyer["name"])
+    c.setFont(font, 9.5)
+    for i, text in enumerate(inv.buyer["address"]):
+        c.drawString(MARGIN, top - 28 - i * 12, text)
+
+    labels = dict(invoice_no="Invoice number", date="Issue date", due="Due date", po="PO number",
+                  delivery="Delivery note", delivered="Delivery date", service="Service period")
+    rows = _meta_rows(inv, _date_numeric, labels)
+    for i, (label, value) in enumerate(rows):
+        x = 300 + (i % 2) * 140
+        y = top - (i // 2) * 28
+        c.setFont(bold, 7.5)
+        c.setFillColor(grey)
+        c.drawString(x, y, label.upper().rstrip(":"))
+        c.setFont(font, 10)
+        c.setFillColor(colors.black)
+        c.drawString(x, y - 13, value)
+    meta_bottom = top - ((len(rows) - 1) // 2) * 28 - 13
+
+    # Items: coloured header, zebra rows, no grid
+    data = [["Description", "SKU", "Qty", "Unit price", "Amount"]]
+    for line in inv.lines:
+        data.append([line.description, line.sku or "-", _qty(line.qty),
+                     _usd(line.unit_price), _usd(line.amount)])
+    items = Table(data, colWidths=[222, 80, 50, 85, 95])
+    items.setStyle(TableStyle([
+        ("FONT", (0, 0), (-1, 0), bold, 8.5),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("BACKGROUND", (0, 0), (-1, 0), teal),
+        ("FONT", (0, 1), (-1, -1), font, 9.5),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, light]),
+        ("LINEBELOW", (0, -1), (-1, -1), 0.8, teal),
+        ("ALIGN", (2, 0), (-1, -1), "RIGHT"),
+        ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+    ]))
+    items_bottom = _draw_table(c, items, MARGIN, min(meta_bottom, top - 52) - 26, W - 2 * MARGIN)
+
+    # Totals in a shaded box
+    totals = Table([
+        ["Subtotal", _usd(inv.subtotal)],
+        [_tax_label(inv), _usd(inv.tax)],
+        ["Amount due (USD)", _usd(inv.total)],
+    ], colWidths=[120, 95])
+    totals.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), light),
+        ("FONT", (0, 0), (-1, 1), font, 9.5),
+        ("FONT", (0, 2), (-1, 2), bold, 11),
+        ("TEXTCOLOR", (0, 2), (-1, 2), teal),
+        ("LINEABOVE", (0, 2), (-1, 2), 0.8, teal),
+        ("ALIGN", (1, 0), (1, -1), "RIGHT"),
+        ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+    ]))
+    totals_top = items_bottom - 16
+    totals_bottom = _draw_table(c, totals, W - MARGIN - 215, totals_top, 215)
+
+    # Payment details in an outlined box
+    bank = v["bank"]
+    c.setStrokeColor(colors.HexColor("#b9cfcc"))
+    c.setLineWidth(0.8)
+    c.roundRect(MARGIN, totals_top - 76, 240, 76, 5, stroke=1, fill=0)
+    c.setFont(bold, 7.5)
+    c.setFillColor(grey)
+    c.drawString(MARGIN + 12, totals_top - 16, "PAYMENT DETAILS")
+    c.setFillColor(colors.black)
+    c.setFont(font, 9.5)
+    c.drawString(MARGIN + 12, totals_top - 32, f"Bank: {bank['name']}")
+    c.drawString(MARGIN + 12, totals_top - 46, f"Account no.: {bank['account']}")
+    c.drawString(MARGIN + 12, totals_top - 60, f"ABA routing: {bank['routing']}")
+
+    if inv.stamp:
+        _stamp(c, inv.stamp, W - 175, totals_bottom - 60)
+
+    c.setFont(font, 8)
+    c.setFillColor(grey)
+    c.drawString(MARGIN, 40, f"Payment due by {_date_numeric(inv.due_date)} (net {_terms(inv)} days). Thank you!")
+    c.drawRightString(W - MARGIN, 40, "Page 1 of 1")
+
+    _hidden_text(c, inv, font)
+
+
+# ---------------------------------------------------------------- template E
+def template_e(c: canvas.Canvas, inv: Invoice) -> None:
+    font, bold = "Courier", "Courier-Bold"
+    v = inv.vendor
+    up = str.upper
+
+    # Green-bar continuous paper: alternating bands behind the text
+    c.setFillColor(colors.HexColor("#e2f0e2"))
+    y = H - 40
+    for i in range(30):
+        if i % 2 == 0:
+            c.rect(MARGIN - 14, y - 36, W - 2 * MARGIN + 28, 36, fill=1, stroke=0)
+        y -= 36
+        if y < 50:
+            break
+    c.setFillColor(colors.black)
+
+    lh = 12
+    y = H - 62
+    c.setFont(bold, 11)
+    c.drawString(MARGIN, y, up(v["legal_name"]))
+    c.drawRightString(W - MARGIN, y, "I N V O I C E")
+    c.setFont(font, 9)
+    c.drawString(MARGIN, y - lh, up(", ".join(v["address"])))
+    c.drawString(MARGIN, y - 2 * lh, f"TEL {v['phone']}   TAX ID {v['tax_id']}")
+
+    labels = dict(invoice_no="DOCUMENT NO.", date="DOC DATE", due="DUE DATE", po="CUST PO",
+                  delivery="DELIV NOTE", delivered="SHIP DATE", service="SVC PERIOD")
+    rows = _meta_rows(inv, _date_erp, labels)
+    for i, (label, value) in enumerate(rows):
+        yy = y - (i + 1) * lh - 4
+        c.drawString(360, yy, up(label.rstrip(":")))
+        c.drawString(450, yy, up(value))
+    meta_bottom = y - len(rows) * lh - 4
+
+    yy = y - 4 * lh - 8
+    c.drawString(MARGIN, yy, "SOLD TO:")
+    for i, text in enumerate([inv.buyer["name"], *inv.buyer["address"]]):
+        c.drawString(MARGIN + 60, yy - i * lh, up(text))
+
+    y = min(meta_bottom, yy - 2 * lh) - 22
+    dash = "-" * 98
+    c.drawString(MARGIN, y, dash)
+    y -= lh
+    cols = [(MARGIN, "LN", "l"), (MARGIN + 22, "ITEM", "l"), (MARGIN + 110, "DESCRIPTION", "l"),
+            (MARGIN + 350, "QTY UOM", "r"), (MARGIN + 445, "UNIT PRICE", "r"), (W - MARGIN, "EXTENDED", "r")]
+    c.setFont(bold, 9)
+    for x, title, align in cols:
+        (c.drawString if align == "l" else c.drawRightString)(x, y, title)
+    c.setFont(font, 9)
+    y -= 4
+    c.drawString(MARGIN, y - 6, dash)
+    y -= 6
+    for n, line in enumerate(inv.lines, start=1):
+        y -= lh + 2
+        c.drawString(MARGIN, y, f"{n:>2}")
+        c.drawString(MARGIN + 22, y, up(line.sku or "-"))
+        c.drawString(MARGIN + 110, y, up(line.description)[:38])
+        c.drawRightString(MARGIN + 350, y, f"{_qty2(line.qty)} EA")
+        c.drawRightString(MARGIN + 445, y, _unit4(line.unit_price))
+        c.drawRightString(W - MARGIN, y, _num(line.amount))
+    y -= 8
+    c.drawString(MARGIN, y, dash)
+
+    tax = ("SALES TAX EXEMPT" if inv.tax_rate == 0
+           else f"SALES TAX {(inv.tax_rate * 100):.3f}%")
+    for label, value, b in [("NET AMOUNT", inv.subtotal, False), (tax, inv.tax, False),
+                            ("INVOICE TOTAL USD", inv.total, True)]:
+        y -= lh + 2
+        c.setFont(bold if b else font, 9)
+        c.drawString(MARGIN + 300, y, label)
+        c.drawRightString(W - MARGIN, y, _num(value))
+    totals_bottom = y
+
+    bank = v["bank"]
+    c.setFont(font, 9)
+    y -= 3 * lh
+    c.drawString(MARGIN, y, f"REMIT TO: {up(bank['name'])}")
+    c.drawString(MARGIN, y - lh, f"ACCT {bank['account']}   ABA {bank['routing']}")
+    c.drawString(MARGIN, y - 2 * lh, f"TERMS: NET {_terms(inv)} DAYS   QUOTE DOCUMENT NO. WITH PAYMENT")
+
+    if inv.stamp:
+        _stamp(c, inv.stamp, W - 175, totals_bottom - 60)
+
+    c.drawCentredString(W / 2, 40, "*** END OF DOCUMENT ***   PAGE 1 OF 1")
+
+    _hidden_text(c, inv, font)
+
+
 def _terms(inv: Invoice) -> int:
     return (inv.due_date - inv.invoice_date).days
 
 
-TEMPLATES = {"A": template_a, "B": template_b, "C": template_c}
+TEMPLATES = {"A": template_a, "B": template_b, "C": template_c, "D": template_d, "E": template_e}
+
+# How each layout prints values. Used to build replay fixtures whose source_text
+# matches the page exactly (scripts/make_replay_fixtures.py).
+FORMATS = {
+    "A": dict(date=_date_iso, money=_num, unit=_num, qty=_qty, upper=False),
+    "B": dict(date=_date_us, money=_usd, unit=_usd, qty=_qty, upper=False),
+    "C": dict(date=_date_long, money=_usd, unit=_usd, qty=_qty, upper=False),
+    "D": dict(date=_date_numeric, money=_usd, unit=_usd, qty=_qty, upper=False),
+    "E": dict(date=_date_erp, money=_num, unit=_unit4, qty=_qty2, upper=True),
+}
 
 
 def render_invoice(inv: Invoice, out_path: Path) -> None:

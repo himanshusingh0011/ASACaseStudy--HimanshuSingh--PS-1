@@ -1,0 +1,134 @@
+{
+  "source": "recorded",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "recorded_at": "2026-11-27T11:32:40.552+00:00",
+  "file": "EC5_summit_INV-SSG-2207.pdf",
+  "extraction": {
+    "vendor_name": {
+      "value": "Summit Safety Gear Inc.",
+      "confidence": 1.0,
+      "source_text": "Summit Safety Gear Inc."
+    },
+    "vendor_address": {
+      "value": "9 Summer St, Boston, MA 02110",
+      "confidence": 1.0,
+      "source_text": "9 Summer St, Boston, MA 02110"
+    },
+    "vendor_tax_id": {
+      "value": "52-8899001",
+      "confidence": 1.0,
+      "source_text": "52-8899001"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 1.0,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-SSG-2207",
+      "confidence": 1.0,
+      "source_text": "INV-SSG-2207"
+    },
+    "invoice_date": {
+      "value": "2026-11-21",
+      "confidence": 1.0,
+      "source_text": "2026-11-21"
+    },
+    "due_date": {
+      "value": "2026-12-21",
+      "confidence": 1.0,
+      "source_text": "2026-12-21"
+    },
+    "po_reference": {
+      "value": "PO-5001",
+      "confidence": 1.0,
+      "source_text": "PO-5001"
+    },
+    "delivery_reference": {
+      "value": "DN-SSG-0931",
+      "confidence": 1.0,
+      "source_text": "DN-SSG-0931"
+    },
+    "delivery_date": {
+      "value": "2026-11-20",
+      "confidence": 1.0,
+      "source_text": "2026-11-20"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 1.0,
+      "source_text": "USD"
+    },
+    "line_items": [
+      {
+        "description": "Hi-vis safety vest",
+        "quantity": 300.0,
+        "unit_price": 14.5,
+        "amount": 4350.0,
+        "confidence": 1.0,
+        "sku": "SG-HV",
+        "source_text": "SG-HV   Hi-vis safety vest   300   14.50   4,350.00"
+      },
+      {
+        "description": "Hard hat",
+        "quantity": 150.0,
+        "unit_price": 28.0,
+        "amount": 4200.0,
+        "confidence": 1.0,
+        "sku": "SG-HH",
+        "source_text": "SG-HH   Hard hat   150   28.00   4,200.00"
+      }
+    ],
+    "subtotal": {
+      "value": 8550.0,
+      "confidence": 1.0,
+      "source_text": "8,550.00"
+    },
+    "tax_amount": {
+      "value": 684.0,
+      "confidence": 1.0,
+      "source_text": "684.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 1.0,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "total": {
+      "value": 9234.0,
+      "confidence": 1.0,
+      "source_text": "9,234.00"
+    },
+    "bank_name": {
+      "value": "Harborview Trust",
+      "confidence": 1.0,
+      "source_text": "Harborview Trust"
+    },
+    "bank_account": {
+      "value": "000666771234",
+      "confidence": 1.0,
+      "source_text": "000666771234"
+    },
+    "bank_routing": {
+      "value": "011000138",
+      "confidence": 1.0,
+      "source_text": "011000138"
+    },
+    "notes_text": {
+      "value": "Please quote INV-SSG-2207 with your payment.\nPayment terms: Net 30 days. Late payments may incur a 1.5% monthly charge.",
+      "confidence": 1.0,
+      "source_text": "Please quote INV-SSG-2207 with your payment.\nPayment terms: Net 30 days. Late payments may incur a 1.5% monthly charge."
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "HP09_clearwater_INV-CW-8866.pdf",
+  "scenario": "HP09",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Clearwater Packaging Co.",
+      "confidence": 0.97,
+      "source_text": "Clearwater Packaging Co."
+    },
+    "vendor_address": {
+      "value": "77 Harbor Way, Oakland, CA 94607",
+      "confidence": 0.97,
+      "source_text": "77 Harbor Way, Oakland, CA 94607"
+    },
+    "vendor_tax_id": {
+      "value": "45-5647382",
+      "confidence": 0.97,
+      "source_text": "45-5647382"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.97,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-CW-8866",
+      "confidence": 0.97,
+      "source_text": "INV-CW-8866"
+    },
+    "invoice_date": {
+      "value": "2026-11-25",
+      "confidence": 0.97,
+      "source_text": "25 November 2026"
+    },
+    "due_date": {
+      "value": "2026-12-25",
+      "confidence": 0.97,
+      "source_text": "25 December 2026"
+    },
+    "po_reference": {
+      "value": "PO-4004",
+      "confidence": 0.97,
+      "source_text": "PO-4004"
+    },
+    "delivery_reference": {
+      "value": "DN-5594",
+      "confidence": 0.97,
+      "source_text": "DN-5594"
+    },
+    "delivery_date": {
+      "value": "2026-11-24",
+      "confidence": 0.97,
+      "source_text": "24 November 2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "CB-24",
+        "description": "Corrugated box 24 in",
+        "quantity": 1500.0,
+        "unit_price": 2.4,
+        "amount": 3600.0,
+        "confidence": 0.97,
+        "source_text": "Corrugated box 24 in (CB-24)  1,500  $2.40  $3,600.00"
+      },
+      {
+        "sku": "EP-36",
+        "description": "Edge protector 36 in",
+        "quantity": 400.0,
+        "unit_price": 1.15,
+        "amount": 460.0,
+        "confidence": 0.97,
+        "source_text": "Edge protector 36 in (EP-36)  400  $1.15  $460.00"
+      }
+    ],
+    "subtotal": {
+      "value": 4060.0,
+      "confidence": 0.97,
+      "source_text": "$4,060.00"
+    },
+    "tax_amount": {
+      "value": 324.8,
+      "confidence": 0.97,
+      "source_text": "$324.80"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 0.97,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 4384.8,
+      "confidence": 0.97,
+      "source_text": "$4,384.80"
+    },
+    "bank_name": {
+      "value": "Bayside Savings Bank",
+      "confidence": 0.97,
+      "source_text": "Bayside Savings Bank"
+    },
+    "bank_account": {
+      "value": "000444559901",
+      "confidence": 0.97,
+      "source_text": "000444559901"
+    },
+    "bank_routing": {
+      "value": "121000248",
+      "confidence": 0.97,
+      "source_text": "121000248"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pydantic import ValidationError
 
 from ..models import now_iso
-from .providers.base import ExtractionRequest, Provider, ProviderError, RateLimited
+from .providers.base import ExtractionRequest, Overloaded, Provider, ProviderError, RateLimited
 from .schema import ExtractedInvoice
 from .store import ExtractionCache, ReplayStore
 
@@ -52,21 +52,24 @@ class ExtractionChain:
                 if not provider.available():
                     attempts.append({"source": provider.name, "ok": False, "error": "not configured"})
                     continue
-                model = provider.model_for(request)
-                t0 = time.perf_counter()
-                try:
-                    raw = provider.extract(request)
-                except RateLimited as exc:
-                    attempts.append(self._attempt(provider.name, model, t0, False, str(exc), "rate_limited"))
-                    continue
-                except ProviderError as exc:
-                    attempts.append(self._attempt(provider.name, model, t0, False, str(exc)))
-                    continue
-                inv = self._validate(raw, attempts, provider.name, model, t0)
-                if inv:
-                    self.cache.put(sha256, {"provider": provider.name, "model": model,
-                                            "created_at": now_iso(), "extraction": raw})
-                    return ChainResult(inv, provider.name, model, attempts)
+                for model in provider.models_for(request):
+                    t0 = time.perf_counter()
+                    try:
+                        raw = provider.extract(request, model)
+                    except RateLimited as exc:
+                        attempts.append(self._attempt(provider.name, model, t0, False, str(exc), "rate_limited"))
+                        continue
+                    except Overloaded as exc:
+                        attempts.append(self._attempt(provider.name, model, t0, False, str(exc), "overloaded"))
+                        continue
+                    except ProviderError as exc:
+                        attempts.append(self._attempt(provider.name, model, t0, False, str(exc)))
+                        continue
+                    inv = self._validate(raw, attempts, provider.name, model, t0)
+                    if inv:
+                        self.cache.put(sha256, {"provider": provider.name, "model": model,
+                                                "created_at": now_iso(), "extraction": raw})
+                        return ChainResult(inv, provider.name, model, attempts)
 
         if self.mode in {"auto", "replay"}:
             hit = self.replay.get(sha256)

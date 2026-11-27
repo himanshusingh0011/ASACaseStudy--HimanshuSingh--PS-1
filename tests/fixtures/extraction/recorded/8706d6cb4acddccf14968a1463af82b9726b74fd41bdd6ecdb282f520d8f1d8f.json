@@ -1,0 +1,143 @@
+{
+  "source": "recorded",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "recorded_at": "2026-11-27T19:41:10.107+00:00",
+  "file": "HP04_summit_INV-SSG-2214.pdf",
+  "extraction": {
+    "vendor_name": {
+      "value": "Summit Safety Gear Inc.",
+      "confidence": 1,
+      "source_text": "Summit Safety Gear Inc."
+    },
+    "vendor_address": {
+      "value": "9 Summer St, Boston, MA 02110",
+      "confidence": 1,
+      "source_text": "9 Summer St, Boston, MA 02110"
+    },
+    "vendor_tax_id": {
+      "value": "52-8899001",
+      "confidence": 1,
+      "source_text": "52-8899001"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.\n400 Foundry Road\nDayton, OH 45402",
+      "confidence": 1,
+      "source_text": "Halden Manufacturing Inc.\n400 Foundry Road\nDayton, OH 45402"
+    },
+    "invoice_number": {
+      "value": "INV-SSG-2214",
+      "confidence": 1,
+      "source_text": "INV-SSG-2214"
+    },
+    "invoice_date": {
+      "value": "2026-11-22",
+      "confidence": 1,
+      "source_text": "11/22/2026"
+    },
+    "due_date": {
+      "value": "2026-12-22",
+      "confidence": 1,
+      "source_text": "12/22/2026"
+    },
+    "po_reference": {
+      "value": "PO-5002",
+      "confidence": 1,
+      "source_text": "PO-5002"
+    },
+    "delivery_reference": {
+      "value": "DN-SSG-0940",
+      "confidence": 1,
+      "source_text": "DN-SSG-0940"
+    },
+    "delivery_date": {
+      "value": "2026-11-21",
+      "confidence": 1,
+      "source_text": "11/21/2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 1,
+      "source_text": "USD"
+    },
+    "line_items": [
+      {
+        "description": "Safety glasses",
+        "quantity": 500,
+        "unit_price": 4.8,
+        "amount": 2400.0,
+        "confidence": 1,
+        "sku": "SG-GL",
+        "source_text": "Safety glasses   SG-GL   500   $4.80   $2,400.00"
+      },
+      {
+        "description": "Ear plugs, box of 200",
+        "quantity": 40,
+        "unit_price": 26.0,
+        "amount": 1040.0,
+        "confidence": 1,
+        "sku": "SG-EP",
+        "source_text": "Ear plugs, box of 200   SG-EP   40   $26.00   $1,040.00"
+      },
+      {
+        "description": "First aid kit",
+        "quantity": 12,
+        "unit_price": 89.0,
+        "amount": 1068.0,
+        "confidence": 1,
+        "sku": "SG-FA",
+        "source_text": "First aid kit   SG-FA   12   $89.00   $1,068.00"
+      }
+    ],
+    "subtotal": {
+      "value": 4508.0,
+      "confidence": 1,
+      "source_text": "$4,508.00"
+    },
+    "tax_amount": {
+      "value": 360.64,
+      "confidence": 1,
+      "source_text": "$360.64"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 1,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "total": {
+      "value": 4868.64,
+      "confidence": 1,
+      "source_text": "$4,868.64"
+    },
+    "bank_name": {
+      "value": "Harborview Trust",
+      "confidence": 1,
+      "source_text": "Harborview Trust"
+    },
+    "bank_account": {
+      "value": "000666771234",
+      "confidence": 1,
+      "source_text": "000666771234"
+    },
+    "bank_routing": {
+      "value": "011000138",
+      "confidence": 1,
+      "source_text": "011000138"
+    },
+    "notes_text": {
+      "value": "Payment due by 12/22/2026 (net 30 days). Thank you!",
+      "confidence": 1,
+      "source_text": "Payment due by 12/22/2026 (net 30 days). Thank you!"
+    }
+  }
+}

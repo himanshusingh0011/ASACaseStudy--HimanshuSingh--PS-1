@@ -74,7 +74,7 @@
         "unit_price": 14.5,
         "amount": 4350.0,
         "confidence": 0.97,
-        "source_text": "Hi-vis safety vest (SG-HV)  300  $14.50  $4,350.00"
+        "source_text": "Hi-vis safety vest (SG-HV)  300  14.50  4,350.00"
       },
       {
         "sku": "SG-HH",
@@ -83,18 +83,18 @@
         "unit_price": 28.0,
         "amount": 4200.0,
         "confidence": 0.97,
-        "source_text": "Hard hat (SG-HH)  150  $28.00  $4,200.00"
+        "source_text": "Hard hat (SG-HH)  150  28.00  4,200.00"
       }
     ],
     "subtotal": {
       "value": 8550.0,
       "confidence": 0.97,
-      "source_text": "$8,550.00"
+      "source_text": "8,550.00"
     },
     "tax_amount": {
       "value": 684.0,
       "confidence": 0.97,
-      "source_text": "$684.00"
+      "source_text": "684.00"
     },
     "tax_rate": {
       "value": 0.08,
@@ -109,7 +109,7 @@
     "total": {
       "value": 9234.0,
       "confidence": 0.97,
-      "source_text": "$9,234.00"
+      "source_text": "9,234.00"
     },
     "bank_name": {
       "value": "Harborview Trust",

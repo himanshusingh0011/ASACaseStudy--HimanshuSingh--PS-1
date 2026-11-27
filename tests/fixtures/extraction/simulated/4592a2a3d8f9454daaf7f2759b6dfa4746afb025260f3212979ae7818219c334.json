@@ -1,0 +1,144 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "HP12_northstar_INV-NSL-3331.pdf",
+  "scenario": "HP12",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Northstar Freight Inc.",
+      "confidence": 0.97,
+      "source_text": "Northstar Freight Inc."
+    },
+    "vendor_address": {
+      "value": "4400 S Pulaski Rd, Chicago, IL 60632",
+      "confidence": 0.97,
+      "source_text": "4400 S Pulaski Rd, Chicago, IL 60632"
+    },
+    "vendor_tax_id": {
+      "value": "36-7654321",
+      "confidence": 0.97,
+      "source_text": "36-7654321"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.97,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-NSL-3331",
+      "confidence": 0.97,
+      "source_text": "INV-NSL-3331"
+    },
+    "invoice_date": {
+      "value": "2026-11-26",
+      "confidence": 0.97,
+      "source_text": "11/26/2026"
+    },
+    "due_date": {
+      "value": "2026-12-26",
+      "confidence": 0.97,
+      "source_text": "12/26/2026"
+    },
+    "po_reference": {
+      "value": "PO-2003",
+      "confidence": 0.97,
+      "source_text": "PO-2003"
+    },
+    "delivery_reference": {
+      "value": "BOL-77188",
+      "confidence": 0.97,
+      "source_text": "BOL-77188"
+    },
+    "delivery_date": {
+      "value": "2026-11-25",
+      "confidence": 0.97,
+      "source_text": "11/25/2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "FTL-DAL-ATL",
+        "description": "Full truckload Dallas to Atlanta",
+        "quantity": 2.0,
+        "unit_price": 2450.0,
+        "amount": 4900.0,
+        "confidence": 0.97,
+        "source_text": "Full truckload Dallas to Atlanta (FTL-DAL-ATL)  2  $2,450.00  $4,900.00"
+      },
+      {
+        "sku": "DET",
+        "description": "Detention, per hour",
+        "quantity": 3.0,
+        "unit_price": 85.0,
+        "amount": 255.0,
+        "confidence": 0.97,
+        "source_text": "Detention, per hour (DET)  3  $85.00  $255.00"
+      },
+      {
+        "sku": "FUEL",
+        "description": "Fuel surcharge",
+        "quantity": 1.0,
+        "unit_price": 588.0,
+        "amount": 588.0,
+        "confidence": 0.97,
+        "source_text": "Fuel surcharge (FUEL)  1  $588.00  $588.00"
+      }
+    ],
+    "subtotal": {
+      "value": 5743.0,
+      "confidence": 0.97,
+      "source_text": "$5,743.00"
+    },
+    "tax_amount": {
+      "value": 0.0,
+      "confidence": 0.97,
+      "source_text": "$0.00"
+    },
+    "tax_rate": {
+      "value": 0.0,
+      "confidence": 0.97,
+      "source_text": "exempt"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 5743.0,
+      "confidence": 0.97,
+      "source_text": "$5,743.00"
+    },
+    "bank_name": {
+      "value": "Prairie State Bank",
+      "confidence": 0.97,
+      "source_text": "Prairie State Bank"
+    },
+    "bank_account": {
+      "value": "000222337730",
+      "confidence": 0.97,
+      "source_text": "000222337730"
+    },
+    "bank_routing": {
+      "value": "071000039",
+      "confidence": 0.97,
+      "source_text": "071000039"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "source": "recorded",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "recorded_at": "2026-11-27T19:42:53.100+00:00",
+  "file": "HP13_meridian_MOS-5583.pdf",
+  "extraction": {
+    "vendor_name": {
+      "value": "Meridian Office Solutions Co.",
+      "confidence": 1,
+      "source_text": "Meridian Office Solutions Co."
+    },
+    "vendor_address": {
+      "value": "220 W 36th St | New York, NY 10018",
+      "confidence": 1,
+      "source_text": "220 W 36th St  |  New York, NY 10018"
+    },
+    "vendor_tax_id": {
+      "value": "27-1928374",
+      "confidence": 1,
+      "source_text": "EIN 27-1928374"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 1,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "MOS-5583",
+      "confidence": 1,
+      "source_text": "MOS-5583"
+    },
+    "invoice_date": {
+      "value": "2026-11-26",
+      "confidence": 1,
+      "source_text": "26 November 2026"
+    },
+    "due_date": {
+      "value": "2026-12-26",
+      "confidence": 1,
+      "source_text": "26 December 2026"
+    },
+    "po_reference": {
+      "value": "PO-3009",
+      "confidence": 1,
+      "source_text": "PO-3009"
+    },
+    "delivery_reference": {
+      "value": "DN-MOS-2318",
+      "confidence": 1,
+      "source_text": "DN-MOS-2318"
+    },
+    "delivery_date": {
+      "value": "2026-11-25",
+      "confidence": 1,
+      "source_text": "25 November 2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "$",
+      "confidence": 1,
+      "source_text": "$id"
+    },
+    "line_items": [
+      {
+        "description": "Printer toner, black",
+        "quantity": 24,
+        "unit_price": 62,
+        "amount": 1488,
+        "confidence": 1,
+        "sku": "TN-BK",
+        "source_text": "TN-BK   Printer toner, black   24   $62.00   $1,488.00"
+      },
+      {
+        "description": "Copy paper, case",
+        "quantity": 80,
+        "unit_price": 41.5,
+        "amount": 3320,
+        "confidence": 1,
+        "sku": "CP-CS",
+        "source_text": "CP-CS   Copy paper, case   80   $41.50   $3,320.00"
+      }
+    ],
+    "subtotal": {
+      "value": 4808,
+      "confidence": 1,
+      "source_text": "$4,808.00"
+    },
+    "tax_amount": {
+      "value": 384.64,
+      "confidence": 1,
+      "source_text": "$384.64"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 1,
+      "source_text": "8%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "total": {
+      "value": 5192.64,
+      "confidence": 1,
+      "source_text": "$5,192.64"
+    },
+    "bank_name": {
+      "value": "Hudson Commerce Bank",
+      "confidence": 1,
+      "source_text": "Hudson Commerce Bank"
+    },
+    "bank_account": {
+      "value": "000333448812",
+      "confidence": 1,
+      "source_text": "000333448812"
+    },
+    "bank_routing": {
+      "value": "021000021",
+      "confidence": 1,
+      "source_text": "021000021"
+    },
+    "notes_text": {
+      "value": "Payment due within 30 days of the invoice date.\nThank you for your business.",
+      "confidence": 1,
+      "source_text": "Payment due within 30 days of the invoice date.\nThank you for your business."
+    }
+  }
+}

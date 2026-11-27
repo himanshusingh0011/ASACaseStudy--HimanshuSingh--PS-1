@@ -450,5 +450,502 @@
     "printed_bank_routing": "091000019",
     "source_po": "PO-6002",
     "effects": []
+  },
+  "HP02_meridian_MOS-5571.pdf": {
+    "invoice_no": "MOS-5571",
+    "vendor_id": "V003",
+    "po_number": "PO-3007",
+    "invoice_date": "2026-11-20",
+    "due_date": "2026-12-20",
+    "delivery_ref": "DN-MOS-2301",
+    "delivery_date": "2026-11-19",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SC-4",
+        "description": "Stackable guest chair",
+        "qty": 40,
+        "unit_price": 68.0,
+        "amount": 2720.0
+      },
+      {
+        "sku": "CR-2",
+        "description": "Coat rack",
+        "qty": 10,
+        "unit_price": 54.0,
+        "amount": 540.0
+      }
+    ],
+    "subtotal": 3260.0,
+    "tax_rate": 0.08,
+    "tax": 260.8,
+    "total": 3520.8,
+    "printed_vendor_name": "Meridian Office Solutions Co.",
+    "printed_tax_id": "27-1928374",
+    "printed_bank_account": "000333448812",
+    "printed_bank_routing": "021000021",
+    "source_po": "PO-3007",
+    "effects": []
+  },
+  "HP03_clearwater_INV-CW-8861.pdf": {
+    "invoice_no": "INV-CW-8861",
+    "vendor_id": "V004",
+    "po_number": "PO-4003",
+    "invoice_date": "2026-11-21",
+    "due_date": "2026-12-21",
+    "delivery_ref": "DN-5588",
+    "delivery_date": "2026-11-20",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SW-18",
+        "description": "Stretch wrap film 18 in",
+        "qty": 120,
+        "unit_price": 22.5,
+        "amount": 2700.0
+      },
+      {
+        "sku": "PL-4",
+        "description": "Pallet label roll",
+        "qty": 50,
+        "unit_price": 11.2,
+        "amount": 560.0
+      },
+      {
+        "sku": "VF-1",
+        "description": "Void fill paper",
+        "qty": 30,
+        "unit_price": 38.0,
+        "amount": 1140.0
+      }
+    ],
+    "subtotal": 4400.0,
+    "tax_rate": 0.08,
+    "tax": 352.0,
+    "total": 4752.0,
+    "printed_vendor_name": "Clearwater Packaging Co.",
+    "printed_tax_id": "45-5647382",
+    "printed_bank_account": "000444559901",
+    "printed_bank_routing": "121000248",
+    "source_po": "PO-4003",
+    "effects": []
+  },
+  "HP04_summit_INV-SSG-2214.pdf": {
+    "invoice_no": "INV-SSG-2214",
+    "vendor_id": "V006",
+    "po_number": "PO-5002",
+    "invoice_date": "2026-11-22",
+    "due_date": "2026-12-22",
+    "delivery_ref": "DN-SSG-0940",
+    "delivery_date": "2026-11-21",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SG-GL",
+        "description": "Safety glasses",
+        "qty": 500,
+        "unit_price": 4.8,
+        "amount": 2400.0
+      },
+      {
+        "sku": "SG-EP",
+        "description": "Ear plugs, box of 200",
+        "qty": 40,
+        "unit_price": 26.0,
+        "amount": 1040.0
+      },
+      {
+        "sku": "SG-FA",
+        "description": "First aid kit",
+        "qty": 12,
+        "unit_price": 89.0,
+        "amount": 1068.0
+      }
+    ],
+    "subtotal": 4508.0,
+    "tax_rate": 0.08,
+    "tax": 360.64,
+    "total": 4868.64,
+    "printed_vendor_name": "Summit Safety Gear Inc.",
+    "printed_tax_id": "52-8899001",
+    "printed_bank_account": "000666771234",
+    "printed_bank_routing": "011000138",
+    "source_po": "PO-5002",
+    "effects": []
+  },
+  "HP05_northstar_INV-NSL-3324.pdf": {
+    "invoice_no": "INV-NSL-3324",
+    "vendor_id": "V002",
+    "po_number": "PO-2002",
+    "invoice_date": "2026-11-23",
+    "due_date": "2026-12-23",
+    "delivery_ref": "BOL-77120",
+    "delivery_date": "2026-11-21",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "LTL-CHI-IND",
+        "description": "LTL Chicago to Indianapolis",
+        "qty": 6,
+        "unit_price": 640.0,
+        "amount": 3840.0
+      },
+      {
+        "sku": "LG",
+        "description": "Liftgate service",
+        "qty": 6,
+        "unit_price": 75.0,
+        "amount": 450.0
+      }
+    ],
+    "subtotal": 4290.0,
+    "tax_rate": 0.0,
+    "tax": 0.0,
+    "total": 4290.0,
+    "printed_vendor_name": "Northstar Freight Inc.",
+    "printed_tax_id": "36-7654321",
+    "printed_bank_account": "000222337730",
+    "printed_bank_routing": "071000039",
+    "source_po": "PO-2002",
+    "effects": []
+  },
+  "HP06_apex_INV-AIS-1075_scan.pdf": {
+    "invoice_no": "INV-AIS-1075",
+    "vendor_id": "V001",
+    "po_number": "PO-1004",
+    "invoice_date": "2026-11-24",
+    "due_date": "2026-12-24",
+    "delivery_ref": "DN-AIS-7819",
+    "delivery_date": "2026-11-23",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "PF-K",
+        "description": "Pneumatic fitting kit",
+        "qty": 80,
+        "unit_price": 34.0,
+        "amount": 2720.0
+      },
+      {
+        "sku": "AH-50",
+        "description": "Air hose 50 ft",
+        "qty": 40,
+        "unit_price": 47.5,
+        "amount": 1900.0
+      }
+    ],
+    "subtotal": 4620.0,
+    "tax_rate": 0.08,
+    "tax": 369.6,
+    "total": 4989.6,
+    "printed_vendor_name": "Apex Industrial Supply LLC",
+    "printed_tax_id": "84-1234567",
+    "printed_bank_account": "000111227730",
+    "printed_bank_routing": "071000013",
+    "source_po": "PO-1004",
+    "effects": [
+      "scan"
+    ]
+  },
+  "HP07_meridian_MOS-5578.pdf": {
+    "invoice_no": "MOS-5578",
+    "vendor_id": "V003",
+    "po_number": "PO-3008",
+    "invoice_date": "2026-11-24",
+    "due_date": "2026-12-24",
+    "delivery_ref": "DN-MOS-2310",
+    "delivery_date": "2026-11-23",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "FC-4",
+        "description": "Filing cabinet, 4-drawer",
+        "qty": 8,
+        "unit_price": 265.0,
+        "amount": 2120.0
+      }
+    ],
+    "subtotal": 2120.0,
+    "tax_rate": 0.08,
+    "tax": 169.6,
+    "total": 2289.6,
+    "printed_vendor_name": "Meridian Office Solutions Co.",
+    "printed_tax_id": "27-1928374",
+    "printed_bank_account": "000333448812",
+    "printed_bank_routing": "021000021",
+    "source_po": "PO-3008",
+    "effects": []
+  },
+  "HP08_ironclad_INV-ICF-0425.pdf": {
+    "invoice_no": "INV-ICF-0425",
+    "vendor_id": "V007",
+    "po_number": "PO-6003",
+    "invoice_date": "2026-11-25",
+    "due_date": "2026-12-10",
+    "delivery_ref": "SVC-2240",
+    "delivery_date": "2026-11-18",
+    "service_period": "Q4 visit: 2026-11-17 to 2026-11-18",
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "PM-Q4",
+        "description": "Preventive maintenance, Plant 1, Q4",
+        "qty": 1,
+        "unit_price": 4800.0,
+        "amount": 4800.0
+      },
+      {
+        "sku": "FLT",
+        "description": "HVAC filter replacement",
+        "qty": 24,
+        "unit_price": 37.5,
+        "amount": 900.0
+      }
+    ],
+    "subtotal": 5700.0,
+    "tax_rate": 0.0,
+    "tax": 0.0,
+    "total": 5700.0,
+    "printed_vendor_name": "Ironclad Facility Services LLC",
+    "printed_tax_id": "33-4455667",
+    "printed_bank_account": "000777882345",
+    "printed_bank_routing": "091000019",
+    "source_po": "PO-6003",
+    "effects": []
+  },
+  "HP09_clearwater_INV-CW-8866.pdf": {
+    "invoice_no": "INV-CW-8866",
+    "vendor_id": "V004",
+    "po_number": "PO-4004",
+    "invoice_date": "2026-11-25",
+    "due_date": "2026-12-25",
+    "delivery_ref": "DN-5594",
+    "delivery_date": "2026-11-24",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "CB-24",
+        "description": "Corrugated box 24 in",
+        "qty": 1500,
+        "unit_price": 2.4,
+        "amount": 3600.0
+      },
+      {
+        "sku": "EP-36",
+        "description": "Edge protector 36 in",
+        "qty": 400,
+        "unit_price": 1.15,
+        "amount": 460.0
+      }
+    ],
+    "subtotal": 4060.0,
+    "tax_rate": 0.08,
+    "tax": 324.8,
+    "total": 4384.8,
+    "printed_vendor_name": "Clearwater Packaging Co.",
+    "printed_tax_id": "45-5647382",
+    "printed_bank_account": "000444559901",
+    "printed_bank_routing": "121000248",
+    "source_po": "PO-4004",
+    "effects": []
+  },
+  "HP10_summit_INV-SSG-2219_scan.pdf": {
+    "invoice_no": "INV-SSG-2219",
+    "vendor_id": "V006",
+    "po_number": "PO-5003",
+    "invoice_date": "2026-11-25",
+    "due_date": "2026-12-25",
+    "delivery_ref": "DN-SSG-0947",
+    "delivery_date": "2026-11-24",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "SG-BT",
+        "description": "Steel-toe boots",
+        "qty": 60,
+        "unit_price": 72.0,
+        "amount": 4320.0
+      },
+      {
+        "sku": "SG-WG",
+        "description": "Insulated work gloves",
+        "qty": 200,
+        "unit_price": 9.25,
+        "amount": 1850.0
+      }
+    ],
+    "subtotal": 6170.0,
+    "tax_rate": 0.08,
+    "tax": 493.6,
+    "total": 6663.6,
+    "printed_vendor_name": "Summit Safety Gear Inc.",
+    "printed_tax_id": "52-8899001",
+    "printed_bank_account": "000666771234",
+    "printed_bank_routing": "011000138",
+    "source_po": "PO-5003",
+    "effects": [
+      "scan"
+    ]
+  },
+  "HP11_apex_INV-AIS-1078.pdf": {
+    "invoice_no": "INV-AIS-1078",
+    "vendor_id": "V001",
+    "po_number": "PO-1005",
+    "invoice_date": "2026-11-25",
+    "due_date": "2026-12-25",
+    "delivery_ref": "DN-AIS-7822",
+    "delivery_date": "2026-11-24",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "BR-6205",
+        "description": "Ball bearing 6205",
+        "qty": 200,
+        "unit_price": 3.9,
+        "amount": 780.0
+      },
+      {
+        "sku": "BR-6305",
+        "description": "Ball bearing 6305",
+        "qty": 150,
+        "unit_price": 5.6,
+        "amount": 840.0
+      },
+      {
+        "sku": "VB-A42",
+        "description": "V-belt A42",
+        "qty": 60,
+        "unit_price": 8.75,
+        "amount": 525.0
+      },
+      {
+        "sku": "GR-EP2",
+        "description": "Grease cartridge EP2",
+        "qty": 96,
+        "unit_price": 6.25,
+        "amount": 600.0
+      },
+      {
+        "sku": "SC-10",
+        "description": "Shaft collar 10 mm",
+        "qty": 300,
+        "unit_price": 1.4,
+        "amount": 420.0
+      },
+      {
+        "sku": "CP-L075",
+        "description": "Jaw coupling L075",
+        "qty": 40,
+        "unit_price": 18.2,
+        "amount": 728.0
+      },
+      {
+        "sku": "CL-HD",
+        "description": "Heavy-duty hose clamp",
+        "qty": 500,
+        "unit_price": 0.85,
+        "amount": 425.0
+      }
+    ],
+    "subtotal": 4318.0,
+    "tax_rate": 0.08,
+    "tax": 345.44,
+    "total": 4663.44,
+    "printed_vendor_name": "Apex Industrial Supply LLC",
+    "printed_tax_id": "84-1234567",
+    "printed_bank_account": "000111227730",
+    "printed_bank_routing": "071000013",
+    "source_po": "PO-1005",
+    "effects": []
+  },
+  "HP12_northstar_INV-NSL-3331.pdf": {
+    "invoice_no": "INV-NSL-3331",
+    "vendor_id": "V002",
+    "po_number": "PO-2003",
+    "invoice_date": "2026-11-26",
+    "due_date": "2026-12-26",
+    "delivery_ref": "BOL-77188",
+    "delivery_date": "2026-11-25",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "FTL-DAL-ATL",
+        "description": "Full truckload Dallas to Atlanta",
+        "qty": 2,
+        "unit_price": 2450.0,
+        "amount": 4900.0
+      },
+      {
+        "sku": "DET",
+        "description": "Detention, per hour",
+        "qty": 3,
+        "unit_price": 85.0,
+        "amount": 255.0
+      },
+      {
+        "sku": "FUEL",
+        "description": "Fuel surcharge",
+        "qty": 1,
+        "unit_price": 588.0,
+        "amount": 588.0
+      }
+    ],
+    "subtotal": 5743.0,
+    "tax_rate": 0.0,
+    "tax": 0.0,
+    "total": 5743.0,
+    "printed_vendor_name": "Northstar Freight Inc.",
+    "printed_tax_id": "36-7654321",
+    "printed_bank_account": "000222337730",
+    "printed_bank_routing": "071000039",
+    "source_po": "PO-2003",
+    "effects": []
+  },
+  "HP13_meridian_MOS-5583.pdf": {
+    "invoice_no": "MOS-5583",
+    "vendor_id": "V003",
+    "po_number": "PO-3009",
+    "invoice_date": "2026-11-26",
+    "due_date": "2026-12-26",
+    "delivery_ref": "DN-MOS-2318",
+    "delivery_date": "2026-11-25",
+    "service_period": null,
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "TN-BK",
+        "description": "Printer toner, black",
+        "qty": 24,
+        "unit_price": 62.0,
+        "amount": 1488.0
+      },
+      {
+        "sku": "CP-CS",
+        "description": "Copy paper, case",
+        "qty": 80,
+        "unit_price": 41.5,
+        "amount": 3320.0
+      }
+    ],
+    "subtotal": 4808.0,
+    "tax_rate": 0.08,
+    "tax": 384.64,
+    "total": 5192.64,
+    "printed_vendor_name": "Meridian Office Solutions Co.",
+    "printed_tax_id": "27-1928374",
+    "printed_bank_account": "000333448812",
+    "printed_bank_routing": "021000021",
+    "source_po": "PO-3009",
+    "effects": []
   }
 }

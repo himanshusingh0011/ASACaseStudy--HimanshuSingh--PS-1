@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import io
 import sys
 from pathlib import Path
@@ -19,13 +20,22 @@ INVOICES = ROOT / "data" / "invoices"
 SCENARIO_FILES = sorted(INVOICES.glob("*.pdf"))
 
 
+AS_OF = "2026-11-28"       # date rules (R24) are judged as of the day the test data was made
+
+
 @pytest.fixture(scope="session")
 def settings():
-    return get_settings()
+    return dataclasses.replace(get_settings(), as_of_date=AS_OF)
 
 
 @pytest.fixture(scope="session")
 def reference():
+    return load_reference()
+
+
+@pytest.fixture
+def fresh_reference():
+    """Reference data with the seed ledger only; runs that record history get their own copy."""
     return load_reference()
 
 

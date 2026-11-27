@@ -1,6 +1,6 @@
 # Rule thresholds. Every run records this version, so a decision can be replayed
 # against the exact rules that produced it.
-version: "2026.11.27-1"
+version: "2026.11.28-1"
 
 ingest:                      # S1
   max_upload_mb: 10
@@ -17,4 +17,51 @@ integrity:                   # S2
 extraction:                  # S3
   render_dpi: 150
   jpeg_quality: 80
-  timeout_s: 60
+  timeout_s: 45              # per model attempt; a busy model is skipped, not waited on
+
+company:                     # assumption A1: one buyer, one currency
+  name: Halden Manufacturing Inc.
+  aliases: [Halden Manufacturing, Halden Mfg Inc]
+  currency: USD
+  vendor_locale_day_first: false   # numeric dates like 03/04/2026 read as MM/DD (US vendors)
+
+grounding:                   # S4
+  min_confidence: 0.80       # R11: below this a critical field needs an independent confirmation
+  ocr_dpi: 200
+  ocr_fuzzy_min: 90          # OCR text: approximate match allowed for names (never for bank / tax IDs)
+
+consistency:                 # S5
+  line_tolerance: 0.01       # R21 qty x unit price = amount
+  line_hold_over: 1.00       # R21 becomes HOLD above this difference
+  subtotal_tolerance_per_line: 0.05   # R20
+  total_tolerance: 1.00      # R22; differences up to this are rounding (INFO)
+  max_invoice_age_days: 365  # R24
+  bill_to_reject_below: 60   # R26: name similarity (0-100) below this = clearly another company
+
+vendor:                      # S6
+  name_match_min: 88         # fuzzy name score (0-100) to treat a vendor as a name candidate
+
+po_match:                    # S7
+  inference: auto            # auto = accept one clear candidate (A7); strict = hold every inferred PO
+  infer_min_score: 0.85      # R41
+  infer_min_margin: 0.15
+  weights: {amount: 0.4, lines: 0.4, date: 0.2}
+  price_tolerance: 0.01      # R42 unit price within 1 % (A4)
+  line_match_min: 0.5        # description similarity needed to map a line without a SKU
+  total_tolerance_pct: 0.02  # R43 lesser of 2 % ...
+  total_tolerance_abs: 250   # ... or $250 (A5)
+
+duplicates:                  # S8
+  lookalike_total_tolerance: 1.00
+
+amounts:                     # S9
+  tax_rate_tolerance: 0.001  # R23 (0.1 percentage point)
+  auto_approve_ceiling: 25000   # R60 (A6)
+  split_window_days: 7       # R61
+  split_band_low: 0.75       # R61: each invoice between 75 % ...
+  split_band_high: 1.00      # ... and 100 % of the ceiling
+  # R44, invoice bills more than is left on the PO:
+  #   partial                         pay what fits, hold the excess for Procurement (default; standard short-pay)
+  #   hold_all                        hold the whole invoice for Procurement
+  #   reject_and_request_new_invoice  reject; ask the vendor for a corrected invoice
+  overbilling: partial

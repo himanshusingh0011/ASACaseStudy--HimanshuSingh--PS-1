@@ -20,3 +20,34 @@ PO-5001,1,SG-HV,Hi-vis safety vest,300,12.00,3600.00
 PO-5001,2,SG-HH,Hard hat,150,28.00,4200.00
 PO-6001,1,HVAC-P1,"HVAC overhaul, Plant 2, phase 1",1,19800.00,19800.00
 PO-6002,1,HVAC-P2,"HVAC overhaul, Plant 2, phase 2",1,20200.00,20200.00
+PO-1004,1,PF-K,Pneumatic fitting kit,80,34.00,2720.00
+PO-1004,2,AH-50,Air hose 50 ft,40,47.50,1900.00
+PO-1005,1,BR-6205,Ball bearing 6205,200,3.90,780.00
+PO-1005,2,BR-6305,Ball bearing 6305,150,5.60,840.00
+PO-1005,3,VB-A42,V-belt A42,60,8.75,525.00
+PO-1005,4,GR-EP2,Grease cartridge EP2,96,6.25,600.00
+PO-1005,5,SC-10,Shaft collar 10 mm,300,1.40,420.00
+PO-1005,6,CP-L075,Jaw coupling L075,40,18.20,728.00
+PO-1005,7,CL-HD,Heavy-duty hose clamp,500,0.85,425.00
+PO-2002,1,LTL-CHI-IND,LTL Chicago to Indianapolis,6,640.00,3840.00
+PO-2002,2,LG,Liftgate service,6,75.00,450.00
+PO-2003,1,FTL-DAL-ATL,Full truckload Dallas to Atlanta,2,2450.00,4900.00
+PO-2003,2,DET,"Detention, per hour",3,85.00,255.00
+PO-2003,3,FUEL,Fuel surcharge,1,588.00,588.00
+PO-3007,1,SC-4,Stackable guest chair,40,68.00,2720.00
+PO-3007,2,CR-2,Coat rack,10,54.00,540.00
+PO-3008,1,FC-4,"Filing cabinet, 4-drawer",20,265.00,5300.00
+PO-3009,1,TN-BK,"Printer toner, black",24,62.00,1488.00
+PO-3009,2,CP-CS,"Copy paper, case",80,41.50,3320.00
+PO-4003,1,SW-18,Stretch wrap film 18 in,120,22.50,2700.00
+PO-4003,2,PL-4,Pallet label roll,50,11.20,560.00
+PO-4003,3,VF-1,Void fill paper,30,38.00,1140.00
+PO-4004,1,CB-24,Corrugated box 24 in,1500,2.40,3600.00
+PO-4004,2,EP-36,Edge protector 36 in,400,1.15,460.00
+PO-5002,1,SG-GL,Safety glasses,500,4.80,2400.00
+PO-5002,2,SG-EP,"Ear plugs, box of 200",40,26.00,1040.00
+PO-5002,3,SG-FA,First aid kit,12,89.00,1068.00
+PO-5003,1,SG-BT,Steel-toe boots,60,72.00,4320.00
+PO-5003,2,SG-WG,Insulated work gloves,200,9.25,1850.00
+PO-6003,1,PM-Q4,"Preventive maintenance, Plant 1, Q4",1,4800.00,4800.00
+PO-6003,2,FLT,HVAC filter replacement,24,37.50,900.00

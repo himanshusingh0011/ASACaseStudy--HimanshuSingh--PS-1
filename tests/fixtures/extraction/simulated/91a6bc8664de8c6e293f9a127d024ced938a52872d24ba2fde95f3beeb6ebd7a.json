@@ -1,0 +1,135 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "HP08_ironclad_INV-ICF-0425.pdf",
+  "scenario": "HP08",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "Ironclad Facility Services LLC",
+      "confidence": 0.97,
+      "source_text": "Ironclad Facility Services LLC"
+    },
+    "vendor_address": {
+      "value": "600 Hennepin Ave, Minneapolis, MN 55403",
+      "confidence": 0.97,
+      "source_text": "600 Hennepin Ave, Minneapolis, MN 55403"
+    },
+    "vendor_tax_id": {
+      "value": "33-4455667",
+      "confidence": 0.97,
+      "source_text": "33-4455667"
+    },
+    "bill_to_name": {
+      "value": "Halden Manufacturing Inc.",
+      "confidence": 0.97,
+      "source_text": "Halden Manufacturing Inc."
+    },
+    "invoice_number": {
+      "value": "INV-ICF-0425",
+      "confidence": 0.97,
+      "source_text": "INV-ICF-0425"
+    },
+    "invoice_date": {
+      "value": "2026-11-25",
+      "confidence": 0.97,
+      "source_text": "2026-11-25"
+    },
+    "due_date": {
+      "value": "2026-12-10",
+      "confidence": 0.97,
+      "source_text": "2026-12-10"
+    },
+    "po_reference": {
+      "value": "PO-6003",
+      "confidence": 0.97,
+      "source_text": "PO-6003"
+    },
+    "delivery_reference": {
+      "value": "SVC-2240",
+      "confidence": 0.97,
+      "source_text": "SVC-2240"
+    },
+    "delivery_date": {
+      "value": "2026-11-18",
+      "confidence": 0.97,
+      "source_text": "2026-11-18"
+    },
+    "service_period": {
+      "value": "Q4 visit: 2026-11-17 to 2026-11-18",
+      "confidence": 0.97,
+      "source_text": "Q4 visit: 2026-11-17 to 2026-11-18"
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "PM-Q4",
+        "description": "Preventive maintenance, Plant 1, Q4",
+        "quantity": 1.0,
+        "unit_price": 4800.0,
+        "amount": 4800.0,
+        "confidence": 0.97,
+        "source_text": "Preventive maintenance, Plant 1, Q4 (PM-Q4)  1  4,800.00  4,800.00"
+      },
+      {
+        "sku": "FLT",
+        "description": "HVAC filter replacement",
+        "quantity": 24.0,
+        "unit_price": 37.5,
+        "amount": 900.0,
+        "confidence": 0.97,
+        "source_text": "HVAC filter replacement (FLT)  24  37.50  900.00"
+      }
+    ],
+    "subtotal": {
+      "value": 5700.0,
+      "confidence": 0.97,
+      "source_text": "5,700.00"
+    },
+    "tax_amount": {
+      "value": 0.0,
+      "confidence": 0.97,
+      "source_text": "0.00"
+    },
+    "tax_rate": {
+      "value": 0.0,
+      "confidence": 0.97,
+      "source_text": "exempt"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 5700.0,
+      "confidence": 0.97,
+      "source_text": "5,700.00"
+    },
+    "bank_name": {
+      "value": "Northwoods Bank",
+      "confidence": 0.97,
+      "source_text": "Northwoods Bank"
+    },
+    "bank_account": {
+      "value": "000777882345",
+      "confidence": 0.97,
+      "source_text": "000777882345"
+    },
+    "bank_routing": {
+      "value": "091000019",
+      "confidence": 0.97,
+      "source_text": "091000019"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

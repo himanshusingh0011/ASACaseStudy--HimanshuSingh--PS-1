@@ -1,0 +1,135 @@
+{
+  "source": "simulated",
+  "model": null,
+  "file": "HP05_northstar_INV-NSL-3324.pdf",
+  "scenario": "HP05",
+  "note": "Built from the test-data spec (what is printed). Not a model response.",
+  "simulated_errors": [],
+  "extraction": {
+    "vendor_name": {
+      "value": "NORTHSTAR FREIGHT INC.",
+      "confidence": 0.97,
+      "source_text": "NORTHSTAR FREIGHT INC."
+    },
+    "vendor_address": {
+      "value": "4400 S PULASKI RD, CHICAGO, IL 60632",
+      "confidence": 0.97,
+      "source_text": "4400 S PULASKI RD, CHICAGO, IL 60632"
+    },
+    "vendor_tax_id": {
+      "value": "36-7654321",
+      "confidence": 0.97,
+      "source_text": "36-7654321"
+    },
+    "bill_to_name": {
+      "value": "HALDEN MANUFACTURING INC.",
+      "confidence": 0.97,
+      "source_text": "HALDEN MANUFACTURING INC."
+    },
+    "invoice_number": {
+      "value": "INV-NSL-3324",
+      "confidence": 0.97,
+      "source_text": "INV-NSL-3324"
+    },
+    "invoice_date": {
+      "value": "2026-11-23",
+      "confidence": 0.97,
+      "source_text": "23-NOV-2026"
+    },
+    "due_date": {
+      "value": "2026-12-23",
+      "confidence": 0.97,
+      "source_text": "23-DEC-2026"
+    },
+    "po_reference": {
+      "value": "PO-2002",
+      "confidence": 0.97,
+      "source_text": "PO-2002"
+    },
+    "delivery_reference": {
+      "value": "BOL-77120",
+      "confidence": 0.97,
+      "source_text": "BOL-77120"
+    },
+    "delivery_date": {
+      "value": "2026-11-21",
+      "confidence": 0.97,
+      "source_text": "21-NOV-2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 0.97,
+      "source_text": null
+    },
+    "line_items": [
+      {
+        "sku": "LTL-CHI-IND",
+        "description": "LTL CHICAGO TO INDIANAPOLIS",
+        "quantity": 6.0,
+        "unit_price": 640.0,
+        "amount": 3840.0,
+        "confidence": 0.97,
+        "source_text": "LTL CHICAGO TO INDIANAPOLIS (LTL-CHI-IND)  6.00  640.0000  3,840.00"
+      },
+      {
+        "sku": "LG",
+        "description": "LIFTGATE SERVICE",
+        "quantity": 6.0,
+        "unit_price": 75.0,
+        "amount": 450.0,
+        "confidence": 0.97,
+        "source_text": "LIFTGATE SERVICE (LG)  6.00  75.0000  450.00"
+      }
+    ],
+    "subtotal": {
+      "value": 4290.0,
+      "confidence": 0.97,
+      "source_text": "4,290.00"
+    },
+    "tax_amount": {
+      "value": 0.0,
+      "confidence": 0.97,
+      "source_text": "0.00"
+    },
+    "tax_rate": {
+      "value": 0.0,
+      "confidence": 0.97,
+      "source_text": "EXEMPT"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    },
+    "total": {
+      "value": 4290.0,
+      "confidence": 0.97,
+      "source_text": "4,290.00"
+    },
+    "bank_name": {
+      "value": "PRAIRIE STATE BANK",
+      "confidence": 0.97,
+      "source_text": "PRAIRIE STATE BANK"
+    },
+    "bank_account": {
+      "value": "000222337730",
+      "confidence": 0.97,
+      "source_text": "000222337730"
+    },
+    "bank_routing": {
+      "value": "071000039",
+      "confidence": 0.97,
+      "source_text": "071000039"
+    },
+    "notes_text": {
+      "value": null,
+      "confidence": 0.0,
+      "source_text": null
+    }
+  }
+}

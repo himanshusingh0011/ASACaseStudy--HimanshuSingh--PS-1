@@ -26,14 +26,20 @@ class RateLimited(ProviderError):
     """HTTP 429 / quota exhausted."""
 
 
+class Overloaded(ProviderError):
+    """HTTP 503 / timeout: the model is busy right now; another model may not be."""
+
+
 class Provider(Protocol):
     name: str
 
     def available(self) -> bool: ...
 
-    def model_for(self, request: ExtractionRequest) -> str: ...
+    def models_for(self, request: ExtractionRequest) -> list[str]:
+        """Models to try, in order. The chain moves to the next one on any failure."""
+        ...
 
-    def extract(self, request: ExtractionRequest) -> dict: ...
+    def extract(self, request: ExtractionRequest, model: str) -> dict: ...
 
 
 def parse_json_text(text: str) -> dict:

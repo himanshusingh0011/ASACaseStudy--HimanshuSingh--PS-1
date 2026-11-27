@@ -149,6 +149,51 @@ purchase_orders:
      lines: [{line: 1, sku: HVAC-P1, description: "HVAC overhaul, Plant 2, phase 1", qty: 1, unit_price: 19800.00}]}
   - {po: PO-6002, vendor: V007, date: 2026-11-10, tax_rate: 0.00, status: open,
      lines: [{line: 1, sku: HVAC-P2, description: "HVAC overhaul, Plant 2, phase 2", qty: 1, unit_price: 20200.00}]}
+  # --- POs for the extra clean invoices (HP02-HP13): each has room, no shared history
+  - {po: PO-1004, vendor: V001, date: 2026-11-10, tax_rate: 0.08, status: open,
+     lines: [{line: 1, sku: PF-K, description: Pneumatic fitting kit, qty: 80, unit_price: 34.00},
+             {line: 2, sku: AH-50, description: Air hose 50 ft, qty: 40, unit_price: 47.50}]}
+  - {po: PO-1005, vendor: V001, date: 2026-11-11, tax_rate: 0.08, status: open,
+     lines: [{line: 1, sku: BR-6205, description: Ball bearing 6205, qty: 200, unit_price: 3.90},
+             {line: 2, sku: BR-6305, description: Ball bearing 6305, qty: 150, unit_price: 5.60},
+             {line: 3, sku: VB-A42, description: V-belt A42, qty: 60, unit_price: 8.75},
+             {line: 4, sku: GR-EP2, description: Grease cartridge EP2, qty: 96, unit_price: 6.25},
+             {line: 5, sku: SC-10, description: Shaft collar 10 mm, qty: 300, unit_price: 1.40},
+             {line: 6, sku: CP-L075, description: Jaw coupling L075, qty: 40, unit_price: 18.20},
+             {line: 7, sku: CL-HD, description: Heavy-duty hose clamp, qty: 500, unit_price: 0.85}]}
+  - {po: PO-2002, vendor: V002, date: 2026-11-12, tax_rate: 0.00, status: open,
+     lines: [{line: 1, sku: LTL-CHI-IND, description: LTL Chicago to Indianapolis, qty: 6, unit_price: 640.00},
+             {line: 2, sku: LG, description: Liftgate service, qty: 6, unit_price: 75.00}]}
+  - {po: PO-2003, vendor: V002, date: 2026-11-16, tax_rate: 0.00, status: open,
+     lines: [{line: 1, sku: FTL-DAL-ATL, description: Full truckload Dallas to Atlanta, qty: 2, unit_price: 2450.00},
+             {line: 2, sku: DET, description: "Detention, per hour", qty: 3, unit_price: 85.00},
+             {line: 3, sku: FUEL, description: Fuel surcharge, qty: 1, unit_price: 588.00}]}
+  - {po: PO-3007, vendor: V003, date: 2026-11-06, tax_rate: 0.08, status: open,
+     lines: [{line: 1, sku: SC-4, description: Stackable guest chair, qty: 40, unit_price: 68.00},
+             {line: 2, sku: CR-2, description: Coat rack, qty: 10, unit_price: 54.00}]}
+  - {po: PO-3008, vendor: V003, date: 2026-11-09, tax_rate: 0.08, status: open,
+     note: "Delivered in stages",
+     lines: [{line: 1, sku: FC-4, description: "Filing cabinet, 4-drawer", qty: 20, unit_price: 265.00}]}
+  - {po: PO-3009, vendor: V003, date: 2026-11-13, tax_rate: 0.08, status: open,
+     lines: [{line: 1, sku: TN-BK, description: "Printer toner, black", qty: 24, unit_price: 62.00},
+             {line: 2, sku: CP-CS, description: "Copy paper, case", qty: 80, unit_price: 41.50}]}
+  - {po: PO-4003, vendor: V004, date: 2026-11-07, tax_rate: 0.08, status: open,
+     lines: [{line: 1, sku: SW-18, description: Stretch wrap film 18 in, qty: 120, unit_price: 22.50},
+             {line: 2, sku: PL-4, description: Pallet label roll, qty: 50, unit_price: 11.20},
+             {line: 3, sku: VF-1, description: Void fill paper, qty: 30, unit_price: 38.00}]}
+  - {po: PO-4004, vendor: V004, date: 2026-11-12, tax_rate: 0.08, status: open,
+     lines: [{line: 1, sku: CB-24, description: Corrugated box 24 in, qty: 1500, unit_price: 2.40},
+             {line: 2, sku: EP-36, description: Edge protector 36 in, qty: 400, unit_price: 1.15}]}
+  - {po: PO-5002, vendor: V006, date: 2026-11-08, tax_rate: 0.08, status: open,
+     lines: [{line: 1, sku: SG-GL, description: Safety glasses, qty: 500, unit_price: 4.80},
+             {line: 2, sku: SG-EP, description: "Ear plugs, box of 200", qty: 40, unit_price: 26.00},
+             {line: 3, sku: SG-FA, description: First aid kit, qty: 12, unit_price: 89.00}]}
+  - {po: PO-5003, vendor: V006, date: 2026-11-12, tax_rate: 0.08, status: open,
+     lines: [{line: 1, sku: SG-BT, description: Steel-toe boots, qty: 60, unit_price: 72.00},
+             {line: 2, sku: SG-WG, description: Insulated work gloves, qty: 200, unit_price: 9.25}]}
+  - {po: PO-6003, vendor: V007, date: 2026-11-04, tax_rate: 0.00, status: open,
+     lines: [{line: 1, sku: PM-Q4, description: "Preventive maintenance, Plant 1, Q4", qty: 1, unit_price: 4800.00},
+             {line: 2, sku: FLT, description: HVAC filter replacement, qty: 24, unit_price: 37.50}]}
 
 # -----------------------------------------------------------------------------
 # Seed ledger: history that exists before the demo.
@@ -493,3 +538,267 @@ invoices:
       owner_queue: MANAGER_APPROVAL
       rules_must_fire: [R61]
       side_effects: [{payment_block: INV-ICF-0418}]
+
+  # ---------------------------------------------------------------------------
+  # Extra clean invoices (all should be APPROVED in full). They give volume and
+  # layout variety: all five templates, two clean scans, a partial delivery,
+  # a 7-line invoice, tax-exempt freight and services, custom reference labels.
+  # Totals hand-checked: subtotal + 8% tax (0% for freight / facility services).
+  # ---------------------------------------------------------------------------
+  - id: HP02
+    title: "Clean, modern layout, two lines"
+    file: HP02_meridian_MOS-5571.pdf
+    vendor: V003
+    template: D
+    invoice_no: MOS-5571
+    invoice_date: 2026-11-20
+    source_po: PO-3007
+    po_ref: PO-3007
+    delivery_ref: DN-MOS-2301
+    delivery_date: 2026-11-19
+    lines: [{sku: SC-4, qty: 40}, {sku: CR-2, qty: 10}]
+    check_total: 3520.80
+    expected:
+      decision: APPROVED
+      approved_amount: 3520.80
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP03
+    title: "Clean, legacy ERP printout, three lines"
+    file: HP03_clearwater_INV-CW-8861.pdf
+    vendor: V004
+    template: E
+    invoice_no: INV-CW-8861
+    invoice_date: 2026-11-21
+    source_po: PO-4003
+    po_ref: PO-4003
+    delivery_ref: DN-5588
+    delivery_date: 2026-11-20
+    lines: [{sku: SW-18, qty: 120}, {sku: PL-4, qty: 50}, {sku: VF-1, qty: 30}]
+    check_total: 4752.00
+    expected:
+      decision: APPROVED
+      approved_amount: 4752.00
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP04
+    title: "Clean, modern layout, three lines"
+    file: HP04_summit_INV-SSG-2214.pdf
+    vendor: V006
+    template: D
+    invoice_no: INV-SSG-2214
+    invoice_date: 2026-11-22
+    source_po: PO-5002
+    po_ref: PO-5002
+    delivery_ref: DN-SSG-0940
+    delivery_date: 2026-11-21
+    lines: [{sku: SG-GL, qty: 500}, {sku: SG-EP, qty: 40}, {sku: SG-FA, qty: 12}]
+    check_total: 4868.64
+    expected:
+      decision: APPROVED
+      approved_amount: 4868.64
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP05
+    title: "Clean freight bill, tax exempt, bill of lading"
+    file: HP05_northstar_INV-NSL-3324.pdf
+    vendor: V002
+    template: E
+    invoice_no: INV-NSL-3324
+    invoice_date: 2026-11-23
+    source_po: PO-2002
+    po_ref: PO-2002
+    delivery_ref: BOL-77120
+    delivery_label: Bill of lading
+    delivery_date: 2026-11-21
+    lines: [{sku: LTL-CHI-IND, qty: 6}, {sku: LG, qty: 6}]
+    check_total: 4290.00
+    expected:
+      decision: APPROVED
+      approved_amount: 4290.00
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP06
+    title: "Clean scan of a modern-layout invoice"
+    file: HP06_apex_INV-AIS-1075_scan.pdf
+    vendor: V001
+    template: D
+    invoice_no: INV-AIS-1075
+    invoice_date: 2026-11-24
+    source_po: PO-1004
+    po_ref: PO-1004
+    delivery_ref: DN-AIS-7819
+    effects: [scan]
+    delivery_date: 2026-11-23
+    lines: [{sku: PF-K, qty: 80}, {sku: AH-50, qty: 40}]
+    check_total: 4989.60
+    expected:
+      decision: APPROVED
+      approved_amount: 4989.60
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP07
+    title: "Clean partial delivery (8 of 20 on the PO)"
+    file: HP07_meridian_MOS-5578.pdf
+    vendor: V003
+    template: E
+    invoice_no: MOS-5578
+    invoice_date: 2026-11-24
+    source_po: PO-3008
+    po_ref: PO-3008
+    delivery_ref: DN-MOS-2310
+    delivery_date: 2026-11-23
+    lines: [{sku: FC-4, qty: 8}]
+    check_total: 2289.60
+    expected:
+      decision: APPROVED
+      approved_amount: 2289.60
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP08
+    title: "Clean facility-services invoice, tax exempt, service ticket"
+    file: HP08_ironclad_INV-ICF-0425.pdf
+    vendor: V007
+    template: A
+    invoice_no: INV-ICF-0425
+    invoice_date: 2026-11-25
+    source_po: PO-6003
+    po_ref: PO-6003
+    delivery_ref: SVC-2240
+    delivery_label: Service ticket
+    service_period: "Q4 visit: 2026-11-17 to 2026-11-18"
+    delivery_date: 2026-11-18
+    lines: [{sku: PM-Q4, qty: 1}, {sku: FLT, qty: 24}]
+    check_total: 5700.00
+    expected:
+      decision: APPROVED
+      approved_amount: 5700.00
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP09
+    title: "Clean, letterhead layout"
+    file: HP09_clearwater_INV-CW-8866.pdf
+    vendor: V004
+    template: C
+    invoice_no: INV-CW-8866
+    invoice_date: 2026-11-25
+    source_po: PO-4004
+    po_ref: PO-4004
+    delivery_ref: DN-5594
+    delivery_date: 2026-11-24
+    lines: [{sku: CB-24, qty: 1500}, {sku: EP-36, qty: 400}]
+    check_total: 4384.80
+    expected:
+      decision: APPROVED
+      approved_amount: 4384.80
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP10
+    title: "Clean scan of a legacy ERP printout"
+    file: HP10_summit_INV-SSG-2219_scan.pdf
+    vendor: V006
+    template: E
+    invoice_no: INV-SSG-2219
+    invoice_date: 2026-11-25
+    source_po: PO-5003
+    po_ref: PO-5003
+    delivery_ref: DN-SSG-0947
+    effects: [scan]
+    delivery_date: 2026-11-24
+    lines: [{sku: SG-BT, qty: 60}, {sku: SG-WG, qty: 200}]
+    check_total: 6663.60
+    expected:
+      decision: APPROVED
+      approved_amount: 6663.60
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP11
+    title: "Clean, minimal layout, seven lines"
+    file: HP11_apex_INV-AIS-1078.pdf
+    vendor: V001
+    template: B
+    invoice_no: INV-AIS-1078
+    invoice_date: 2026-11-25
+    source_po: PO-1005
+    po_ref: PO-1005
+    delivery_ref: DN-AIS-7822
+    delivery_date: 2026-11-24
+    lines: [{sku: BR-6205, qty: 200}, {sku: BR-6305, qty: 150}, {sku: VB-A42, qty: 60}, {sku: GR-EP2, qty: 96}, {sku: SC-10, qty: 300}, {sku: CP-L075, qty: 40}, {sku: CL-HD, qty: 500}]
+    check_total: 4663.44
+    expected:
+      decision: APPROVED
+      approved_amount: 4663.44
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP12
+    title: "Clean freight bill, modern layout, three lines"
+    file: HP12_northstar_INV-NSL-3331.pdf
+    vendor: V002
+    template: D
+    invoice_no: INV-NSL-3331
+    invoice_date: 2026-11-26
+    source_po: PO-2003
+    po_ref: PO-2003
+    delivery_ref: BOL-77188
+    delivery_label: Bill of lading
+    delivery_date: 2026-11-25
+    lines: [{sku: FTL-DAL-ATL, qty: 2}, {sku: DET, qty: 3}, {sku: FUEL, qty: 1}]
+    check_total: 5743.00
+    expected:
+      decision: APPROVED
+      approved_amount: 5743.00
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]
+
+  - id: HP13
+    title: "Clean, letterhead layout, office supplies"
+    file: HP13_meridian_MOS-5583.pdf
+    vendor: V003
+    template: C
+    invoice_no: MOS-5583
+    invoice_date: 2026-11-26
+    source_po: PO-3009
+    po_ref: PO-3009
+    delivery_ref: DN-MOS-2318
+    delivery_date: 2026-11-25
+    lines: [{sku: TN-BK, qty: 24}, {sku: CP-CS, qty: 80}]
+    check_total: 5192.64
+    expected:
+      decision: APPROVED
+      approved_amount: 5192.64
+      held_amount: 0.00
+      owner_queue: null
+      rules_must_fire: []
+      rules_must_not_fire: [R44, R50, R51, R52, R53, R61]

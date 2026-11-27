@@ -1,8 +1,9 @@
 """The text-layer classifier: what a person can and cannot see."""
 import pymupdf
+import pytest
 
 from app.pdf.textlayer import analyse_page, visible_text
-from conftest import invoice_like, pdf_bytes, scenario
+from conftest import SCENARIO_FILES, invoice_like, pdf_bytes, scenario
 
 
 def _spans(data_or_path, settings):
@@ -42,10 +43,22 @@ def test_whiteout_splits_partly_covered_run(settings):
     assert "000987650419" in text and "000222337730" not in text
 
 
-def test_clean_invoices_have_nothing_hidden_or_covered(settings):
-    for prefix in ("HP", "EC1", "EC4a", "EC8"):
-        spans = _spans(scenario(prefix), settings)
-        assert all(s.visible for s in spans), prefix
+CLEAN_NATIVE = [p for p in SCENARIO_FILES
+                if p.name.startswith(("HP", "EC1_", "EC4a_", "EC8_")) and "_scan" not in p.name]
+
+
+@pytest.mark.parametrize("path", CLEAN_NATIVE, ids=lambda p: p.name)
+def test_clean_invoices_have_nothing_hidden_or_covered(settings, path):
+    # Covers every layout: dark header band (A), shaded rows (C), white-on-teal table
+    # header and zebra rows (D), green-bar paper bands (E).
+    spans = _spans(path, settings)
+    assert spans and all(s.visible for s in spans)
+
+
+def test_white_text_on_teal_table_header_is_visible(settings):
+    spans = _spans(scenario("HP02"), settings)
+    header = [s for s in spans if s.text.strip() == "Description"]
+    assert header and header[0].color == (1.0, 1.0, 1.0) and header[0].visible
 
 
 def test_ocr_layer_on_scan_image_is_not_hidden_text(settings):

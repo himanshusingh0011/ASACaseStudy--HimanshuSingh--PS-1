@@ -12,6 +12,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
     from .config import Settings
     from .extraction.schema import ExtractedInvoice
+    from .invoice import Invoice
     from .pdf.textlayer import TextSpan
     from .reference import ReferenceData
 
@@ -101,6 +102,20 @@ class RunContext:
     extraction: "ExtractedInvoice | None" = None
     extraction_meta: dict[str, Any] = field(default_factory=dict)
     abort_reason: str | None = None      # set when later stages cannot run (e.g. unreadable file)
+    # filled by S4-S10
+    invoice: "Invoice | None" = None     # normalised + grounded invoice (S4)
+    # S6: the vendor-master row. If vendor_confirmed is False it is only a NAME candidate (P8):
+    # PO and duplicate checks still run against it so the reviewer sees everything, but S6 has
+    # already held the invoice.
+    vendor: dict | None = None
+    vendor_confirmed: bool = False
+    po: dict | None = None               # matched purchase order (S7)
+    po_inferred: bool = False
+    held: dict[str, Any] = field(default_factory=dict)      # S9: amount held from a partial
+    side_effects: list[dict] = field(default_factory=list)  # e.g. payment block on an earlier invoice
+    findings_so_far: list[Finding] = field(default_factory=list)   # runner fills; S10 decides on it
+    decision: dict | None = None         # S10
+    ledger_entry: dict | None = None     # S11
 
     @property
     def is_scanned(self) -> bool:
@@ -118,17 +133,24 @@ class RunResult:
     stages: list[StageResult]
     extraction: dict | None
     extraction_meta: dict
+    decision: dict = field(default_factory=dict)
+    invoice: dict | None = None
 
     @property
     def findings(self) -> list[Finding]:
         return [f for s in self.stages for f in s.findings]
 
+    def fired(self) -> set[str]:
+        """Rules that produced a finding at WARN or worse (INFO notes do not count)."""
+        return {f.rule for f in self.findings if f.severity != Severity.INFO}
+
     def to_dict(self) -> dict:
         return {"run_id": self.run_id, "filename": self.filename, "sha256": self.sha256,
                 "started_at": self.started_at, "finished_at": self.finished_at,
-                "rules_version": self.rules_version,
+                "rules_version": self.rules_version, "decision": self.decision,
                 "stages": [s.to_dict() for s in self.stages],
                 "findings": [f.to_dict() for f in self.findings],
+                "invoice": self.invoice,
                 "extraction": self.extraction, "extraction_meta": self.extraction_meta}
 
 

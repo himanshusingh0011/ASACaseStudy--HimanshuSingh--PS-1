@@ -1,0 +1,143 @@
+{
+  "source": "recorded",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "recorded_at": "2026-11-27T19:41:04.925+00:00",
+  "file": "HP03_clearwater_INV-CW-8861.pdf",
+  "extraction": {
+    "vendor_name": {
+      "value": "CLEARWATER PACKAGING CO.",
+      "confidence": 1,
+      "source_text": "CLEARWATER PACKAGING CO."
+    },
+    "vendor_address": {
+      "value": "77 HARBOR WAY, OAKLAND, CA 94607",
+      "confidence": 1,
+      "source_text": "77 HARBOR WAY, OAKLAND, CA 94607"
+    },
+    "vendor_tax_id": {
+      "value": "45-5647382",
+      "confidence": 1,
+      "source_text": "45-5647382"
+    },
+    "bill_to_name": {
+      "value": "HALDEN MANUFACTURING INC.",
+      "confidence": 1,
+      "source_text": "HALDEN MANUFACTURING INC."
+    },
+    "invoice_number": {
+      "value": "INV-CW-8861",
+      "confidence": 1,
+      "source_text": "INV-CW-8861"
+    },
+    "invoice_date": {
+      "value": "2026-11-21",
+      "confidence": 1,
+      "source_text": "21-NOV-2026"
+    },
+    "due_date": {
+      "value": "2026-12-21",
+      "confidence": 1,
+      "source_text": "21-DEC-2026"
+    },
+    "po_reference": {
+      "value": "PO-4003",
+      "confidence": 1,
+      "source_text": "PO-4003"
+    },
+    "delivery_reference": {
+      "value": "DN-5588",
+      "confidence": 1,
+      "source_text": "DN-5588"
+    },
+    "delivery_date": {
+      "value": "2026-11-20",
+      "confidence": 1,
+      "source_text": "20-NOV-2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 1,
+      "source_text": "USD"
+    },
+    "line_items": [
+      {
+        "description": "STRETCH WRAP FILM 18 IN",
+        "quantity": 120,
+        "unit_price": 22.5,
+        "amount": 2700,
+        "confidence": 1,
+        "sku": "SW-18",
+        "source_text": "1   SW-18   STRETCH WRAP FILM 18 IN   120.00 EA   22.5000   2,700.00"
+      },
+      {
+        "description": "PALLET LABEL ROLL",
+        "quantity": 50,
+        "unit_price": 11.2,
+        "amount": 560,
+        "confidence": 1,
+        "sku": "PL-4",
+        "source_text": "2   PL-4   PALLET LABEL ROLL   50.00 EA   11.2000   560.00"
+      },
+      {
+        "description": "VOID FILL PAPER",
+        "quantity": 30,
+        "unit_price": 38,
+        "amount": 1140,
+        "confidence": 1,
+        "sku": "VF-1",
+        "source_text": "3   VF-1   VOID FILL PAPER   30.00 EA   38.0000   1,140.00"
+      }
+    ],
+    "subtotal": {
+      "value": 4400,
+      "confidence": 1,
+      "source_text": "4,400.00"
+    },
+    "tax_amount": {
+      "value": 352,
+      "confidence": 1,
+      "source_text": "352.00"
+    },
+    "tax_rate": {
+      "value": 0.08,
+      "confidence": 1,
+      "source_text": "8.000%"
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "total": {
+      "value": 4752,
+      "confidence": 1,
+      "source_text": "4,752.00"
+    },
+    "bank_name": {
+      "value": "BAYSIDE SAVINGS BANK",
+      "confidence": 1,
+      "source_text": "BAYSIDE SAVINGS BANK"
+    },
+    "bank_account": {
+      "value": "000444559901",
+      "confidence": 1,
+      "source_text": "ACCT 000444559901"
+    },
+    "bank_routing": {
+      "value": "121000248",
+      "confidence": 1,
+      "source_text": "ABA 121000248"
+    },
+    "notes_text": {
+      "value": "TERMS: NET 30 DAYS   QUOTE DOCUMENT NO. WITH PAYMENT",
+      "confidence": 1,
+      "source_text": "TERMS: NET 30 DAYS   QUOTE DOCUMENT NO. WITH PAYMENT"
+    }
+  }
+}

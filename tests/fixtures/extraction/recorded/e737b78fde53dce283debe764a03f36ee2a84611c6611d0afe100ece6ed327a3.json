@@ -1,0 +1,134 @@
+{
+  "source": "recorded",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "recorded_at": "2026-11-27T19:41:14.943+00:00",
+  "file": "HP05_northstar_INV-NSL-3324.pdf",
+  "extraction": {
+    "vendor_name": {
+      "value": "NORTHSTAR FREIGHT INC.",
+      "confidence": 1,
+      "source_text": "NORTHSTAR FREIGHT INC."
+    },
+    "vendor_address": {
+      "value": "4400 S PULASKI RD, CHICAGO, IL 60632",
+      "confidence": 1,
+      "source_text": "4400 S PULASKI RD, CHICAGO, IL 60632"
+    },
+    "vendor_tax_id": {
+      "value": "36-7654321",
+      "confidence": 1,
+      "source_text": "36-7654321"
+    },
+    "bill_to_name": {
+      "value": "HALDEN MANUFACTURING INC.",
+      "confidence": 1,
+      "source_text": "HALDEN MANUFACTURING INC."
+    },
+    "invoice_number": {
+      "value": "INV-NSL-3324",
+      "confidence": 1,
+      "source_text": "INV-NSL-3324"
+    },
+    "invoice_date": {
+      "value": "2026-11-23",
+      "confidence": 1,
+      "source_text": "23-NOV-2026"
+    },
+    "due_date": {
+      "value": "2026-12-23",
+      "confidence": 1,
+      "source_text": "23-DEC-2026"
+    },
+    "po_reference": {
+      "value": "PO-2002",
+      "confidence": 1,
+      "source_text": "PO-2002"
+    },
+    "delivery_reference": {
+      "value": "BOL-77120",
+      "confidence": 1,
+      "source_text": "BOL-77120"
+    },
+    "delivery_date": {
+      "value": "2026-11-21",
+      "confidence": 1,
+      "source_text": "21-NOV-2026"
+    },
+    "service_period": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "currency": {
+      "value": "USD",
+      "confidence": 1,
+      "source_text": "USD"
+    },
+    "line_items": [
+      {
+        "description": "LTL CHICAGO TO INDIANAPOLIS",
+        "quantity": 6,
+        "unit_price": 640,
+        "amount": 3840,
+        "confidence": 1,
+        "sku": "LTL-CHI-IND",
+        "source_text": "1   LTL-CHI-IND   LTL CHICAGO TO INDIANAPOLIS   6.00 EA   640.0000   3,840.00"
+      },
+      {
+        "description": "LIFTGATE SERVICE",
+        "quantity": 6,
+        "unit_price": 75,
+        "amount": 450,
+        "confidence": 1,
+        "sku": "LG",
+        "source_text": "2   LG   LIFTGATE SERVICE   6.00 EA   75.0000   450.00"
+      }
+    ],
+    "subtotal": {
+      "value": 4290,
+      "confidence": 1,
+      "source_text": "4,290.00"
+    },
+    "tax_amount": {
+      "value": 0,
+      "confidence": 1,
+      "source_text": "0.00"
+    },
+    "tax_rate": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "shipping": {
+      "value": null,
+      "confidence": 0,
+      "source_text": null
+    },
+    "total": {
+      "value": 4290,
+      "confidence": 1,
+      "source_text": "4,290.00"
+    },
+    "bank_name": {
+      "value": "PRAIRIE STATE BANK",
+      "confidence": 1,
+      "source_text": "PRAIRIE STATE BANK"
+    },
+    "bank_account": {
+      "value": "000222337730",
+      "confidence": 1,
+      "source_text": "000222337730"
+    },
+    "bank_routing": {
+      "value": "071000039",
+      "confidence": 1,
+      "source_text": "071000039"
+    },
+    "notes_text": {
+      "value": "TERMS: NET 30 DAYS   QUOTE DOCUMENT NO. WITH PAYMENT",
+      "confidence": 1,
+      "source_text": "TERMS: NET 30 DAYS   QUOTE DOCUMENT NO. WITH PAYMENT"
+    }
+  }
+}

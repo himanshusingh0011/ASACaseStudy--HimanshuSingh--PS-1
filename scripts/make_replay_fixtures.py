@@ -28,15 +28,12 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from testgen.spec import Invoice, load_spec  # noqa: E402
-from testgen.templates import _date_iso, _date_long, _date_us, _qty, _usd  # noqa: E402
+from testgen.templates import FORMATS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = ROOT / "data" / "scenarios.yaml"
 INV_DIR = ROOT / "data" / "invoices"
 OUT_DIR = ROOT / "tests" / "fixtures" / "extraction" / "simulated"
-
-DATE_FMT = {"A": _date_iso, "B": _date_us, "C": _date_long}
-
 
 def _f(value, source_text, conf):
     if value is None:
@@ -51,7 +48,8 @@ def _money(d: Decimal) -> float:
 def build(inv: Invoice) -> dict:
     scanned = "scan" in inv.effects
     conf = 0.88 if scanned else 0.97
-    fmt = DATE_FMT[inv.template]
+    fmt = FORMATS[inv.template]
+    case = str.upper if fmt["upper"] else (lambda t: t)    # layout E prints in capitals
     v = inv.vendor
     bank = dict(v["bank"])
     notes: list[str] = []
@@ -63,28 +61,31 @@ def build(inv: Invoice) -> dict:
         notes.append(inv.stamp)
 
     def date(d):
-        return _f(d.isoformat(), fmt(d), conf) if d else _f(None, None, 0)
+        return _f(d.isoformat(), fmt["date"](d), conf) if d else _f(None, None, 0)
 
     def money(d: Decimal):
-        return _f(_money(d), _usd(d), conf)
+        return _f(_money(d), fmt["money"](d), conf)
+
+    def text(value):
+        return _f(case(value), case(value), conf) if value else _f(None, None, 0)
 
     tax_pct = (inv.tax_rate * 100).normalize()
     lines = [{
         "sku": l.sku,
-        "description": l.description,
+        "description": case(l.description),
         "quantity": float(l.qty),
         "unit_price": _money(l.unit_price),
         "amount": _money(l.amount),
         "confidence": conf,
-        "source_text": (f"{l.description} ({l.sku})" if l.sku else l.description)
-                       + f"  {_qty(l.qty)}  {_usd(l.unit_price)}  {_usd(l.amount)}",
+        "source_text": case(f"{l.description} ({l.sku})" if l.sku else l.description)
+                       + f"  {fmt['qty'](l.qty)}  {fmt['unit'](l.unit_price)}  {fmt['money'](l.amount)}",
     } for l in inv.lines]
 
     return {
-        "vendor_name": _f(v["legal_name"], v["legal_name"], conf),
-        "vendor_address": _f(", ".join(v["address"]), ", ".join(v["address"]), conf),
+        "vendor_name": text(v["legal_name"]),
+        "vendor_address": text(", ".join(v["address"])),
         "vendor_tax_id": _f(v["tax_id"], v["tax_id"], conf),
-        "bill_to_name": _f(inv.buyer["name"], inv.buyer["name"], conf),
+        "bill_to_name": text(inv.buyer["name"]),
         "invoice_number": _f(inv.invoice_no, inv.invoice_no, conf),
         "invoice_date": date(inv.invoice_date),
         "due_date": date(inv.due_date),
@@ -96,10 +97,11 @@ def build(inv: Invoice) -> dict:
         "line_items": lines,
         "subtotal": money(inv.subtotal),
         "tax_amount": money(inv.tax),
-        "tax_rate": _f(float(inv.tax_rate), f"{tax_pct:f}%", conf) if inv.tax_rate else _f(0.0, "exempt", conf),
+        "tax_rate": (_f(float(inv.tax_rate), f"{inv.tax_rate * 100:.3f}%" if inv.template == "E" else f"{tax_pct:f}%", conf)
+                     if inv.tax_rate else _f(0.0, case("exempt"), conf)),
         "shipping": _f(None, None, 0),
         "total": money(inv.total),
-        "bank_name": _f(bank["name"], bank["name"], conf),
+        "bank_name": text(bank["name"]),
         "bank_account": _f(bank["account"], bank["account"], conf),
         "bank_routing": _f(bank["routing"], bank["routing"], conf),
         "notes_text": _f(" ".join(notes), " ".join(notes), conf) if notes else _f(None, None, 0),

@@ -74,18 +74,18 @@
         "unit_price": 9.5,
         "amount": 3800.0,
         "confidence": 0.97,
-        "source_text": "Nitrile gloves, box of 100 (GL-N)  400  $9.50  $3,800.00"
+        "source_text": "Nitrile gloves, box of 100 (GL-N)  400  9.50  3,800.00"
       }
     ],
     "subtotal": {
       "value": 3800.0,
       "confidence": 0.97,
-      "source_text": "$3,800.00"
+      "source_text": "3,800.00"
     },
     "tax_amount": {
       "value": 304.0,
       "confidence": 0.97,
-      "source_text": "$304.00"
+      "source_text": "304.00"
     },
     "tax_rate": {
       "value": 0.08,
@@ -100,7 +100,7 @@
     "total": {
       "value": 4104.0,
       "confidence": 0.97,
-      "source_text": "$4,104.00"
+      "source_text": "4,104.00"
     },
     "bank_name": {
       "value": "Metro Union Bank",

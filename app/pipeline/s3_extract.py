@@ -27,7 +27,8 @@ def make_chain(settings: Settings, mode: str | None = None) -> ExtractionChain:
     timeout = settings.rules.get("extraction", {}).get("timeout_s", 60)
     providers = [
         GeminiProvider(settings.gemini_api_key, settings.gemini_model_text,
-                       settings.gemini_model_vision, timeout_s=timeout),
+                       settings.gemini_model_vision, timeout_s=timeout,
+                       model_fallback=settings.gemini_model_fallback),
         GroqProvider(settings.groq_api_key, settings.groq_model, timeout_s=timeout),
     ]
     return ExtractionChain(providers, ExtractionCache(settings.cache_dir),

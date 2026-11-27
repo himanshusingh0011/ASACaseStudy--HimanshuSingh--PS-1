@@ -74,7 +74,7 @@
         "unit_price": 42.5,
         "amount": 5100.0,
         "confidence": 0.97,
-        "source_text": "Hydraulic hose assembly (HH-12)  120  $42.50  $5,100.00"
+        "source_text": "Hydraulic hose assembly (HH-12)  120  42.50  5,100.00"
       },
       {
         "sku": "QC-3",
@@ -83,18 +83,18 @@
         "unit_price": 18.75,
         "amount": 1125.0,
         "confidence": 0.97,
-        "source_text": "Quick coupler (QC-3)  60  $18.75  $1,125.00"
+        "source_text": "Quick coupler (QC-3)  60  18.75  1,125.00"
       }
     ],
     "subtotal": {
       "value": 6225.0,
       "confidence": 0.97,
-      "source_text": "$6,225.00"
+      "source_text": "6,225.00"
     },
     "tax_amount": {
       "value": 498.0,
       "confidence": 0.97,
-      "source_text": "$498.00"
+      "source_text": "498.00"
     },
     "tax_rate": {
       "value": 0.08,
@@ -109,7 +109,7 @@
     "total": {
       "value": 6723.0,
       "confidence": 0.97,
-      "source_text": "$6,723.00"
+      "source_text": "6,723.00"
     },
     "bank_name": {
       "value": "First Lakeshore Bank",
