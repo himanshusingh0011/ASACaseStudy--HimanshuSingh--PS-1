@@ -11,5 +11,10 @@ httpx>=0.27
 rapidfuzz>=3.9              # fuzzy name / description matching
 rapidocr_onnxruntime>=1.2    # local OCR for scanned pages (grounding + second reading)
 
+# API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9      # file uploads
+
 # Tests
 pytest>=8.0

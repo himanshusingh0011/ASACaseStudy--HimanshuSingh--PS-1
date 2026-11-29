@@ -120,7 +120,7 @@ Each stage is a **visible step in the live run view**: it shows status (running 
   - The scan model returned HTTP 503 (overloaded) on every scan. The provider now falls back to a second Gemini model before giving up; each attempt is logged.
   - Smaller normalisation work for S4: currency came back as `$` instead of `USD`; on two templates, bill-to included the address lines and the SKU stayed inside the description ("Desc (SKU)").
   - EC7: the live model read the smudged total correctly. The regression test keeps the simulated misread (2,861.20) so the arithmetic check stays tested; `scripts/record_fixtures.py` never overwrites it.
-- **Second live run, the 12 extra clean invoices HP02–HP13 (2026-11-28):** all read correctly, every critical value grounded, all approved in full. On both scans the vision model was busy (HTTP 503 / timeout) and the fallback model answered. 24 of 25 files now replay a real recorded model answer; only EC7 keeps its deliberate simulated misread.
+- **Second live run, the 12 extra clean invoices HP02–HP13 (2026-11-28):** all read correctly, every critical value grounded, all approved in full. On both scans the vision model was busy (HTTP 503 / timeout) and the fallback model answered. 24 of 25 files now replay a real recorded model answer; only EC7 keeps its deliberate simulated misread. Because the live model reads EC7 correctly, the demo shows the misread being caught by running EC7 with `?mode=replay` (API) or `--mode replay` (CLI); the run labels the source `replay:simulated`.
 
 ### S4 · Ground & normalise
 - **Grounding:** for each critical field, find the value in the page's words (fuzzy for OCR). Store page + bbox. Not found → field marked *ungrounded*.

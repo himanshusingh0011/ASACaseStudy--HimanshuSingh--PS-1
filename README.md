@@ -26,10 +26,49 @@ Other commands:
 .venv\Scripts\python -m app.cli reset-db          # put that history back to the seed state
 ```
 
+### API (for the run view and dashboard)
+
+```powershell
+.venv\Scripts\python -m uvicorn app.api.main:app --port 8000     # then open http://localhost:8000/docs
+```
+
+| Endpoint | What it does |
+|---|---|
+| `POST /api/runs` (file upload) · `POST /api/runs/sample/{file}` | start a run, returns its id at once; `?mode=replay` uses the offline answers for this run (shows EC7's simulated misread being caught) |
+| `GET /api/runs/{id}/events` | live progress as Server-Sent Events: every stage as it finishes, then the decision. Opening it late replays what already happened |
+| `GET /api/runs/{id}` | full result: decision, headline, next action, every stage and finding, every value with where it was found on the page |
+| `GET /api/runs/{id}/pages/{n}.png` · `/pages` · `/file` | page images and sizes, so the UI can draw a box around each value (boxes are in PDF points) |
+| `GET /api/dashboard` · `/api/queues` · `/api/runs` | totals, straight-through rate, value approved / held, queues, most frequent rules, payment blocks |
+| `GET /api/reference` · `/api/samples` · `/api/rules` · `/api/config` | vendors (bank shown as last 4 digits only), PO balances, test invoices, rule titles, policies (never the keys) |
+| `POST /api/admin/reset` | history back to the seed state, for a fresh demo |
+
+### UI
+
+A React app in [ui/](ui/) (Vite + TypeScript), built from the Claude Design screens in [docs/ui/design_export](docs/ui/design_export) and wired to the API above. Needs Node 18+.
+
+```powershell
+cd ui; npm install; npm run build; cd ..
+.venv\Scripts\python -m uvicorn app.api.main:app --port 8000     # UI at http://localhost:8000, API under /api
+```
+
+While editing the UI, run `npm run dev` in `ui/` instead (http://localhost:5173, calls to `/api` go to port 8000).
+
+| Page | What it shows |
+|---|---|
+| Process invoice `/` | drop a PDF or press Ctrl K to pick a test invoice; switch to offline (replay) answers |
+| Run view `/runs/{id}` | the 11 stages ticking in live, the decision card, findings with evidence (bars, digit votes, hidden text, look-alike letters, duplicate comparisons), every value boxed on the page, audit trail and JSON download |
+| Scenario library `/scenarios` | the 25 test invoices, expected vs actual; "Run all" resets history and checks every one |
+| Work queues · Dashboard · Run history | who owns each held invoice and what to do next; totals, straight-through rate, top rules, payment blocks; every run filterable |
+| Vendors & POs · Rules & policies | the reference data the agent checks against; how it decides, current policy switches, every rule |
+
+Demo pace (top right) slows the stage ticks for a recording without changing results.
+
+The API keeps history in `data/runtime/invoices.db`. Runs go through the same pipeline as the CLI, in background threads; history checks and writes (S7–S11) are serialised so two invoices can never use the same PO balance.
+
 Without `--db`, every command starts from the seed history in memory, so results are reproducible. Policies are switches in [config/rules.yaml](config/rules.yaml): over-billing (`partial` / `hold_all` / `reject_and_request_new_invoice`), strict PO inference, the approval ceiling, tolerances.
 
 Live extraction uses free-tier keys you set yourself as environment variables (or in a git-ignored `.env`): `GEMINI_API_KEY`, and optionally `GROQ_API_KEY` + `GROQ_MODEL`. Without keys the pipeline falls back to replay and says so in the run.
 
-**Pipeline status:** all eleven stages are built and tested: S1 ingest, S2 integrity, S3 extraction, S4 grounding (text layer + local OCR), S5 consistency, S6 vendor, S7 PO match, S8 duplicates, S9 amounts, S10 decision, S11 record (SQLite). All 25 test invoices get their hand-written expected decision. Next: API with live progress, then the UI.
+**Pipeline status:** all eleven stages are built and tested: S1 ingest, S2 integrity, S3 extraction, S4 grounding (text layer + local OCR), S5 consistency, S6 vendor, S7 PO match, S8 duplicates, S9 amounts, S10 decision, S11 record (SQLite). All 25 test invoices get their hand-written expected decision. The HTTP API with live progress and the UI are built; "Run all" in the scenario library shows 25 / 25 matching. Design brief: [docs/ui/claude_design_prompt.md](docs/ui/claude_design_prompt.md).
 
 The single source of truth for test data is [data/scenarios.yaml](data/scenarios.yaml). Generated files are committed so the demo never depends on regeneration.

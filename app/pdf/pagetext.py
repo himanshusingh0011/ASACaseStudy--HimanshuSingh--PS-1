@@ -38,7 +38,9 @@ class Match:
 
     def where(self) -> dict:
         return {"page": self.page, "bbox": [round(v, 1) for v in self.bbox], "source": self.source,
-                "match": "exact" if self.exact else f"approximate ({self.score:.0f}%)"}
+                "match": "exact" if self.exact else (
+                    "same printed number, one digit read differently" if self.score < 0
+                    else f"approximate ({self.score:.0f}%)")}
 
 
 @dataclass
@@ -143,4 +145,4 @@ class PageText:
 
     def _token_match(self, t: NumberToken, exact: bool = True) -> Match:
         seg = self.segments[t.segment]
-        return Match(t.text.strip(), seg.page, seg.bbox, seg.source, exact, 100.0 if exact else 0.0)
+        return Match(t.text.strip(), seg.page, seg.bbox, seg.source, exact, 100.0 if exact else -1.0)

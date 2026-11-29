@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Process invoice · EC7 vote-settled approval</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1F1F1F}a:hover{color:#4F46E5}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border-radius:999px;background:rgba(17,17,17,.06);font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:20px;color:#1F1F1F;text-decoration:none;white-space:nowrap;vertical-align:1px}
+.chip:hover{background:rgba(79,70,229,.12);color:#3730A3}
+.sev{display:inline-flex;align-items:center;padding:0 7px;border-radius:999px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;line-height:20px}
+.card{background:#FFFFFF;border:1px solid #ECECEC;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B;font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid #ECECEC}
+.tbl td{padding:9px 10px;border-bottom:1px solid #F2F2F0;vertical-align:top}
+.tbl tr.hov:hover td{background:#FAFAF9}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
+@keyframes tickIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes boxPulse{0%{box-shadow:0 0 0 0 rgba(31,138,91,.45)}100%{box-shadow:0 0 0 8px rgba(31,138,91,0)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#1F1F1F;background:#FFFFFF;min-height:1260px;display:flex;flex-wrap:wrap">
+<div style="flex:0 0 64px;background:#FAFAF9;border-right:1px solid #ECECEC">
+<dc-import name="Sidebar" active="process" collapsed="{{ true }}" hint-size="64px,900px"></dc-import>
+</div>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid #ECECEC;min-height:60px;box-sizing:border-box">
+<span style="font-size:15px;font-weight:500;letter-spacing:-0.01em">Process invoice</span>
+<div style="flex:1"></div>
+<label style="display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 12px;border:1px solid #ECECEC;border-radius:999px;background:#FAFAF9;width:320px;max-width:100%;color:#6B6B6B;box-sizing:border-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" aria-label="Search by invoice number, vendor or PO" placeholder="Invoice number, vendor or PO" style="border:0;background:transparent;flex:1;font:inherit;font-size:13.5px;color:#1F1F1F;min-width:0">
+<kbd class="mono" style="font-size:11px;color:#6B6B6B;border:1px solid #E2E2E2;border-radius:6px;padding:1px 6px;background:#FFFFFF">⌘K</kbd>
+</label>
+<div role="group" aria-label="Demo pace" style="display:flex;align-items:center;gap:10px">
+<span class="eyebrow">Demo pace</span>
+<div style="display:flex;padding:3px;background:#F2F2F0;border-radius:999px;gap:2px">
+<sc-for list="{{paces}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button></sc-for>
+</div>
+</div>
+</header>
+
+<div style="padding:22px 24px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<span class="eyebrow">Run 3e9d52a1c0f7 · 28 Nov 2026 · 10:05:02 UTC · EC7</span>
+<h1 style="margin:0;font-size:34px;font-weight:500;letter-spacing:-0.03em;line-height:1.1;overflow-wrap:anywhere">EC7_meridian_MOS-5560_scan.pdf</h1>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;color:#6B6B6B">
+<span>Smudged digit misread by the AI, caught by OCR + arithmetic.</span>
+<span class="mono" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#177A4F;background:#E8F5EE;border-radius:999px;padding:0 8px;line-height:22px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>matches expected · APPROVED ,851.20</span>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span class="mono" style="font-size:11.5px;color:#525252;background:#F1F1EF;border-radius:999px;padding:0 9px;line-height:24px">replay · simulated</span>
+<a class="btn" href="#" style="background:#FFFFFF;border:1px solid #E2E2E2;color:#1F1F1F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>Download JSON</a>
+<a class="btn" href="ProcessEmpty.dc.html" style="background:#111111;color:#FFFFFF;border:1px solid #111111">New run</a>
+</div>
+</div>
+
+<div style="padding:20px 24px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+
+<section aria-label="Pipeline" class="card" style="flex:0 1 280px;min-width:260px;padding:16px 14px 10px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 10px">
+<span class="eyebrow">Pipeline</span>
+<span class="mono num" style="font-size:12px;color:#6B6B6B">{{pipeTotal}}</span>
+</div>
+<div style="position:relative">
+<div aria-hidden="true" style="position:absolute;left:14px;top:20px;bottom:24px;width:2px;background:#ECECEC;border-radius:2px"></div>
+<div aria-hidden="true" style="position:absolute;left:14px;top:20px;bottom:{{fillBottom}};width:2px;background:#1F8A5B;border-radius:2px;transform-origin:top;animation:tickIn 1.2s ease-out both"></div>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="11">
+<li style="animation:tickIn .45s ease-out both;animation-delay:{{s.delay}}">
+<button type="button" onClick="{{s.toggle}}" aria-expanded="{{s.open}}" style="display:flex;gap:12px;width:100%;background:none;border:0;padding:8px 4px;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:10px">
+<span style="position:relative;z-index:1;flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #FFFFFF;box-sizing:border-box;{{s.dot}}">
+<sc-if value="{{s.isPass}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+<sc-if value="{{s.isWarn}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v8"></path><path d="M12 18.5v.5"></path></svg></sc-if>
+<sc-if value="{{s.isFail}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M9 7v10"></path><path d="M15 7v10"></path></svg></sc-if>
+<sc-if value="{{s.isSkip}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></sc-if>
+<sc-if value="{{s.isErr}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg></sc-if>
+<span class="sr">{{s.status}}</span>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="display:flex;align-items:baseline;gap:6px">
+<span class="mono" style="font-size:11px;color:#6B6B6B">{{s.k}}</span>
+<span style="font-size:14px;font-weight:500">{{s.name}}</span>
+<sc-if value="{{s.n}}"><span class="mono" style="font-size:10.5px;padding:0 6px;border-radius:999px;line-height:17px;{{s.badge}}">{{s.n}}</span></sc-if>
+<span style="flex:1"></span>
+<span class="mono num" style="font-size:11.5px;color:#6B6B6B">{{s.ms}}</span>
+</span>
+<span style="font-size:12.5px;color:#6B6B6B;line-height:1.4">{{s.sum}}</span>
+</span>
+</button>
+<sc-if value="{{s.open}}">
+<div style="margin:0 0 8px 38px;padding:10px 12px;background:#FAFAF9;border:1px solid #ECECEC;border-radius:10px;display:flex;flex-direction:column;gap:6px;font-size:12.5px">
+<sc-for list="{{s.kv}}" as="kv"><span style="display:flex;justify-content:space-between;gap:8px"><span style="color:#6B6B6B">{{kv.k}}</span><span class="mono" style="font-size:12px">{{kv.v}}</span></span></sc-for>
+<sc-for list="{{s.f}}" as="f"><span style="display:flex;gap:6px;align-items:baseline;padding-top:4px;border-top:1px solid #ECECEC"><span class="sev" style="{{f.sevStyle}}">{{f.rule}}</span><span style="line-height:1.4">{{f.msg}}</span></span></sc-for>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
+
+<section aria-label="Decision" style="position:relative;overflow:hidden;border-radius:16px;border:1px solid #DCE7EE;padding:22px 24px 20px;background:radial-gradient(120% 100% at 0% 0%,#BFD8F2 0%,rgba(191,216,242,0) 55%),radial-gradient(80% 120% at 100% 0%,#F6D3B8 0%,rgba(246,211,184,0) 60%),linear-gradient(115deg,#E6F0F8 0%,#E9F3EC 55%,#F7EADF 100%);animation:tickIn .5s ease-out both;animation-delay:1.1s">
+<svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;opacity:.2;mix-blend-mode:multiply;pointer-events:none"><filter id="grainC"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .45  0 0 0 0 .5  0 0 0 .5 0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grainC)"></rect></svg>
+<div style="position:relative;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<span class="eyebrow" style="color:#46525A">Decision · S10</span>
+<span class="mono" style="font-size:11.5px;color:#46525A">straight-through · no human needed</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#177A4F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg>
+<span style="font-size:30px;font-weight:500;letter-spacing:-0.03em;color:#145F3E">Approved</span>
+</div>
+<p style="margin:0;font-size:15.5px;line-height:1.55;color:#2D2D2D;max-width:660px">Approve $2,851.20 for <a class="chip" href="#" style="background:rgba(255,255,255,.65)">MOS-5560</a> from Meridian Office Supply Co. The AI read the total as $2,861.20; the page (OCR) and the invoice arithmetic agree on $2,851.20, so that is the amount used.</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:4px">
+<div style="display:flex;flex-direction:column;gap:2px"><span class="eyebrow" style="color:#46525A">Approved</span><span class="num" style="font-size:30px;font-weight:500;letter-spacing:-0.02em;color:#145F3E">{{approved}}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span class="eyebrow" style="color:#46525A">Held</span><span class="num" style="font-size:30px;font-weight:500;letter-spacing:-0.02em;color:#4A4A4A">{{held}}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span class="eyebrow" style="color:#46525A">Invoice total</span><span class="num" style="font-size:30px;font-weight:400;letter-spacing:-0.02em;color:#4A4A4A">{{total}}</span></div>
+</div>
+<div role="img" aria-label="100 percent approved" style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.6)"><span style="width:{{barA}};background:#1F8A5B"></span></div>
+<div style="display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.9);border-radius:12px;padding:14px 16px">
+<span style="flex:0 0 28px;height:28px;border-radius:50%;background:#111111;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:3px"><span class="eyebrow">Next action</span><span style="font-size:14.5px;line-height:1.5">Schedule $2,851.20 on the Net 30 payment run (due 25 Dec 2026). Nobody needs to review this invoice.</span></span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#3A4A40;background:rgba(255,255,255,.55);border-radius:10px;padding:8px 12px">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg>
+1 value settled by vote (total) · recorded in the audit trail
+</div>
+</div>
+</section>
+
+<div role="tablist" aria-label="Run detail" style="display:flex;gap:4px;border-bottom:1px solid #ECECEC">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}<span class="mono" style="font-size:11px;color:#6B6B6B">{{t.count}}</span></button></sc-for>
+</div>
+
+<sc-if value="{{isFindings}}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px"><span class="sev" style="color:#6F5500;background:#FAF1CC">WARN</span><span class="mono" style="font-size:11.5px;color:#6B6B6B">1 finding · does not block approval</span></div>
+
+<article class="card" onMouseEnter="{{enter_R12}}" onMouseLeave="{{hoverOff}}" style="padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;animation:slideIn .45s ease-out both;animation-delay:1.3s">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<span class="sev" style="color:#6F5500;background:#FAF1CC;font-weight:500">R12</span>
+<h3 style="margin:0;font-size:15px;font-weight:500;letter-spacing:-0.01em">Conflicting readings are settled by independent sources</h3>
+<span style="flex:1"></span>
+<span class="mono" style="font-size:11px;color:#6B6B6B;border:1px solid #ECECEC;border-radius:6px;padding:0 6px;line-height:18px">S4</span>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.55;color:#2D2D2D">The AI read the total as $2,861.20, but the printed number on the page reads $2,851.20 and the lines plus tax add up to $2,851.20. Two independent readings agree, so $2,851.20 is used.</p>
+<div style="border:1px solid #ECECEC;border-radius:12px;background:#FAFAF9;padding:16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Evidence · vote on “total”</span><button type="button" onClick="{{raw_R12.toggle}}" aria-pressed="{{raw_R12.on}}" style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:999px;font:inherit;font-size:12px;padding:3px 10px;cursor:pointer;color:#4A4A4A">{{raw_R12.label}}</button></div>
+<sc-if value="{{raw_R12.off}}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<div style="flex:1 1 300px;display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1px solid #ECECEC;border-radius:12px;padding:12px 16px;opacity:.9">
+<span style="width:120px;display:flex;flex-direction:column"><span style="font-size:13.5px;font-weight:500">AI model</span><span class="mono" style="font-size:11px;color:#6B6B6B">replay · simulated</span></span>
+<span class="mono num" style="font-size:24px;color:#7A7A7A;letter-spacing:-0.01em">$2,8<span style="color:#B23A0A;background:#FDECE4;outline:1.5px solid #C2410C;border-radius:3px;padding:0 1px">6</span>1.20</span>
+</div>
+<span style="flex:0 1 210px;font-size:12.5px;color:#6B6B6B;line-height:1.45">Outvoted: no other reading agrees.</span>
+</div>
+<div style="display:flex;gap:12px;align-items:stretch;flex-wrap:wrap">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1.5px solid #A9D3BE;border-radius:12px;padding:12px 16px">
+<span style="width:120px;display:flex;flex-direction:column"><span style="font-size:13.5px;font-weight:500">Page (OCR)</span><span class="mono" style="font-size:11px;color:#6B6B6B">printed “$2,851.20”</span></span>
+<span class="mono num" style="font-size:24px;color:#1F1F1F;letter-spacing:-0.01em">$2,8<span style="color:#145F3E;background:#E8F5EE;outline:1.5px solid #1F8A5B;border-radius:3px;padding:0 1px">5</span>1.20</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1.5px solid #A9D3BE;border-radius:12px;padding:12px 16px">
+<span style="width:120px;display:flex;flex-direction:column"><span style="font-size:13.5px;font-weight:500">Invoice arithmetic</span><span class="mono" style="font-size:11px;color:#6B6B6B">2,640.00 + 211.20</span></span>
+<span class="mono num" style="font-size:24px;color:#1F1F1F;letter-spacing:-0.01em">$2,8<span style="color:#145F3E;background:#E8F5EE;outline:1.5px solid #1F8A5B;border-radius:3px;padding:0 1px">5</span>1.20</span>
+</div>
+</div>
+<div aria-hidden="true" style="flex:0 0 14px;border:2px solid #1F8A5B;border-left:0;border-radius:0 10px 10px 0;margin:22px 0"></div>
+<div style="flex:0 1 196px;align-self:center;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:13px;color:#2D2D2D;line-height:1.45">2 independent readings agree</span>
+<span class="num" style="font-size:17px;font-weight:600;color:#145F3E">→ $2,851.20 used</span>
+</div>
+</div>
+<div class="mono" style="display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:#4A4A4A;padding-top:6px"><span>confidence 0.72</span><span>match: same printed number, one digit read differently</span></div>
+</div>
+</sc-if>
+<sc-if value="{{raw_R12.on}}"><pre class="mono" style="margin:0;font-size:11.5px;line-height:1.55;white-space:pre-wrap">{{raw_R12.json}}</pre></sc-if>
+</div>
+</article>
+
+<div style="display:flex;align-items:center;gap:8px;padding-top:4px"><span class="sev" style="color:#525252;background:#F1F1EF">INFO</span><span class="mono" style="font-size:11.5px;color:#6B6B6B">1 finding</span></div>
+<article class="card" style="padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<span class="sev" style="color:#525252;background:#F1F1EF;font-weight:500">R13</span>
+<span style="font-size:14px;font-weight:500">No live AI answered</span>
+<span class="mono" style="font-size:11px;color:#6B6B6B;border:1px solid #ECECEC;border-radius:6px;padding:0 6px;line-height:18px">S3</span>
+<span class="mono" style="font-size:11px;color:#525252;background:#F1F1EF;border-radius:999px;padding:0 8px;line-height:20px">replay · simulated</span>
+<span style="flex-basis:100%;font-size:13.5px;color:#4A4A4A;line-height:1.5">Offline answers were used. This recorded answer contains a deliberate misread of the total, to show that grounding catches it.</span>
+</article>
+</div>
+</sc-if>
+
+<sc-if value="{{isValues}}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card" style="overflow-x:auto">
+<table class="tbl">
+<thead><tr><th>Field</th><th>Value</th><th>On page</th><th style="text-align:right">Conf.</th><th>Confirmed by</th></tr></thead>
+<tbody>
+<sc-for list="{{fields}}" as="r" hint-placeholder-count="12">
+<tr class="hov" onMouseEnter="{{r.enter}}" onMouseLeave="{{hoverOff}}" style="{{r.rowStyle}}">
+<td class="mono" style="font-size:12px;color:#4A4A4A">{{r.name}}</td>
+<td class="num"><sc-if value="{{r.model}}"><span style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#7A7A7A"><s>{{r.model}}</s><span class="mono" style="font-size:10px;letter-spacing:.04em;border:1px solid #E2E2E2;border-radius:4px;padding:0 4px">AI READ</span></span></sc-if><span style="font-weight:500;overflow-wrap:anywhere">{{r.value}}</span><sc-if value="{{r.note}}"><span style="display:block;font-size:11.5px;color:#6B6B6B;line-height:1.4">{{r.note}}</span></sc-if></td>
+<td><sc-if value="{{r.found}}"><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#177A4F;white-space:nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{r.src}}</span></sc-if><sc-if value="{{r.missing}}"><span style="font-size:12px;color:#6B6B6B">not on page</span></sc-if></td>
+<td class="mono num" style="text-align:right;font-size:12px">{{r.conf}}</td>
+<td><span style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{r.by}}" as="b"><span class="chip" style="font-size:11px;line-height:18px">{{b}}</span></sc-for></span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<span class="eyebrow">Line items</span>
+<div class="card" style="overflow-x:auto">
+<table class="tbl">
+<thead><tr><th>SKU</th><th>Description</th><th style="text-align:right">Qty</th><th style="text-align:right">Unit</th><th style="text-align:right">Amount</th><th>PO line</th><th>Open qty</th></tr></thead>
+<tbody>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<tr class="hov" onMouseEnter="{{it.enter}}" onMouseLeave="{{hoverOff}}">
+<td class="mono" style="font-size:12px">{{it.sku}}</td>
+<td>{{it.desc}}</td>
+<td class="num" style="text-align:right">{{it.qty}}</td>
+<td class="num" style="text-align:right">{{it.unit}}</td>
+<td class="num" style="text-align:right;font-weight:500">{{it.amt}}</td>
+<td><span class="chip" style="font-size:11px;line-height:18px">{{it.poLine}}</span><span style="display:block;font-size:11.5px;color:#6B6B6B;margin-top:3px">{{it.match}}</span></td>
+<td style="min-width:140px"><div style="display:flex;height:6px;border-radius:999px;overflow:hidden;background:#EDEDEA;margin:6px 0 4px"><span style="width:{{it.usedW}};background:#9A9A96"></span></div><span class="mono num" style="font-size:11.5px;color:#6B6B6B">{{it.open}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isAudit}}">
+<div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:16px">
+<dl style="margin:0;display:grid;grid-template-columns:160px minmax(0,1fr);gap:10px 16px;font-size:13.5px">
+<dt style="color:#6B6B6B">Run ID</dt><dd class="mono" style="margin:0;font-size:12.5px">{{audit.run}}</dd>
+<dt style="color:#6B6B6B">File SHA-256</dt><dd style="margin:0;display:flex;align-items:center;gap:8px"><span class="mono" style="font-size:12.5px">{{audit.sha}}</span><button type="button" aria-label="Copy SHA-256" style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px;padding:2px 6px;cursor:pointer;display:flex"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4A4A4A" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button></dd>
+<dt style="color:#6B6B6B">Rules version</dt><dd class="mono" style="margin:0;font-size:12.5px">2026.11.28-1</dd>
+<dt style="color:#6B6B6B">Extraction</dt><dd style="margin:0">{{audit.src}} · <span class="mono" style="font-size:12.5px">gemini-flash-lite-latest</span></dd>
+<dt style="color:#6B6B6B">Attempts</dt><dd style="margin:0;display:flex;flex-direction:column;gap:4px"><sc-for list="{{audit.attempts}}" as="a"><span style="display:flex;gap:8px;align-items:baseline;color:#3A3A3A"><span class="mono" style="font-size:11px;color:#6B6B6B">{{a.n}}</span>{{a.text}}</span></sc-for></dd>
+<dt style="color:#6B6B6B">Started → finished</dt><dd class="mono num" style="margin:0;font-size:12.5px">{{audit.times}}</dd>
+</dl>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="eyebrow">Stage timings</span>
+<sc-for list="{{stages}}" as="s"><div style="display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:12px"><span class="mono" style="color:#4A4A4A">{{s.k}} {{s.name}}</span><span style="height:6px;background:#F2F2F0;border-radius:999px;overflow:hidden;display:flex"><span style="width:{{s.w}};background:#1F1F1F;border-radius:999px"></span></span><span class="mono num" style="text-align:right;color:#6B6B6B">{{s.ms}}</span></div></sc-for>
+</div>
+<div><a class="btn" href="#" style="background:#FFFFFF;border:1px solid #E2E2E2;color:#1F1F1F">Download JSON</a></div>
+</div>
+</sc-if>
+</div>
+
+<section aria-label="Document viewer" class="card" style="flex:0 1 400px;min-width:340px;padding:14px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px">
+<span class="eyebrow">Document</span>
+<span class="mono" style="font-size:10.5px;letter-spacing:.06em;color:#6E4508;background:#FDF3E1;border-radius:6px;padding:0 6px;line-height:18px">SCAN · OCR</span>
+<span style="flex:1"></span>
+<span class="mono" style="font-size:12px;color:#6B6B6B">1 / 1</span>
+<div style="display:flex;border:1px solid #E2E2E2;border-radius:999px;overflow:hidden">
+<button type="button" aria-label="Zoom out" style="background:#FFFFFF;border:0;width:30px;height:28px;cursor:pointer;font-size:15px;color:#4A4A4A">−</button>
+<span class="mono" style="font-size:11.5px;line-height:28px;padding:0 4px;color:#4A4A4A">100%</span>
+<button type="button" aria-label="Zoom in" style="background:#FFFFFF;border:0;width:30px;height:28px;cursor:pointer;font-size:15px;color:#4A4A4A">+</button>
+</div>
+</div>
+<div style="background:#F4F4F2;border-radius:10px;padding:14px;overflow:hidden">
+<div role="img" aria-label="Scanned page 1 of MOS-5560; the total is boxed in amber because it was settled by vote" style="position:relative;background:#FBFAF5;aspect-ratio:612/792;width:100%;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(0,0,0,.08);padding:8% 7.5%;box-sizing:border-box;font-family:'Courier New',Courier,monospace;font-size:7.4px;line-height:1.5;color:#34322E;display:flex;flex-direction:column;transform:rotate(-0.5deg);text-shadow:0 0 .4px rgba(0,0,0,.5)">
+<svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;opacity:.28;mix-blend-mode:multiply;pointer-events:none"><filter id="scanN"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2"></feTurbulence><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .3  0 0 0 0 .28  0 0 0 .55 0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#scanN)"></rect></svg>
+<div style="position:relative;display:flex;justify-content:space-between;gap:8px">
+<div><div style="font-weight:700;font-size:9.6px"><span style="{{hl.vendor}}">MERIDIAN OFFICE SUPPLY CO.</span></div><div>410 Commerce Pkwy</div><div>Madison, WI 53704</div></div>
+<div style="text-align:right"><div style="font-size:13px;font-weight:700;letter-spacing:.12em;margin-bottom:4px">INVOICE</div><div>No. <span style="{{hl.invno}}">MOS-5560</span></div><div>Date <span style="{{hl.date}}">11/25/2026</span></div><div>Cust PO <span style="{{hl.po}}">PO-3004</span></div></div>
+</div>
+<div style="position:relative;margin-top:9%"><div style="font-weight:700">SOLD TO</div><div>HALDEN MANUFACTURING INC.</div><div>2200 RIVERSIDE AVE, ROCKFORD IL</div></div>
+<div style="position:relative;margin-top:8%;display:grid;grid-template-columns:1fr 2.6fr .6fr .9fr 1fr;border-top:1px dashed #777">
+<span style="padding:3px 0;font-weight:700">ITEM</span><span style="padding:3px 0;font-weight:700">DESCRIPTION</span><span style="padding:3px 0;font-weight:700;text-align:right">QTY</span><span style="padding:3px 0;font-weight:700;text-align:right">PRICE</span><span style="padding:3px 0;font-weight:700;text-align:right">EXT</span>
+<span style="padding:2px 0">CP-A4</span><span style="padding:2px 0">COPY PAPER A4 10RM</span><span style="padding:2px 0;text-align:right"><span style="{{hl.qty1}}">40</span></span><span style="padding:2px 0;text-align:right">32.00</span><span style="padding:2px 0;text-align:right">1,280.00</span>
+<span style="padding:2px 0">TN-760</span><span style="padding:2px 0">TONER CART BLACK</span><span style="padding:2px 0;text-align:right"><span style="{{hl.qty2}}">8</span></span><span style="padding:2px 0;text-align:right">142.50</span><span style="padding:2px 0;text-align:right">1,140.00</span>
+<span style="padding:2px 0">DO-3</span><span style="padding:2px 0">ORGANIZER MESH</span><span style="padding:2px 0;text-align:right"><span style="{{hl.qty3}}">20</span></span><span style="padding:2px 0;text-align:right">11.00</span><span style="padding:2px 0;text-align:right">220.00</span>
+</div>
+<div style="position:relative;margin-top:6%;margin-left:auto;width:50%;display:grid;grid-template-columns:1fr auto;row-gap:2px">
+<span>SUBTOTAL</span><span style="text-align:right"><span style="{{hl.sub}}">2,640.00</span></span>
+<span>TAX <span style="{{hl.taxr}}">8%</span></span><span style="text-align:right"><span style="{{hl.tax}}">211.20</span></span>
+<span style="font-weight:700;border-top:1px dashed #777;padding-top:3px">TOTAL DUE</span><span style="font-weight:700;text-align:right;border-top:1px dashed #777;padding-top:3px;position:relative"><span style="{{hl.total}}">$2,8<span style="position:relative">5<span aria-hidden="true" style="position:absolute;left:-3px;top:-2px;width:10px;height:12px;border-radius:50%;background:radial-gradient(circle,rgba(60,55,50,.55) 0,rgba(60,55,50,.25) 45%,rgba(60,55,50,0) 70%)"></span></span>1.20</span></span>
+</div>
+<div style="flex:1"></div>
+<div style="position:relative;border-top:1px dashed #999;padding-top:5px;font-size:6.6px">TERMS NET 30 · ACCT ENDING <span style="{{hl.bank}}">2208</span> · THANK YOU</div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:#4A4A4A" class="mono">
+<span style="display:inline-flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:12px;height:9px;border:1.5px solid #1F8A5B;border-radius:2px"></span>found on page (OCR)</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:12px;height:9px;border:1.5px solid #B7791F;background:rgba(183,121,31,.1);border-radius:2px"></span>settled by vote</span>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var d = this.data();
+    this.state = { tab: d.tab || 'findings', pace: 'presentation', hover: null, open: d.open || null, raw: {}, t: d.animate === false ? 1 : 0 };
+  }
+  componentDidMount() {
+    var self = this;
+    if (this.data().animate === false) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ t: 1 }); return; }
+    var start = null;
+    var step = function (now) {
+      if (start === null) start = now + 1300;
+      var k = Math.min(1, Math.max(0, (now - start) / 900));
+      self.setState({ t: 1 - Math.pow(1 - k, 3) });
+      if (k < 1) self.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  data() {
+    return {
+      tab: 'findings', open: 'S4', pipeTotal: '11/11 · 98 ms',
+      tabs: [['findings', 'Findings', '2'], ['values', 'Extracted values', '11'], ['audit', 'Audit', '']],
+      nums: { a: 2851.2, h: 0, tot: 2851.2, pa: 100, ph: 0 },
+      stages: [
+        ['S1', 'Ingest', 'passed', 'PDF · 1 page · scanned image', 5],
+        ['S2', 'Integrity', 'passed', 'No hidden text, covers or edits', 9],
+        ['S3', 'Extract', 'passed', 'via replay · simulated answer', 3, [['Source', 'replay:simulated'], ['Live AI', 'not called']], [['R13', 'INFO', 'No live AI answered; recorded answer used.']]],
+        ['S4', 'Ground', 'warning', '16/16 values found · OCR · 1 settled by vote', 64, [['OCR matches', '15 exact, 1 by vote'], ['Field settled', 'total']], [['R12', 'WARN', 'total: AI $2,861.20 vs OCR and arithmetic $2,851.20.']]],
+        ['S5', 'Consistency', 'passed', 'Lines + 8% tax = $2,851.20', 1],
+        ['S6', 'Vendor', 'passed', 'V003 · Meridian Office Supply Co.', 3],
+        ['S7', 'PO match', 'passed', 'PO-3004 · 3/3 lines matched', 2],
+        ['S8', 'Duplicates', 'passed', 'No earlier invoice matches', 4],
+        ['S9', 'Amounts', 'passed', 'Within PO-3004 and the $25,000 ceiling', 1],
+        ['S10', 'Decide', 'passed', 'APPROVED · straight-through', 1],
+        ['S11', 'Record', 'passed', 'Ledger updated', 5]
+      ],
+      hl: { vendor: 'ok', invno: 'ok', date: 'ok', po: 'ok', sub: 'ok', taxr: 'ok', tax: 'ok', total: 'vote', bank: 'ok', qty1: 'ok', qty2: 'ok', qty3: 'ok' },
+      groups: { vote: ['total', 'sub', 'tax'] },
+      fhover: { R12: 'vote' },
+      fields: [
+        ['vendor_name', 'Meridian Office Supply Co.', 'vendor', null, ['ocr'], 'ocr', '0.97'],
+        ['invoice_number', 'MOS-5560', 'invno', 'normalised MOS5560', ['ocr'], 'ocr', '0.95'],
+        ['invoice_date', '2026-11-25', 'date', null, ['ocr'], 'ocr', '0.96'],
+        ['due_date', '2026-12-25', null, 'computed from Net 30', ['vendor terms'], '', '—'],
+        ['po_reference', 'PO-3004', 'po', null, ['ocr'], 'ocr', '0.94'],
+        ['currency', 'USD', null, 'not printed; vendor default', ['vendor file'], '', '—'],
+        ['subtotal', '$2,640.00', 'sub', null, ['ocr', 'arithmetic'], 'ocr', '0.96'],
+        ['tax_rate', '8%', 'taxr', null, ['ocr', 'PO'], 'ocr', '0.93'],
+        ['tax_amount', '$211.20', 'tax', null, ['ocr', 'arithmetic'], 'ocr', '0.95'],
+        ['total', '$2,851.20', 'total', 'why: OCR and arithmetic agree; the AI’s 6 was outvoted', ['ocr', 'arithmetic'], 'ocr', '0.72', '$2,861.20'],
+        ['bank_account', '••••2208', 'bank', 'matches account on file', ['ocr', 'vendor file'], 'ocr', '0.91']
+      ],
+      items: [
+        { sku: 'CP-A4', desc: 'Copy paper A4, 10 reams', qty: '40', unit: '$32.00', amt: '$1,280.00', poLine: 'PO-3004 · L1', match: 'by SKU · 1.00', usedW: '40%', open: '60 open of 100', hl: 'qty1' },
+        { sku: 'TN-760', desc: 'Toner cartridge, black', qty: '8', unit: '$142.50', amt: '$1,140.00', poLine: 'PO-3004 · L2', match: 'by SKU · 1.00', usedW: '33%', open: '16 open of 24', hl: 'qty2' },
+        { sku: 'DO-3', desc: 'Desk organizer, mesh', qty: '20', unit: '$11.00', amt: '$220.00', poLine: 'PO-3004 · L3', match: 'by description · 0.84', usedW: '50%', open: '20 open of 40', hl: 'qty3' }
+      ],
+      raws: {
+        R12: { field: 'total', readings: { model: 2861.2, page: 2851.2, arithmetic: 2851.2, page_source: 'ocr' }, accepted: 2851.2, agreeing: ['ocr', 'arithmetic'] }
+      },
+      audit: { run: '3e9d52a1c0f7', sha: '58be1d0c47…a9e2c6f0', src: 'replay · simulated', times: '10:05:02.430 → 10:05:02.528 UTC · 98 ms', attempts: [{ n: '1', text: 'Live Gemini not called: run started with ?mode=replay' }, { n: '2', text: 'Recorded answer replayed (simulated misread of the total) · 3 ms' }] }
+    };
+  }
+  renderVals() {
+    var self = this, st = this.state, d = this.data();
+    var fm = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var SEV = { REJECT: 'color:#B23A0A;background:#FDECE4', HOLD: 'color:#4338CA;background:#EEF0FE', PARTIAL: 'color:#8F5A12;background:#FDF3E1', WARN: 'color:#6F5500;background:#FAF1CC', INFO: 'color:#525252;background:#F1F1EF' };
+    var DOT = { passed: 'background:#1F8A5B', warning: 'background:#B7791F', failed: 'background:#4F46E5', error: 'background:#C2410C', skipped: 'background:#FFFFFF;border:1.5px dashed #BDBDBD', pending: 'background:#FFFFFF;border:1.5px solid #D4D4D4', running: 'background:#FFFFFF;border:2px solid #E5E5E5;border-top-color:#1F1F1F;animation:spin .9s linear infinite' };
+    var maxMs = 1;
+    d.stages.forEach(function (r) { if (r[4] > maxMs) maxMs = r[4]; });
+    var stages = d.stages.map(function (r, i) {
+      var k = r[0], f = r[6] || [], s = r[2];
+      return {
+        k: k, name: r[1], status: s, sum: r[3],
+        ms: s === 'pending' ? '' : (s === 'running' ? 'running' : r[4] + ' ms'),
+        w: (s === 'pending' || s === 'running') ? '0%' : Math.max(2, Math.round(r[4] / maxMs * 100)) + '%',
+        kv: (r[5] || []).map(function (x) { return { k: x[0], v: x[1] }; }),
+        f: f.map(function (x) { return { rule: x[0], sevStyle: SEV[x[1]], msg: x[2] }; }),
+        n: f.length ? String(f.length) : null, badge: f.length ? SEV[f[0][1]] : '',
+        dot: DOT[s], isPass: s === 'passed', isWarn: s === 'warning', isFail: s === 'failed', isSkip: s === 'skipped', isErr: s === 'error',
+        delay: (i * 90) + 'ms', open: st.open === k,
+        toggle: function () { self.setState({ open: st.open === k ? null : k }); }
+      };
+    });
+    var paces = ['Instant', 'Normal', 'Presentation'].map(function (l) {
+      var id = l.toLowerCase(), on = st.pace === id;
+      return { label: l, on: on, pick: function () { self.setState({ pace: id }); },
+        style: 'border:0;font:inherit;font-size:12.5px;padding:0 12px;height:28px;border-radius:999px;cursor:pointer;' + (on ? 'background:#FFFFFF;color:#111111;box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:500' : 'background:transparent;color:#5A5A5A') };
+    });
+    var tabs = (d.tabs || []).map(function (t) {
+      var on = st.tab === t[0];
+      return { label: t[1], count: t[2], on: on, pick: function () { self.setState({ tab: t[0] }); },
+        style: 'display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-bottom:2px solid ' + (on ? '#111111' : 'transparent') + ';margin-bottom:-1px;padding:10px 12px;font:inherit;font-size:14px;cursor:pointer;color:' + (on ? '#111111;font-weight:500' : '#5A5A5A') };
+    });
+    var C = { ok: ['rgba(31,138,91,.5)', '#1F8A5B', 'rgba(31,138,91,.16)', ''], vote: ['#B7791F', '#B7791F', 'rgba(183,121,31,.2)', 'background:rgba(183,121,31,.08);'], bad: ['#C2410C', '#C2410C', 'rgba(194,65,12,.16)', 'background:rgba(194,65,12,.07);'] };
+    var groups = d.groups || {};
+    var lit = groups[st.hover] || [st.hover];
+    var hl = {};
+    Object.keys(d.hl || {}).forEach(function (k) {
+      var c = C[d.hl[k]];
+      hl[k] = lit.indexOf(k) >= 0
+        ? 'outline:2px solid ' + c[1] + ';outline-offset:1px;background:' + c[2] + ';border-radius:1px;animation:boxPulse .9s ease-out 1'
+        : c[3] + 'outline:1.5px solid ' + c[0] + ';outline-offset:1px;border-radius:1px';
+    });
+    var enter = function (k) { return function () { self.setState({ hover: k }); }; };
+    var fields = (d.fields || []).map(function (f) {
+      return { name: f[0], value: f[1], enter: enter(f[2]), note: f[3] || null, by: f[4] || [], src: f[5] || '', found: !!f[5], missing: !f[5],
+        conf: f[6] || '1.00', model: f[7] || null, rowStyle: f[7] ? 'background:#FFFAF0' : '' };
+    });
+    var items = (d.items || []).map(function (it) { return Object.assign({}, it, { enter: enter(it.hl) }); });
+    var out = {};
+    Object.keys(d.raws || {}).forEach(function (id) {
+      var on = !!st.raw[id];
+      out['raw_' + id] = { on: on, off: !on, label: on ? 'Hide raw' : 'View raw', json: JSON.stringify(d.raws[id], null, 2),
+        toggle: function () { var r = Object.assign({}, st.raw); r[id] = !on; self.setState({ raw: r }); } };
+    });
+    Object.keys(d.fhover || {}).forEach(function (id) { out['enter_' + id] = enter(d.fhover[id]); });
+    var t = st.t, n = d.nums || { a: 0, h: 0, tot: 0, pa: 0, ph: 0 };
+    return Object.assign(out, {
+      stages: stages, paces: paces, tabs: tabs, hl: hl, fields: fields, items: items, audit: d.audit || {},
+      pipeTotal: d.pipeTotal, fillBottom: d.fillBottom || '24px',
+      isFindings: st.tab === 'findings', isValues: st.tab === 'values', isAudit: st.tab === 'audit',
+      hoverOff: function () { self.setState({ hover: null }); },
+      approved: fm(n.a * t), held: fm(n.h * t), total: fm(n.tot * t),
+      barA: (n.pa * t).toFixed(1) + '%', barH: (n.ph * t).toFixed(1) + '%'
+    });
+  }
+}
+</script>
+</body>
+</html>

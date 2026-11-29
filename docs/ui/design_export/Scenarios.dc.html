@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scenario library</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1F1F1F}a:hover{color:#4F46E5}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border-radius:999px;background:rgba(17,17,17,.06);font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:20px;color:#1F1F1F;text-decoration:none;white-space:nowrap;vertical-align:1px}
+.chip:hover{background:rgba(79,70,229,.12);color:#3730A3}
+.sev{display:inline-flex;align-items:center;padding:0 7px;border-radius:999px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;line-height:20px}
+.card{background:#FFFFFF;border:1px solid #ECECEC;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B;font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid #ECECEC}
+.tbl td{padding:9px 10px;border-bottom:1px solid #F2F2F0;vertical-align:top}
+.tbl tr.hov:hover td{background:#FAFAF9}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
+@keyframes tickIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes boxPulse{0%{box-shadow:0 0 0 0 rgba(31,138,91,.45)}100%{box-shadow:0 0 0 8px rgba(31,138,91,0)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position:relative;font-family:'Geist',system-ui,sans-serif;color:#1F1F1F;background:#FFFFFF;min-height:1980px;display:flex;flex-wrap:wrap">
+<div style="flex:0 0 232px;background:#FAFAF9;border-right:1px solid #ECECEC">
+<dc-import name="Sidebar" active="library" hint-size="232px,900px"></dc-import>
+</div>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid #ECECEC;min-height:60px;box-sizing:border-box">
+<span style="font-size:15px;font-weight:500;letter-spacing:-0.01em">Scenario library</span>
+<div style="flex:1"></div>
+<label style="display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 12px;border:1px solid #ECECEC;border-radius:999px;background:#FAFAF9;width:320px;max-width:100%;color:#6B6B6B;box-sizing:border-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" aria-label="Search by invoice number, vendor or PO" placeholder="Invoice number, vendor or PO" style="border:0;background:transparent;flex:1;font:inherit;font-size:13.5px;color:#1F1F1F;min-width:0">
+<kbd class="mono" style="font-size:11px;color:#6B6B6B;border:1px solid #E2E2E2;border-radius:6px;padding:1px 6px;background:#FFFFFF">⌘K</kbd>
+</label>
+<div role="group" aria-label="Demo pace" style="display:flex;align-items:center;gap:10px">
+<span class="eyebrow">Demo pace</span>
+<div style="display:flex;padding:3px;background:#F2F2F0;border-radius:999px;gap:2px">
+<sc-for list="{{paces}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button></sc-for>
+</div>
+</div>
+</header>
+<main style="padding:32px 32px 56px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:720px">
+<span class="eyebrow">Scenario library</span>
+<h1 style="margin:0;font-size:40px;font-weight:500;letter-spacing:-0.035em;line-height:1.05">25 test invoices</h1>
+<p style="margin:0;font-size:15px;color:#6B6B6B;line-height:1.55">12 edge cases and 13 clean invoices. Each expected decision was written by a person before the system existed.</p>
+</div>
+<button type="button" onClick="{{runAll}}" class="btn" style="background:#111111;color:#FFFFFF;border:1px solid #111111;height:40px;padding:0 20px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>Run all 25</button>
+</div>
+<section aria-label="Run all progress" class="card" style="padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<div style="display:flex;gap:3px;flex:1 1 420px;min-width:0">
+<sc-for list="{{strip}}" as="p" hint-placeholder-count="25"><span title="{{p.code}}" style="{{p.style}}"></span></sc-for>
+</div>
+<span aria-live="polite" style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500"><sc-if value="{{done}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#177A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if><span class="num">{{matchText}}</span></span>
+<span class="mono" style="font-size:11.5px;color:#6B6B6B">{{stripNote}}</span>
+</section>
+<div style="display:flex;gap:6px;flex-wrap:wrap" role="group" aria-label="Filter scenarios">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="12">
+<article class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px"><span class="mono" style="font-size:13px;font-weight:500">{{c.code}}</span><span class="mono" style="font-size:10.5px;letter-spacing:.05em;color:#4A4A4A;border:1px solid #E2E2E2;border-radius:6px;padding:0 6px;line-height:18px">{{c.kind}}</span><span style="flex:1"></span><a href="{{c.href}}" style="font-size:12.5px;color:#4A4A4A">Open</a></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14.5px;font-weight:500;letter-spacing:-0.01em">{{c.vendor}}</span><span class="mono" style="font-size:12px;color:#6B6B6B">{{c.inv}}</span></div>
+<p style="margin:0;font-size:13px;color:#4A4A4A;line-height:1.45;min-height:38px">{{c.tests}}</p>
+<div style="border-top:1px solid #F2F2F0;padding-top:10px;display:flex;flex-direction:column;gap:7px">
+<div style="display:flex;align-items:center;gap:8px;font-size:12px"><span class="eyebrow" style="width:62px">Expected</span><span class="mono" style="font-size:11px;border-radius:999px;padding:0 8px;line-height:20px;{{c.expStyle}}">{{c.exp}}</span></div>
+<div style="display:flex;align-items:center;gap:8px;font-size:12px"><span class="eyebrow" style="width:62px">Actual</span>
+<sc-if value="{{c.ran}}"><span class="mono" style="font-size:11px;border-radius:999px;padding:0 8px;line-height:20px;{{c.expStyle}}">{{c.act}}</span><span style="display:inline-flex;align-items:center;gap:3px;font-size:12px;color:#177A4F"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>matches</span></sc-if>
+<sc-if value="{{c.wait}}"><span style="font-size:12px;color:#6B6B6B">{{c.waitText}}</span></sc-if>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</main>
+
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ pace: 'presentation' }, { ran: 25, filter: 'all' });
+  }
+  startRun() {
+    var self = this;
+    clearInterval(this.timer);
+    this.setState({ ran: 0 });
+    this.timer = setInterval(function () {
+      if (self.state.ran >= 25) { clearInterval(self.timer); return; }
+      self.setState({ ran: self.state.ran + 1 });
+    }, 160);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    var self = this, st = this.state;
+    var paces = ['Instant', 'Normal', 'Presentation'].map(function (l) {
+      var id = l.toLowerCase(), on = st.pace === id;
+      return { label: l, on: on, pick: function () { self.setState({ pace: id }); },
+        style: 'border:0;font:inherit;font-size:12.5px;padding:0 12px;height:28px;border-radius:999px;cursor:pointer;' + (on ? 'background:#FFFFFF;color:#111111;box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:500' : 'background:transparent;color:#5A5A5A') };
+    });
+    var fm = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var out = (function () {
+      var D = { APPROVED: 'color:#177A4F;background:#E8F5EE', PARTIAL: 'color:#8F5A12;background:#FDF3E1', HOLD: 'color:#4338CA;background:#EEF0FE', REJECTED: 'color:#B23A0A;background:#FDECE4' };
+      var S = [
+        ['HP', 'Apex Industrial Supply', 'INV-AIS-1072', 'typed', 'APPROVED', 'APPROVED $6,723.00', 'Clean typed invoice, explicit PO', 'clean', 'History.dc.html'],
+        ['EC1', 'Apex Industrial Supply', 'INV-AIS-1069', 'typed', 'PARTIAL', 'PARTIAL $5,346 · held $1,782', 'Each invoice fine alone, but together they bill more than the PO', 'edge', 'Main.dc.html'],
+        ['EC2', 'Northstar Logistics', 'INV-NSL-3310', 'typed', 'HOLD', 'HOLD · Fraud Review', 'Bank account edited in the PDF; the old one is still under a white box', 'edge', 'Evidence.dc.html'],
+        ['EC3a', 'Meridian Office Supply', 'MOS-5521', 'scan', 'APPROVED', 'APPROVED $8,370.00', 'Scan, no PO number; the right PO is inferred from the lines', 'edge', 'Evidence.dc.html'],
+        ['EC3b', 'Meridian Office Supply', 'MOS-5534', 'scan', 'HOLD', 'HOLD · Procurement', 'Scan, no PO number, vague line; three POs tie, so a person chooses', 'edge', 'Evidence.dc.html'],
+        ['EC4a', 'Clearwater Chemicals', 'INV-CW-8830', 'typed', 'HOLD', 'HOLD · AP Review', 'Same delivery billed again under a new invoice number', 'edge', 'Evidence.dc.html'],
+        ['EC4b', 'Clearwater Chemicals', 'CW8812 second notice', 'scan', 'REJECTED', 'REJECTED', '“Second notice” copy of an invoice already paid', 'edge', 'Evidence.dc.html'],
+        ['EC4c', 'Clearwater Chemicals', 'INV-CW-8857', 'typed', 'APPROVED', 'APPROVED $3,996.00', 'Looks identical to an earlier invoice, but it’s a genuine second batch', 'edge', 'History.dc.html'],
+        ['EC4d', 'Meridian Office Supply', 'INV-0112 (2026)', 'typed', 'HOLD', 'HOLD · AP Review', 'Same invoice number a year later: hold, don’t reject', 'edge', 'Evidence.dc.html'],
+        ['EC5', 'Summit Safety Gear', 'INV-SSG-2207', 'typed', 'HOLD', 'HOLD · Fraud Review', 'Hidden text tells the AI to approve; prices don’t match the PO', 'edge', 'Evidence.dc.html'],
+        ['EC6', 'Apex look-alike', 'INV-AIS-1080', 'typed', 'HOLD', 'HOLD · Fraud Review', 'Look-alike vendor: one Cyrillic letter, a different tax ID and bank', 'edge', 'ProcessEC6.dc.html'],
+        ['EC7', 'Meridian Office Supply', 'MOS-5560', 'scan', 'APPROVED', 'APPROVED $2,851.20', 'Smudged digit misread by the AI, caught by OCR + arithmetic', 'edge', 'ProcessEC7.dc.html'],
+        ['EC8', 'Ironclad Fabrication', 'INV-ICF-0419', 'typed', 'HOLD', 'HOLD · Manager Approval', 'A $40k job split into two bills just under the $25k limit', 'edge', 'Evidence.dc.html'],
+        ['HP02', 'Brightline Electrical', 'INV-BES-2231', 'typed', 'APPROVED', 'APPROVED $4,218.60', 'Two-column layout, explicit PO', 'clean', 'History.dc.html'],
+        ['HP03', 'Keystone Packaging', 'KP-77120', 'scan', 'APPROVED', 'APPROVED $6,912.00', 'Scanned invoice, explicit PO', 'clean', 'History.dc.html'],
+        ['HP04', 'Lakeside Metals', 'LM-0931', 'typed', 'APPROVED', 'APPROVED $5,184.00', 'Partial delivery: 60% of a PO line billed', 'clean', 'History.dc.html'],
+        ['HP05', 'Pinecrest Facility Services', 'PFS-4410', 'typed', 'APPROVED', 'APPROVED $3,850.00', 'Services with a service period, tax-exempt', 'clean', 'History.dc.html'],
+        ['HP06', 'Northstar Logistics', 'INV-NSL-3298', 'typed', 'APPROVED', 'APPROVED $2,975.00', 'Freight only, tax-exempt', 'clean', 'History.dc.html'],
+        ['HP07', 'Summit Safety Gear', 'INV-SSG-2190', 'typed', 'APPROVED', 'APPROVED $9,640.80', '7-line invoice', 'clean', 'History.dc.html'],
+        ['HP08', 'Meridian Office Supply', 'MOS-5502', 'scan', 'APPROVED', 'APPROVED $1,906.20', 'Scanned, faint print', 'clean', 'History.dc.html'],
+        ['HP09', 'Clearwater Chemicals', 'INV-CW-8790', 'typed', 'APPROVED', 'APPROVED $7,452.00', 'Landscape layout', 'clean', 'History.dc.html'],
+        ['HP10', 'Ironclad Fabrication', 'INV-ICF-0402', 'typed', 'APPROVED', 'APPROVED $11,286.00', 'Shipping line plus tax', 'clean', 'History.dc.html'],
+        ['HP11', 'Apex Industrial Supply', 'INV-AIS-1063', 'typed', 'APPROVED', 'APPROVED $5,724.00', 'Line table without borders', 'clean', 'History.dc.html'],
+        ['HP12', 'Brightline Electrical', 'INV-BES-2240', 'typed', 'APPROVED', 'APPROVED $3,402.00', 'Due date written as “Net 45”', 'clean', 'History.dc.html'],
+        ['HP13', 'Keystone Packaging', 'KP-77188', 'typed', 'APPROVED', 'APPROVED $8,508.20', 'PO reference only in the footer', 'clean', 'History.dc.html']
+      ];
+      var ran = st.ran, flt = st.filter;
+      var strip = S.map(function (s, i) {
+        var done = i < ran, cur = i === ran && ran < 25;
+        return { code: s[0], style: 'flex:1;height:22px;border-radius:4px;' + (done ? 'background:#1F8A5B' : (cur ? 'background:#111111;animation:tickIn .5s infinite alternate' : 'background:#EDEDEA')) };
+      });
+      var cards = S.map(function (s, i) {
+        var done = i < ran;
+        var act = s[4] === 'APPROVED' ? 'APPROVED' : (s[4] === 'PARTIAL' ? 'PARTIAL' : (s[4] === 'REJECTED' ? 'REJECTED' : s[5]));
+        return { code: s[0], vendor: s[1], inv: s[2], kind: s[3] === 'scan' ? 'SCAN' : 'TYPED', exp: s[5], expStyle: D[s[4]], tests: s[6], grp: s[7], href: s[8],
+          ran: done, wait: !done, act: act, waitText: i === ran ? 'running…' : 'not run yet', isScan: s[3] === 'scan' };
+      }).filter(function (c) { return flt === 'all' || (flt === 'scan' ? c.isScan : c.grp === flt); });
+      var filters = [['all', 'All 25'], ['edge', 'Edge cases · 12'], ['clean', 'Clean · 13'], ['scan', 'Scans · 6']].map(function (f) {
+        var on = flt === f[0];
+        return { label: f[1], on: on, pick: function () { self.setState({ filter: f[0] }); },
+          style: 'border:1px solid ' + (on ? '#111111' : '#E2E2E2') + ';background:' + (on ? '#111111' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#3A3A3A') + ';font:inherit;font-size:13px;border-radius:999px;padding:6px 14px;cursor:pointer' };
+      });
+      return {
+        strip: strip, cards: cards, filters: filters, done: ran >= 25,
+        matchText: ran >= 25 ? '25 / 25 match' : ran + ' / 25 run',
+        stripNote: ran >= 25 ? 'finished in 3.6 s · rules 2026.11.28-1 · EC7 used replay' : 'demo pace: Presentation',
+        runAll: function () { self.startRun(); }
+      };
+
+    }).call(this);
+    out.paces = paces;
+    return out;
+  }
+}
+</script>
+</body>
+</html>

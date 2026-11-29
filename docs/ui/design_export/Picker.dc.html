@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scenario picker</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1F1F1F}a:hover{color:#4F46E5}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border-radius:999px;background:rgba(17,17,17,.06);font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:20px;color:#1F1F1F;text-decoration:none;white-space:nowrap;vertical-align:1px}
+.chip:hover{background:rgba(79,70,229,.12);color:#3730A3}
+.sev{display:inline-flex;align-items:center;padding:0 7px;border-radius:999px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;line-height:20px}
+.card{background:#FFFFFF;border:1px solid #ECECEC;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B;font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid #ECECEC}
+.tbl td{padding:9px 10px;border-bottom:1px solid #F2F2F0;vertical-align:top}
+.tbl tr.hov:hover td{background:#FAFAF9}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
+@keyframes tickIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes boxPulse{0%{box-shadow:0 0 0 0 rgba(31,138,91,.45)}100%{box-shadow:0 0 0 8px rgba(31,138,91,0)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position:relative;font-family:'Geist',system-ui,sans-serif;color:#1F1F1F;background:#FFFFFF;min-height:1160px;display:flex;flex-wrap:wrap">
+<div style="flex:0 0 232px;background:#FAFAF9;border-right:1px solid #ECECEC">
+<dc-import name="Sidebar" active="process" hint-size="232px,900px"></dc-import>
+</div>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid #ECECEC;min-height:60px;box-sizing:border-box">
+<span style="font-size:15px;font-weight:500;letter-spacing:-0.01em">Process invoice</span>
+<div style="flex:1"></div>
+<label style="display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 12px;border:1px solid #ECECEC;border-radius:999px;background:#FAFAF9;width:320px;max-width:100%;color:#6B6B6B;box-sizing:border-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" aria-label="Search by invoice number, vendor or PO" placeholder="Invoice number, vendor or PO" style="border:0;background:transparent;flex:1;font:inherit;font-size:13.5px;color:#1F1F1F;min-width:0">
+<kbd class="mono" style="font-size:11px;color:#6B6B6B;border:1px solid #E2E2E2;border-radius:6px;padding:1px 6px;background:#FFFFFF">⌘K</kbd>
+</label>
+<div role="group" aria-label="Demo pace" style="display:flex;align-items:center;gap:10px">
+<span class="eyebrow">Demo pace</span>
+<div style="display:flex;padding:3px;background:#F2F2F0;border-radius:999px;gap:2px">
+<sc-for list="{{paces}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button></sc-for>
+</div>
+</div>
+</header>
+<main aria-hidden="true" style="padding:40px 32px 56px;display:flex;justify-content:center">
+<div style="width:100%;max-width:1040px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="eyebrow">Process invoice</span>
+<h1 style="margin:0;font-size:42px;font-weight:500;letter-spacing:-0.035em;line-height:1.05">The AI reads. Rules decide.</h1>
+<p style="margin:0;font-size:15.5px;color:#6B6B6B;max-width:620px;line-height:1.55">Upload a vendor invoice. The agent reads it, checks every value against the page and Halden’s records in 11 steps, and tells you what to do next.</p>
+</div>
+<section aria-label="Upload" style="position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(70% 90% at 0% 0%,#BFD8F2 0%,rgba(191,216,242,0) 70%),radial-gradient(60% 90% at 100% 100%,#F2A38F 0%,rgba(242,163,143,0) 70%),linear-gradient(120deg,#DCE8F4 0%,#F6D3B8 60%,#F4BBA6 100%);padding:14px">
+<svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply;pointer-events:none"><filter id="grainE"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .4  0 0 0 .5 0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grainE)"></rect></svg>
+<label style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:300px;border:1.5px dashed rgba(255,255,255,.9);border-radius:16px;background:rgba(255,255,255,.22);cursor:pointer;text-align:center;padding:32px">
+<span style="width:56px;height:56px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.06)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path></svg></span>
+<span style="font-size:26px;font-weight:500;letter-spacing:-0.03em">Drop an invoice PDF</span>
+<span style="font-size:14px;color:#3A3A3A">Typed or scanned · one invoice per file · up to 20 MB</span>
+<input type="file" accept="application/pdf" aria-label="Choose an invoice PDF" style="position:absolute;inset:0;opacity:0;cursor:pointer">
+<span style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative">
+<span class="btn" style="background:#111111;color:#FFFFFF;border:1px solid #111111">Choose file</span>
+</span>
+</label>
+</section>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between">
+<a href="Picker.dc.html" class="btn" style="background:#FFFFFF;border:1px solid #E2E2E2;color:#1F1F1F">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7 12 12 2 7Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+or choose a test invoice<kbd class="mono" style="font-size:11px;color:#6B6B6B;border:1px solid #E2E2E2;border-radius:6px;padding:0 6px;background:#FAFAF9">⌘K</kbd></a>
+<button type="button" role="switch" aria-checked="{{replay}}" onClick="{{toggleReplay}}" style="display:flex;align-items:center;gap:12px;background:none;border:0;font:inherit;cursor:pointer;padding:4px;text-align:left">
+<span aria-hidden="true" style="{{track}}"><span style="{{knob}}"></span></span>
+<span style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:500">Use offline answers (replay)</span><span style="font-size:12.5px;color:#6B6B6B">Sends <span class="mono">?mode=replay</span>. Needed to show EC7’s simulated misread.</span></span>
+</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Reads</span><span style="font-size:15px;font-weight:500;letter-spacing:-0.01em">The AI extracts fields</span><span style="font-size:13.5px;color:#6B6B6B;line-height:1.5">Vendor, numbers, dates, lines and bank details. That is all the AI does.</span></div>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Checks</span><span style="font-size:15px;font-weight:500;letter-spacing:-0.01em">11 steps, every value on the page</span><span style="font-size:13.5px;color:#6B6B6B;line-height:1.5">Each value is found on the page by text layer or OCR. If it can’t be read confidently, it can’t be approved.</span></div>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Decides</span><span style="font-size:15px;font-weight:500;letter-spacing:-0.01em">Named rules, never the AI</span><span style="font-size:13.5px;color:#6B6B6B;line-height:1.5">R01–R61 decide approve, partial, hold or reject, and name who acts next.</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="eyebrow">Recent runs</span><a href="History.dc.html" style="font-size:13px;color:#4A4A4A">All runs</a></div>
+<div class="card" style="overflow:hidden">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #F2F2F0;text-decoration:none;color:#1F1F1F;font-size:13.5px"><span class="mono" style="width:44px;font-size:12px;color:#6B6B6B">EC1</span><span style="flex:1">INV-AIS-1069 · Apex Industrial Supply LLC</span><span class="mono num" style="font-size:12.5px">$7,128.00</span><span class="mono" style="font-size:11px;color:#8F5A12;background:#FDF3E1;border-radius:999px;padding:0 8px;line-height:20px">PARTIAL</span></a>
+<a href="ProcessEC6.dc.html" style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #F2F2F0;text-decoration:none;color:#1F1F1F;font-size:13.5px"><span class="mono" style="width:44px;font-size:12px;color:#6B6B6B">EC6</span><span style="flex:1">INV-AIS-1080 · Apex Industriаl Supply LLC (unconfirmed)</span><span class="mono num" style="font-size:12.5px">$9,882.00</span><span class="mono" style="font-size:11px;color:#4338CA;background:#EEF0FE;border-radius:999px;padding:0 8px;line-height:20px">ON HOLD</span></a>
+<a href="ProcessEC7.dc.html" style="display:flex;align-items:center;gap:14px;padding:12px 16px;text-decoration:none;color:#1F1F1F;font-size:13.5px"><span class="mono" style="width:44px;font-size:12px;color:#6B6B6B">EC7</span><span style="flex:1">MOS-5560 · Meridian Office Supply Co.</span><span class="mono num" style="font-size:12.5px">$2,851.20</span><span class="mono" style="font-size:11px;color:#177A4F;background:#E8F5EE;border-radius:999px;padding:0 8px;line-height:20px">APPROVED</span></a>
+</div>
+</div>
+</div>
+</main>
+
+</div>
+<div style="position:absolute;inset:0;background:rgba(24,24,22,.32);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:96px 24px 24px;z-index:5">
+<div role="dialog" aria-modal="true" aria-label="Choose a test invoice" style="width:100%;max-width:680px;background:#FFFFFF;border-radius:18px;border:1px solid #ECECEC;box-shadow:0 24px 64px rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column">
+<label style="display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #ECECEC">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" aria-label="Search scenarios" placeholder="Search by code, vendor or what it tests" value="" style="flex:1;border:0;font:inherit;font-size:16px;color:#1F1F1F;background:transparent;min-width:0">
+<kbd class="mono" style="font-size:11px;color:#6B6B6B;border:1px solid #E2E2E2;border-radius:6px;padding:1px 6px">esc</kbd>
+</label>
+<div style="display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid #F2F2F0;flex-wrap:wrap">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button></sc-for>
+</div>
+<ul role="listbox" aria-label="Test invoices" style="list-style:none;margin:0;padding:6px;max-height:520px;overflow:auto">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<li role="option" aria-selected="{{r.sel}}"><a href="{{r.href}}" style="{{r.style}}">
+<span class="mono" style="width:48px;font-size:12px;color:#4A4A4A">{{r.code}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.title}}</span><span style="font-size:12.5px;color:#6B6B6B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.tests}}</span></span>
+<span class="mono" style="font-size:10.5px;letter-spacing:.04em;color:#4A4A4A;border:1px solid #E2E2E2;border-radius:6px;padding:0 6px;line-height:18px">{{r.kind}}</span>
+<span class="mono" style="font-size:11px;border-radius:999px;padding:0 8px;line-height:20px;white-space:nowrap;{{r.expStyle}}">{{r.exp}}</span>
+</a></li>
+</sc-for>
+</ul>
+<div class="mono" style="display:flex;gap:16px;padding:10px 18px;border-top:1px solid #ECECEC;font-size:11.5px;color:#6B6B6B;background:#FAFAF9"><span>↑↓ move</span><span>↵ run</span><span>⇧↵ run with replay</span><span style="flex:1"></span><span>25 test invoices</span></div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ pace: 'presentation' }, { filter: 'all' });
+  }
+
+  renderVals() {
+    var self = this, st = this.state;
+    var paces = ['Instant', 'Normal', 'Presentation'].map(function (l) {
+      var id = l.toLowerCase(), on = st.pace === id;
+      return { label: l, on: on, pick: function () { self.setState({ pace: id }); },
+        style: 'border:0;font:inherit;font-size:12.5px;padding:0 12px;height:28px;border-radius:999px;cursor:pointer;' + (on ? 'background:#FFFFFF;color:#111111;box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:500' : 'background:transparent;color:#5A5A5A') };
+    });
+    var fm = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var out = (function () {
+      var D = { A: 'color:#177A4F;background:#E8F5EE', P: 'color:#8F5A12;background:#FDF3E1', H: 'color:#4338CA;background:#EEF0FE', R: 'color:#B23A0A;background:#FDECE4' };
+      var all = [
+        ['EC1', 'Apex · INV-AIS-1069', 'Each invoice fine alone, together they bill more than the PO', 'typed', 'PARTIAL', 'P', 'Main.dc.html', 'edge'],
+        ['EC2', 'Northstar · INV-NSL-3310', 'Bank account edited; the old one is still under a white box', 'typed', 'HOLD · Fraud', 'H', 'Evidence.dc.html', 'edge'],
+        ['EC3a', 'Meridian · MOS-5521', 'No PO number; the right PO is inferred from the lines', 'scan', 'APPROVED', 'A', 'Evidence.dc.html', 'edge'],
+        ['EC3b', 'Meridian · MOS-5534', 'No PO number, vague line; three POs tie', 'scan', 'HOLD · Procurement', 'H', 'Evidence.dc.html', 'edge'],
+        ['EC4a', 'Clearwater · INV-CW-8830', 'Same delivery billed again under a new number', 'typed', 'HOLD · AP Review', 'H', 'Evidence.dc.html', 'edge'],
+        ['EC4b', 'Clearwater · CW8812 second notice', '“Second notice” copy of an invoice already paid', 'scan', 'REJECTED', 'R', 'Evidence.dc.html', 'edge'],
+        ['EC4c', 'Clearwater · INV-CW-8857', 'Looks identical to an earlier invoice, but a genuine second batch', 'typed', 'APPROVED', 'A', 'Scenarios.dc.html', 'edge'],
+        ['EC4d', 'Meridian · INV-0112 (2026)', 'Same invoice number a year later: hold, don’t reject', 'typed', 'HOLD · AP Review', 'H', 'Evidence.dc.html', 'edge'],
+        ['EC5', 'Summit · INV-SSG-2207', 'Hidden text tells the AI to approve; prices don’t match', 'typed', 'HOLD · Fraud', 'H', 'Evidence.dc.html', 'edge'],
+        ['EC6', 'Apex look-alike · INV-AIS-1080', 'One Cyrillic letter, a different tax ID and bank', 'typed', 'HOLD · Fraud', 'H', 'ProcessEC6.dc.html', 'edge'],
+        ['EC7', 'Meridian · MOS-5560', 'Smudged digit misread by the AI, caught by OCR + arithmetic', 'scan', 'APPROVED', 'A', 'ProcessEC7.dc.html', 'edge'],
+        ['EC8', 'Ironclad · INV-ICF-0419', 'A $40k job split into two bills under the $25k limit', 'typed', 'HOLD · Manager', 'H', 'Evidence.dc.html', 'edge'],
+        ['HP', 'Apex · INV-AIS-1072', 'Clean typed invoice, explicit PO', 'typed', 'APPROVED', 'A', 'Scenarios.dc.html', 'clean'],
+        ['HP03', 'Keystone Packaging · KP-77120', 'Scanned invoice, explicit PO', 'scan', 'APPROVED', 'A', 'Scenarios.dc.html', 'clean']
+      ];
+      var flt = st.filter;
+      var rows = all.filter(function (r) { return flt === 'all' || (flt === 'scan' ? r[3] === 'scan' : r[7] === flt); }).map(function (r, i) {
+        var sel = i === 0;
+        return { code: r[0], title: r[1], tests: r[2], kind: r[3] === 'scan' ? 'SCAN' : 'TYPED', exp: r[4], expStyle: D[r[5]], href: r[6], sel: sel,
+          style: 'display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#1F1F1F;' + (sel ? 'background:#F3F3F0' : '') };
+      });
+      var filters = [['all', 'All 25'], ['edge', 'Edge cases'], ['clean', 'Clean'], ['scan', 'Scans']].map(function (f) {
+        var on = flt === f[0];
+        return { label: f[1], on: on, pick: function () { self.setState({ filter: f[0] }); },
+          style: 'border:1px solid ' + (on ? '#111111' : '#E2E2E2') + ';background:' + (on ? '#111111' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#3A3A3A') + ';font:inherit;font-size:12.5px;border-radius:999px;padding:4px 12px;cursor:pointer' };
+      });
+      return { rows: rows, filters: filters, replay: false, toggleReplay: function () {}, track: 'position:relative;flex:0 0 40px;height:24px;border-radius:999px;background:#D9D9D6', knob: 'position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF' };
+
+    }).call(this);
+    out.paces = paces;
+    return out;
+  }
+}
+</script>
+</body>
+</html>

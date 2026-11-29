@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1F1F1F}a:hover{color:#4F46E5}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border-radius:999px;background:rgba(17,17,17,.06);font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:20px;color:#1F1F1F;text-decoration:none;white-space:nowrap;vertical-align:1px}
+.chip:hover{background:rgba(79,70,229,.12);color:#3730A3}
+.sev{display:inline-flex;align-items:center;padding:0 7px;border-radius:999px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;line-height:20px}
+.card{background:#FFFFFF;border:1px solid #ECECEC;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B;font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid #ECECEC}
+.tbl td{padding:9px 10px;border-bottom:1px solid #F2F2F0;vertical-align:top}
+.tbl tr.hov:hover td{background:#FAFAF9}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
+@keyframes tickIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes boxPulse{0%{box-shadow:0 0 0 0 rgba(31,138,91,.45)}100%{box-shadow:0 0 0 8px rgba(31,138,91,0)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position:relative;font-family:'Geist',system-ui,sans-serif;color:#1F1F1F;background:#FFFFFF;min-height:1500px;display:flex;flex-wrap:wrap">
+<div style="flex:0 0 232px;background:#FAFAF9;border-right:1px solid #ECECEC">
+<dc-import name="Sidebar" active="dashboard" hint-size="232px,900px"></dc-import>
+</div>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid #ECECEC;min-height:60px;box-sizing:border-box">
+<span style="font-size:15px;font-weight:500;letter-spacing:-0.01em">Dashboard</span>
+<div style="flex:1"></div>
+<label style="display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 12px;border:1px solid #ECECEC;border-radius:999px;background:#FAFAF9;width:320px;max-width:100%;color:#6B6B6B;box-sizing:border-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" aria-label="Search by invoice number, vendor or PO" placeholder="Invoice number, vendor or PO" style="border:0;background:transparent;flex:1;font:inherit;font-size:13.5px;color:#1F1F1F;min-width:0">
+<kbd class="mono" style="font-size:11px;color:#6B6B6B;border:1px solid #E2E2E2;border-radius:6px;padding:1px 6px;background:#FFFFFF">⌘K</kbd>
+</label>
+<div role="group" aria-label="Demo pace" style="display:flex;align-items:center;gap:10px">
+<span class="eyebrow">Demo pace</span>
+<div style="display:flex;padding:3px;background:#F2F2F0;border-radius:999px;gap:2px">
+<sc-for list="{{paces}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button></sc-for>
+</div>
+</div>
+</header>
+<main style="padding:32px 32px 56px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="eyebrow">Dashboard · today</span>
+<h1 style="margin:0;font-size:40px;font-weight:500;letter-spacing:-0.035em;line-height:1.05">25 invoices, 64% straight through</h1>
+</div>
+<span class="mono" style="font-size:12px;color:#6B6B6B">rules 2026.11.28-1 · updated 10:06 UTC</span>
+</div>
+<section aria-label="Key figures" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="6">
+<div class="card" style="padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+<span class="eyebrow">{{k.label}}</span>
+<span class="num" style="font-size:28px;font-weight:500;letter-spacing:-0.025em">{{k.value}}</span>
+<span style="font-size:12.5px;color:#6B6B6B">{{k.sub}}</span>
+</div>
+</sc-for>
+</section>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px">
+<section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:500;letter-spacing:-0.015em">Decisions</h2><span class="mono" style="font-size:11.5px;color:#6B6B6B">25 runs</span></div>
+<div role="img" aria-label="16 approved, 1 partially approved, 7 on hold, 1 rejected" style="display:flex;height:28px;border-radius:6px;overflow:hidden;gap:2px">
+<sc-for list="{{dec}}" as="d"><span title="{{d.tip}}" onMouseEnter="{{d.enter}}" onMouseLeave="{{decOff}}" style="{{d.bar}}"></span></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px">
+<sc-for list="{{dec}}" as="d"><div style="{{d.legend}}"><span aria-hidden="true" style="{{d.sw}}"></span><span style="flex:1">{{d.label}}</span><span class="mono num" style="font-size:13px">{{d.n}}</span><span class="mono num" style="font-size:11.5px;color:#6B6B6B;width:38px;text-align:right">{{d.pct}}</span></div></sc-for>
+</div>
+</section>
+<section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:500;letter-spacing:-0.015em">Waiting per queue</h2><a href="Queues.dc.html" style="font-size:12.5px;color:#4A4A4A">Open queues</a></div>
+<sc-for list="{{queues}}" as="q"><div style="display:grid;grid-template-columns:140px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:13px"><span style="display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="{{q.dot}}"></span>{{q.label}}</span><span style="height:10px;background:#F2F2F0;border-radius:999px;display:flex"><span style="{{q.bar}}"></span></span><span class="mono num" style="text-align:right">{{q.n}}</span></div></sc-for>
+</section>
+<section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:500;letter-spacing:-0.015em">Top rules fired</h2><a href="Rules.dc.html" style="font-size:12.5px;color:#4A4A4A">All rules</a></div>
+<sc-for list="{{rules}}" as="r"><div style="display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:10px;align-items:center;font-size:13px"><span class="mono" style="font-size:12px">{{r.code}}</span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3A3A3A">{{r.title}}</span><span style="height:6px;background:#F2F2F0;border-radius:999px;display:flex"><span style="{{r.bar}}"></span></span></span><span class="mono num" style="text-align:right">{{r.n}}</span></div></sc-for>
+</section>
+<section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:16px;font-weight:500;letter-spacing:-0.015em">Extraction sources</h2>
+<sc-for list="{{sources}}" as="s"><div style="display:grid;grid-template-columns:140px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:13px"><span class="mono" style="font-size:12px">{{s.label}}</span><span style="height:10px;background:#F2F2F0;border-radius:999px;display:flex"><span style="{{s.bar}}"></span></span><span class="mono num" style="text-align:right">{{s.n}}</span></div></sc-for>
+<p style="margin:0;font-size:12.5px;color:#6B6B6B;line-height:1.5">Gemini answers are cached by file hash, so a re-run reads the same answer and is grounded again.</p>
+<div style="border-top:1px solid #F2F2F0;padding-top:12px;display:flex;flex-direction:column;gap:8px">
+<span class="eyebrow">Payment blocks</span>
+<div style="display:flex;align-items:center;gap:10px;font-size:13.5px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><a class="chip" href="Evidence.dc.html">INV-ICF-0418</a><span style="color:#4A4A4A">V007 Ironclad Fabrication</span><span style="flex:1"></span><span class="mono" style="font-size:11.5px;color:#6B6B6B">R61 on run 61d2971d5f79</span></div>
+</div>
+</section>
+</div>
+<section class="card" style="overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px 8px"><h2 style="margin:0;font-size:16px;font-weight:500;letter-spacing:-0.015em">Recent runs</h2><a href="History.dc.html" style="font-size:12.5px;color:#4A4A4A">Run history</a></div>
+<div style="overflow-x:auto">
+<table class="tbl"><thead><tr><th>Time</th><th>Invoice</th><th>Vendor</th><th style="text-align:right">Total</th><th>Decision</th><th>Owner</th></tr></thead>
+<tbody><sc-for list="{{recent}}" as="r" hint-placeholder-count="10"><tr class="hov"><td class="mono num" style="font-size:12px;color:#6B6B6B">{{r.time}}</td><td><a class="chip" href="{{r.href}}">{{r.inv}}</a></td><td>{{r.vendor}}</td><td class="num" style="text-align:right">{{r.total}}</td><td><span class="mono" style="font-size:11px;border-radius:999px;padding:0 8px;line-height:20px;{{r.decStyle}}">{{r.dec}}</span></td><td style="color:#4A4A4A">{{r.owner}}</td></tr></sc-for></tbody></table>
+</div>
+</section>
+</main>
+
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ pace: 'presentation' }, { dec: null });
+  }
+
+  renderVals() {
+    var self = this, st = this.state;
+    var paces = ['Instant', 'Normal', 'Presentation'].map(function (l) {
+      var id = l.toLowerCase(), on = st.pace === id;
+      return { label: l, on: on, pick: function () { self.setState({ pace: id }); },
+        style: 'border:0;font:inherit;font-size:12.5px;padding:0 12px;height:28px;border-radius:999px;cursor:pointer;' + (on ? 'background:#FFFFFF;color:#111111;box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:500' : 'background:transparent;color:#5A5A5A') };
+    });
+    var fm = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var out = (function () {
+      var kpis = [
+        { label: 'Invoices processed', value: '25', sub: '12 edge cases · 13 clean' },
+        { label: 'Straight-through', value: '64%', sub: '16 approved with no human' },
+        { label: 'Value approved', value: '$98,345', sub: 'of $160,482 invoiced' },
+        { label: 'Value held', value: '$57,406', sub: '8 invoices, 4 teams' },
+        { label: 'Value rejected', value: '$4,730', sub: '1 duplicate prevented' },
+        { label: 'Median run time', value: '140 ms', sub: 'cached extraction' }
+      ];
+      var hov = st.dec;
+      var dec = [['APPROVED', 'Approved', 16, '#1F8A5B'], ['PARTIAL', 'Partially approved', 1, '#B7791F'], ['HOLD', 'On hold', 7, '#4F46E5'], ['REJECTED', 'Rejected', 1, '#C2410C']].map(function (d) {
+        var dim = hov && hov !== d[0];
+        return { label: d[1], n: String(d[2]), pct: Math.round(d[2] / 25 * 100) + '%', tip: d[1] + ': ' + d[2],
+          enter: function () { self.setState({ dec: d[0] }); },
+          bar: 'flex:' + d[2] + ' 0 0;min-width:6px;background:' + d[3] + ';opacity:' + (dim ? '.35' : '1') + ';transition:opacity .15s',
+          sw: 'width:10px;height:10px;border-radius:3px;background:' + d[3],
+          legend: 'display:flex;align-items:center;gap:8px;font-size:13.5px;opacity:' + (dim ? '.5' : '1') };
+      });
+      var queues = [['Fraud Review', 3, '#9F1239'], ['Manager Approval', 1, '#3730A3'], ['Procurement', 2, '#0F766E'], ['Vendor Follow-up', 0, '#8A5A1F'], ['AP Review', 2, '#334155']].map(function (q) {
+        return { label: q[0], n: String(q[1]), dot: 'width:8px;height:8px;border-radius:50%;background:' + q[2], bar: 'width:' + (q[1] / 3 * 100) + '%;background:#3A3A3A;border-radius:999px' };
+      });
+      var rules = [['R31', 'Bank account matches the account on file', 2], ['R41', 'PO inferred with a clear margin', 2], ['R44', 'Total billed stays within the PO quantities', 1], ['R03', 'No text hidden under covering shapes', 1], ['R04', 'No hidden instructions or invisible text', 1], ['R33', 'Vendor identity matches a vendor on file', 1], ['R61', 'No split billing within 7 days', 1], ['R12', 'Conflicting readings settled by independent sources', 1]].map(function (r) {
+        return { code: r[0], title: r[1], n: String(r[2]), bar: 'width:' + (r[2] / 2 * 100) + '%;background:#1F1F1F;border-radius:999px' };
+      });
+      var sources = [['cache', 24], ['replay · simulated', 1], ['live · Gemini', 0]].map(function (s) {
+        return { label: s[0], n: String(s[1]), bar: 'width:' + (s[1] / 24 * 100) + '%;background:#3A3A3A;border-radius:999px;min-width:' + (s[1] ? '4px' : '0') };
+      });
+      var A = 'color:#177A4F;background:#E8F5EE', H = 'color:#4338CA;background:#EEF0FE', R = 'color:#B23A0A;background:#FDECE4';
+      var recent = [
+        ['10:06:11', 'INV-ICF-0419', 'Ironclad Fabrication Co.', '$20,250.00', 'ON HOLD', H, 'Manager Approval', 'Evidence.dc.html'],
+        ['10:05:02', 'MOS-5560', 'Meridian Office Supply Co.', '$2,851.20', 'APPROVED', A, '—', 'ProcessEC7.dc.html'],
+        ['10:03:41', 'INV-AIS-1080', 'Apex Industriаl Supply LLC', '$9,882.00', 'ON HOLD', H, 'Fraud Review', 'ProcessEC6.dc.html'],
+        ['10:03:07', 'INV-SSG-2207', 'Summit Safety Gear Inc.', '$6,814.80', 'ON HOLD', H, 'Fraud Review', 'Evidence.dc.html'],
+        ['10:02:44', 'INV-0112', 'Meridian Office Supply Co.', '$3,880.00', 'ON HOLD', H, 'AP Review', 'Evidence.dc.html'],
+        ['10:02:20', 'INV-CW-8857', 'Clearwater Chemicals LLC', '$3,996.00', 'APPROVED', A, '—', 'History.dc.html'],
+        ['10:01:58', 'CW8812', 'Clearwater Chemicals LLC', '$4,730.40', 'REJECTED', R, 'AP Review', 'Evidence.dc.html'],
+        ['10:01:31', 'INV-CW-8830', 'Clearwater Chemicals LLC', '$4,730.40', 'ON HOLD', H, 'AP Review', 'Evidence.dc.html'],
+        ['10:01:09', 'MOS-5534', 'Meridian Office Supply Co.', '$4,926.80', 'ON HOLD', H, 'Procurement', 'Evidence.dc.html'],
+        ['10:00:47', 'MOS-5521', 'Meridian Office Supply Co.', '$8,370.00', 'APPROVED', A, '—', 'Evidence.dc.html']
+      ].map(function (r) { return { time: r[0], inv: r[1], vendor: r[2], total: r[3], dec: r[4], decStyle: r[5], owner: r[6], href: r[7] }; });
+      return { kpis: kpis, dec: dec, queues: queues, rules: rules, sources: sources, recent: recent, decOff: function () { self.setState({ dec: null }); } };
+
+    }).call(this);
+    out.paces = paces;
+    return out;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+"""One-line titles for every rule, for the UI and the dashboard (the detail is in docs/01_process_map.md)."""
+
+RULES: dict[str, dict] = {
+    "R01": {"stage": "S1", "title": "File can be opened (PDF, not locked, within size and page limits)", "fails": "HOLD", "then": "AP Review checks the file"},
+    "R02": {"stage": "S1", "title": "Exact same file not processed before", "fails": "REJECT", "then": "Reject: this exact file was already processed"},
+    "R03": {"stage": "S2", "title": "No signs the PDF was edited (text painted over and replaced)", "fails": "HOLD", "then": "Fraud Review; call the vendor on the number on file"},
+    "R04": {"stage": "S2", "title": "No hidden text or instructions aimed at an AI", "fails": "HOLD", "then": "Fraud Review; hidden text is stripped before the AI"},
+    "R13": {"stage": "S3", "title": "Invoice could be extracted", "fails": "HOLD", "then": "AP Review enters the invoice by hand"},
+    "R10": {"stage": "S5", "title": "Required fields present", "fails": "HOLD", "then": "Ask the vendor for the missing fields"},
+    "R11": {"stage": "S4", "title": "Critical values found on the page (grounded)", "fails": "HOLD", "then": "AP Review: a critical value is not on the page"},
+    "R12": {"stage": "S4", "title": "Conflicting readings of an amount settled by two sources", "fails": "WARN", "then": "Two sources agree: use them. Otherwise hold"},
+    "R20": {"stage": "S5", "title": "Lines add up to the subtotal", "fails": "HOLD", "then": "AP Review: lines don't add up"},
+    "R21": {"stage": "S5", "title": "Quantity x unit price = line amount", "fails": "HOLD", "then": "AP Review: qty x price is wrong"},
+    "R22": {"stage": "S5", "title": "Subtotal + tax + shipping = total", "fails": "HOLD", "then": "AP Review; rounding is only noted"},
+    "R23": {"stage": "S9", "title": "Tax rate matches the PO", "fails": "HOLD", "then": "AP Review: wrong tax rate"},
+    "R24": {"stage": "S5", "title": "Dates are plausible", "fails": "HOLD", "then": "AP Review: date in the future or too old"},
+    "R25": {"stage": "S7", "title": "Currency matches the PO", "fails": "HOLD", "then": "Procurement: currency differs from the PO"},
+    "R26": {"stage": "S5", "title": "Addressed to our company", "fails": "REJECT", "then": "Reject when billed to another company"},
+    "R30": {"stage": "S6", "title": "Vendor known and active", "fails": "HOLD", "then": "Unknown or inactive vendor: hold"},
+    "R31": {"stage": "S6", "title": "Bank account matches the vendor master", "fails": "HOLD", "then": "Fraud Review: verify the bank change by phone"},
+    "R32": {"stage": "S6", "title": "Tax ID matches the vendor master", "fails": "HOLD", "then": "Fraud Review: tax ID differs"},
+    "R33": {"stage": "S6", "title": "Vendor identity confirmed by tax ID or bank (not just the name)", "fails": "HOLD", "then": "Fraud Review: possible impersonation"},
+    "R34": {"stage": "S6", "title": "Vendor name uses one alphabet (no look-alike letters)", "fails": "HOLD", "then": "Fraud Review: look-alike letters"},
+    "R40": {"stage": "S7", "title": "PO exists, belongs to the vendor, is open", "fails": "HOLD", "then": "Procurement: PO missing, closed or another vendor's"},
+    "R41": {"stage": "S7", "title": "PO can be identified when none is printed", "fails": "HOLD", "then": "Procurement picks the PO when no single one fits"},
+    "R42": {"stage": "S7", "title": "Every line is on the PO at the PO price", "fails": "HOLD", "then": "Procurement: price or item not on the PO"},
+    "R43": {"stage": "S7", "title": "Subtotal within tolerance of PO prices", "fails": "HOLD", "then": "Procurement: subtotal off from PO prices"},
+    "R44": {"stage": "S9", "title": "Total billed stays within the PO quantities", "fails": "PARTIAL", "then": "Approve what fits; hold the excess (policy switch)"},
+    "R50": {"stage": "S8", "title": "Invoice number not already used", "fails": "REJECT", "then": "Reject; a different year only holds"},
+    "R51": {"stage": "S8", "title": "Delivery not already billed", "fails": "HOLD", "then": "AP Review: same delivery billed again"},
+    "R52": {"stage": "S8", "title": "Not a look-alike on a PO with no room left", "fails": "HOLD", "then": "AP Review: look-alike, PO already used up"},
+    "R53": {"stage": "S8", "title": "Look-alike invoices name separate deliveries", "fails": "HOLD", "then": "AP Review: look-alike with no delivery reference"},
+    "R60": {"stage": "S9", "title": "Within the auto-approve limit", "fails": "HOLD", "then": "Manager Approval above the ceiling"},
+    "R61": {"stage": "S9", "title": "Not a bill split to stay under the approval limit", "fails": "HOLD", "then": "Manager Approval; payment block on the earlier bill"},
+    "SYS": {"stage": "-", "title": "Internal error (fails safe: hold)", "fails": "HOLD", "then": "Fails safe: held for AP Review"},
+}
+
+STAGES = {
+    "S1": "Ingest", "S2": "Integrity", "S3": "Extract", "S4": "Ground", "S5": "Consistency",
+    "S6": "Vendor", "S7": "PO match", "S8": "Duplicates", "S9": "Amounts", "S10": "Decide", "S11": "Record",
+}

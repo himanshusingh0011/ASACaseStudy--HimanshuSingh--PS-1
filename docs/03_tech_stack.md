@@ -14,7 +14,7 @@
 | Rules | **Plain Python functions**, one per rule ID, thresholds in `config/rules.yaml`, versioned | Easy to read in the interview, easy to unit test, nothing hidden in a framework |
 | Storage | **SQLite** | Ledger, runs, stage events, findings. One file, no server, enough for the demo |
 | API | **FastAPI** + **Server-Sent Events** | REST for upload, runs and ledger. SSE streams each stage to the live run view as it happens |
-| Frontend | Designed later with Claude Design → **React + Vite**, built into static files served by FastAPI | Live run view + dashboard. The API contract is fixed first, so the UI can be designed separately |
+| Frontend | Designed with Claude Design (screens kept in `docs/ui/design_export`) → **React 18 + Vite + TypeScript** in `ui/`, plain CSS from the design's tokens, lucide icons, Geist fonts bundled locally. Built into static files served by FastAPI | Live run view (Server-Sent Events) + dashboard. The API contract was fixed first, so the UI was designed separately. No UI framework or chart library: every chart is a few divs, which keeps the bundle small (~95 KB gzipped) |
 | Tests | **pytest**: unit tests per rule + one scenario test per test-data file | "Every edge case I demo is also an automated test" |
 | Test data | **reportlab** (native PDFs), **PyMuPDF** (tamper edits, rendering), **Pillow + numpy** (scan effects), **PyYAML** (spec) | See `02_test_data_plan.md` §5 |
 | Deployment | **One Docker container** (API + built frontend + SQLite) on a free host (Render / Koyeb / Hugging Face Spaces, decided at deploy time) | A single live URL to submit. Free hosts sleep when idle, so open the link a few minutes before the interview |

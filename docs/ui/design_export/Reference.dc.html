@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vendors and purchase orders</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1F1F1F}a:hover{color:#4F46E5}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border-radius:999px;background:rgba(17,17,17,.06);font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:20px;color:#1F1F1F;text-decoration:none;white-space:nowrap;vertical-align:1px}
+.chip:hover{background:rgba(79,70,229,.12);color:#3730A3}
+.sev{display:inline-flex;align-items:center;padding:0 7px;border-radius:999px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;line-height:20px}
+.card{background:#FFFFFF;border:1px solid #ECECEC;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B;font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid #ECECEC}
+.tbl td{padding:9px 10px;border-bottom:1px solid #F2F2F0;vertical-align:top}
+.tbl tr.hov:hover td{background:#FAFAF9}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
+@keyframes tickIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes boxPulse{0%{box-shadow:0 0 0 0 rgba(31,138,91,.45)}100%{box-shadow:0 0 0 8px rgba(31,138,91,0)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position:relative;font-family:'Geist',system-ui,sans-serif;color:#1F1F1F;background:#FFFFFF;min-height:1400px;display:flex;flex-wrap:wrap">
+<div style="flex:0 0 232px;background:#FAFAF9;border-right:1px solid #ECECEC">
+<dc-import name="Sidebar" active="reference" hint-size="232px,900px"></dc-import>
+</div>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid #ECECEC;min-height:60px;box-sizing:border-box">
+<span style="font-size:15px;font-weight:500;letter-spacing:-0.01em">Vendors & POs</span>
+<div style="flex:1"></div>
+<label style="display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 12px;border:1px solid #ECECEC;border-radius:999px;background:#FAFAF9;width:320px;max-width:100%;color:#6B6B6B;box-sizing:border-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" aria-label="Search by invoice number, vendor or PO" placeholder="Invoice number, vendor or PO" style="border:0;background:transparent;flex:1;font:inherit;font-size:13.5px;color:#1F1F1F;min-width:0">
+<kbd class="mono" style="font-size:11px;color:#6B6B6B;border:1px solid #E2E2E2;border-radius:6px;padding:1px 6px;background:#FFFFFF">⌘K</kbd>
+</label>
+<div role="group" aria-label="Demo pace" style="display:flex;align-items:center;gap:10px">
+<span class="eyebrow">Demo pace</span>
+<div style="display:flex;padding:3px;background:#F2F2F0;border-radius:999px;gap:2px">
+<sc-for list="{{paces}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button></sc-for>
+</div>
+</div>
+</header>
+<main style="padding:32px 32px 56px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:760px">
+<span class="eyebrow">Reference data</span>
+<h1 style="margin:0;font-size:40px;font-weight:500;letter-spacing:-0.035em;line-height:1.05">Vendors &amp; purchase orders</h1>
+<p style="margin:0;font-size:15px;color:#6B6B6B;line-height:1.55">What the agent checks every invoice against. Bank accounts are shown as the last four digits only.</p>
+</div>
+<section class="card" style="overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px 6px"><h2 style="margin:0;font-size:16px;font-weight:500;letter-spacing:-0.015em">Vendors</h2><span class="mono" style="font-size:11.5px;color:#6B6B6B">10 vendors · 1 legal entity · USD</span></div>
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:900px"><thead><tr><th>ID</th><th>Legal name</th><th>Tax ID</th><th>Status</th><th>Bank</th><th>Phone on file</th><th>Terms</th></tr></thead>
+<tbody><sc-for list="{{vendors}}" as="v" hint-placeholder-count="10"><tr class="hov"><td class="mono" style="font-size:12px">{{v.id}}</td><td style="font-weight:500">{{v.name}}</td><td class="mono" style="font-size:12.5px">{{v.tax}}</td><td><span class="mono" style="font-size:11px;border-radius:999px;padding:0 8px;line-height:20px;{{v.stStyle}}">{{v.status}}</span></td><td class="mono" style="font-size:12.5px">{{v.bank}}</td><td class="mono" style="font-size:12.5px">{{v.phone}}</td><td style="color:#4A4A4A">{{v.terms}}</td></tr></sc-for></tbody></table>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:500;letter-spacing:-0.015em">Purchase orders</h2><span class="mono" style="font-size:11.5px;color:#6B6B6B">approved so far includes this session’s runs</span></div>
+<sc-for list="{{pos}}" as="p" hint-placeholder-count="6">
+<div class="card" style="overflow:hidden">
+<button type="button" onClick="{{p.toggle}}" aria-expanded="{{p.open}}" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;width:100%;background:none;border:0;padding:14px 18px;font:inherit;color:inherit;text-align:left;cursor:pointer">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A4A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{p.chev}}"><path d="m9 6 6 6-6 6"></path></svg>
+<span class="mono" style="font-size:13.5px;font-weight:500;width:72px">{{p.po}}</span>
+<span style="flex:1 1 220px;font-size:14px">{{p.vendor}}</span>
+<span class="mono" style="font-size:12px;color:#6B6B6B">{{p.date}}</span>
+<span class="mono" style="font-size:12px;color:#6B6B6B">tax {{p.tax}}</span>
+<span class="num" style="font-size:14px;font-weight:500;width:100px;text-align:right">{{p.value}}</span>
+<span class="mono" style="font-size:11px;border-radius:999px;padding:0 8px;line-height:20px;{{p.stStyle}}">{{p.status}}</span>
+</button>
+<sc-if value="{{p.open}}">
+<div style="border-top:1px solid #ECECEC;overflow-x:auto">
+<table class="tbl" style="min-width:820px"><thead><tr><th style="width:40px">#</th><th>SKU</th><th>Description</th><th style="text-align:right">PO qty</th><th style="text-align:right">Approved so far</th><th style="text-align:right">Open</th><th style="text-align:right">Unit</th><th style="width:220px">Capacity</th></tr></thead>
+<tbody><sc-for list="{{p.lines}}" as="l"><tr><td class="mono" style="font-size:12px;color:#6B6B6B">{{l.n}}</td><td class="mono" style="font-size:12px">{{l.sku}}</td><td>{{l.desc}}</td><td class="num" style="text-align:right">{{l.qty}}</td><td class="num" style="text-align:right">{{l.appr}}</td><td class="num" style="text-align:right;font-weight:500">{{l.open}}</td><td class="num" style="text-align:right;color:#4A4A4A">{{l.price}}</td><td><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:8px;background:#EDEDEA;border-radius:999px;display:flex"><span style="{{l.bar}}"></span></span><span class="mono num" style="font-size:11.5px;width:38px;text-align:right">{{l.pctTxt}}</span></div></td></tr></sc-for></tbody></table>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</section>
+</main>
+
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ pace: 'presentation' }, { open: { 'PO-1001': true, 'PO-3004': true } });
+  }
+
+  renderVals() {
+    var self = this, st = this.state;
+    var paces = ['Instant', 'Normal', 'Presentation'].map(function (l) {
+      var id = l.toLowerCase(), on = st.pace === id;
+      return { label: l, on: on, pick: function () { self.setState({ pace: id }); },
+        style: 'border:0;font:inherit;font-size:12.5px;padding:0 12px;height:28px;border-radius:999px;cursor:pointer;' + (on ? 'background:#FFFFFF;color:#111111;box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:500' : 'background:transparent;color:#5A5A5A') };
+    });
+    var fm = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var out = (function () {
+      var vendors = [
+        ['V001', 'Apex Industrial Supply LLC', '36-4829105', 'active', '4412', '+1 312 555 0142', 30],
+        ['V002', 'Northstar Logistics Inc.', '41-7730215', 'active', '7730', '+1 773 555 0188', 30],
+        ['V003', 'Meridian Office Supply Co.', '39-5521874', 'active', '2208', '+1 608 555 0117', 30],
+        ['V004', 'Clearwater Chemicals LLC', '27-1185530', 'active', '6650', '+1 414 555 0163', 45],
+        ['V005', 'Summit Safety Gear Inc.', '46-9902117', 'active', '3091', '+1 616 555 0129', 30],
+        ['V006', 'Brightline Electrical Supply', '52-3318046', 'active', '5524', '+1 630 555 0174', 45],
+        ['V007', 'Ironclad Fabrication Co.', '33-6607412', 'active', '8836', '+1 815 555 0102', 30],
+        ['V008', 'Keystone Packaging LLC', '61-2049983', 'active', '1177', '+1 219 555 0145', 30],
+        ['V009', 'Pinecrest Facility Services', '58-7712390', 'active', '9043', '+1 847 555 0131', 15],
+        ['V010', 'Lakeside Metals Inc.', '24-8853106', 'inactive', '4620', '+1 262 555 0158', 30]
+      ].map(function (v) {
+        return { id: v[0], name: v[1], tax: v[2], status: v[3], bank: '••••' + v[4], phone: v[5], terms: 'Net ' + v[6],
+          stStyle: v[3] === 'active' ? 'color:#177A4F;background:#E8F5EE' : 'color:#525252;background:#F1F1EF' };
+      });
+      var POS = [
+        ['PO-1001', 'V001 · Apex Industrial Supply', '2026-09-02', '8%', 18500, 'fully billed', [[1, 'SB-200', 'Steel mounting bracket', 600, 600, 20], [2, 'BK-M8', 'M8 hex bolt, zinc plated', 1000, 1000, 6.5]]],
+        ['PO-3004', 'V003 · Meridian Office Supply', '2026-10-14', '8%', 6880, 'open', [[1, 'CP-A4', 'Copy paper A4, 10 reams', 100, 40, 32], [2, 'TN-760', 'Toner cartridge, black', 24, 8, 142.5], [3, 'DO-3', 'Desk organizer, mesh', 40, 20, 11]]],
+        ['PO-1004', 'V001 · Apex Industrial Supply', '2026-10-20', '8%', 12880, 'open', [[1, 'HX-450', 'Hydraulic hose assembly 3/8"', 80, 0, 98.5], [2, 'QC-12', 'Quick coupler, steel', 200, 0, 27]]],
+        ['PO-3001', 'V003 · Meridian Office Supply', '2026-09-28', '8%', 9300, 'open', [[1, 'CP-A4', 'Copy paper A4, 10 reams', 150, 120, 32], [2, 'PN-24', 'Ballpoint pens, box of 24', 300, 150, 9]]],
+        ['PO-5002', 'V005 · Summit Safety Gear', '2026-10-05', '8%', 9120, 'open', [[1, 'SG-110', 'Nitrile gloves, box of 100', 500, 0, 12], [2, 'SG-220', 'Safety glasses, clear', 400, 0, 8.4]]],
+        ['PO-7001', 'V007 · Ironclad Fabrication', '2026-11-03', '0%', 40000, 'open', [[1, 'FAB-MEZZ', 'Mezzanine platform, fabricated', 1, 0, 40000]]]
+      ];
+      var open = st.open;
+      var pos = POS.map(function (p) {
+        var on = !!open[p[0]];
+        var lines = p[6].map(function (l) {
+          var pct = l[4] / l[3] * 100;
+          return { n: l[0], sku: l[1], desc: l[2], qty: l[3].toLocaleString('en-US'), appr: l[4].toLocaleString('en-US'), open: (l[3] - l[4]).toLocaleString('en-US'), price: fm(l[5]), pctTxt: Math.round(pct) + '%',
+            bar: 'width:' + pct + '%;background:' + (pct >= 100 ? '#B7791F' : '#3A3A3A') + ';border-radius:999px' };
+        });
+        return { po: p[0], vendor: p[1], date: p[2], tax: p[3], value: fm(p[4]), status: p[5], lines: lines, open: on, chev: on ? 'transform:rotate(90deg);transition:transform .15s' : 'transition:transform .15s',
+          stStyle: p[5] === 'open' ? 'color:#0F5F58;background:#DDF1EE' : 'color:#6E4508;background:#FDF3E1',
+          toggle: function () { var o = Object.assign({}, open); o[p[0]] = !on; self.setState({ open: o }); } };
+      });
+      return { vendors: vendors, pos: pos };
+
+    }).call(this);
+    out.paces = paces;
+    return out;
+  }
+}
+</script>
+</body>
+</html>

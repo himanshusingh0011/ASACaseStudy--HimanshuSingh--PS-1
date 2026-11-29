@@ -6,7 +6,7 @@ Guarantees:
 - if the file is unreadable (S1) or a stage crashes, the following checks are recorded as
   "skipped" with the reason; if nothing could extract the invoice (S3), S4-S9 are skipped;
 - S10 (decide) and S11 (record) ALWAYS run, so every run ends with a decision and an audit record;
-- S8-S11 run under a lock: history is read and written as one step, so two invoices on the same
+- S7-S11 run under a lock: history is read and written as one step, so two invoices on the same
   PO can never both use the last of its balance (assumption A10);
 - events go to an optional callback (the live run view subscribes to these).
 """
@@ -37,6 +37,10 @@ DECISION_STATUS = {"APPROVED": StageStatus.PASSED, "PARTIALLY_APPROVED": StageSt
                    "ON_HOLD": StageStatus.FAILED, "REJECTED": StageStatus.FAILED}
 
 
+def new_run_id() -> str:
+    return uuid.uuid4().hex[:12]
+
+
 class Pipeline:
     def __init__(self, settings: Settings | None = None, reference: ReferenceData | None = None,
                  chain: ExtractionChain | None = None, mode: str | None = None,
@@ -47,29 +51,39 @@ class Pipeline:
         if db is not None:
             self.reference.ledger = db.ledger()
         self.chain = chain or s3_extract.make_chain(self.settings, mode)
+        self._chains: dict[str, ExtractionChain] = {self.chain.mode: self.chain}
         self._ledger_lock = threading.Lock()
         self.stages: list[tuple[str, str, StageFn, str | None, bool]] = [
             ("S1", "Ingest", s1_ingest.run, None, False),
             ("S2", "Integrity", s2_integrity.run, None, False),
-            ("S3", "Extract", partial(s3_extract.run, chain=self.chain), None, False),
+            ("S3", "Extract", lambda ctx: s3_extract.run(ctx, ctx.chain or self.chain), None, False),
             ("S4", "Ground", s4_ground.run, "extraction", False),
             ("S5", "Consistency", s5_consistency.run, "extraction", False),
             ("S6", "Vendor", s6_vendor.run, "extraction", False),
-            ("S7", "PO match", s7_po.run, "extraction", False),
+            ("S7", "PO match", s7_po.run, "extraction", True),
             ("S8", "Duplicates", s8_duplicates.run, "extraction", True),
             ("S9", "Amounts", s9_amounts.run, "extraction", True),
             ("S10", "Decide", s10_decide.run, "always", True),
             ("S11", "Record", partial(s11_record.run, db=db), "always", True),
         ]
 
+    def chain_for(self, mode: str) -> ExtractionChain:
+        if mode not in self._chains:
+            self._chains[mode] = s3_extract.make_chain(self.settings, mode)
+        return self._chains[mode]
+
     def run_file(self, path: Path, on_event: Callable[[Event], None] | None = None) -> RunResult:
         return self.run_bytes(path.read_bytes(), path.name, on_event, path=path)
 
     def run_bytes(self, data: bytes, filename: str, on_event: Callable[[Event], None] | None = None,
-                  path: Path | None = None) -> RunResult:
+                  path: Path | None = None, run_id: str | None = None,
+                  mode: str | None = None) -> RunResult:
+        """`mode` overrides the extraction mode for this run only (auto / live / replay)."""
         emit = on_event or (lambda e: None)
-        ctx = RunContext(run_id=uuid.uuid4().hex[:12], filename=filename, data=data,
+        ctx = RunContext(run_id=run_id or new_run_id(), filename=filename, data=data,
                          settings=self.settings, reference=self.reference, path=path)
+        if mode:
+            ctx.chain = self.chain_for(mode)
         started = now_iso()
         emit({"type": "run_started", "run_id": ctx.run_id, "filename": filename, "at": started,
               "stages": [{"key": s[0], "name": s[1]} for s in self.stages]})

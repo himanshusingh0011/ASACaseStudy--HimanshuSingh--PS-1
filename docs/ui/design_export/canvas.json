@@ -1,0 +1,231 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1260,
+      "title": "Process · EC1 partial (R44 over-billing)",
+      "expand": "fill",
+      "page": "process",
+      "is_interactive": true
+    },
+    {
+      "file": "ProcessEC6.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1260,
+      "title": "Process · EC6 fraud hold (look-alike vendor)",
+      "expand": "fill",
+      "page": "process",
+      "is_interactive": true
+    },
+    {
+      "file": "ProcessEC7.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1260,
+      "title": "Process · EC7 vote-settled approve",
+      "expand": "fill",
+      "page": "process",
+      "is_interactive": true
+    },
+    {
+      "file": "ProcessRunning.dc.html",
+      "x": 0,
+      "y": 1380,
+      "w": 1440,
+      "h": 1000,
+      "title": "Process · running (S5 in progress)",
+      "expand": "fill",
+      "page": "process",
+      "is_interactive": true
+    },
+    {
+      "file": "ProcessEmpty.dc.html",
+      "x": 1520,
+      "y": 1380,
+      "w": 1440,
+      "h": 1160,
+      "title": "Process · empty state",
+      "expand": "fill",
+      "page": "process",
+      "is_interactive": true
+    },
+    {
+      "file": "Picker.dc.html",
+      "x": 3040,
+      "y": 1380,
+      "w": 1440,
+      "h": 1160,
+      "title": "Scenario picker (⌘K)",
+      "expand": "fill",
+      "page": "process",
+      "is_interactive": true
+    },
+    {
+      "file": "Evidence.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Evidence renderers · all 10 + generic",
+      "expand": "fill",
+      "page": "evidence",
+      "is_interactive": true
+    },
+    {
+      "file": "Scenarios.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1980,
+      "title": "Scenario library",
+      "expand": "fill",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "Queues.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "Work queues",
+      "expand": "fill",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "Dashboard.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "Dashboard",
+      "expand": "fill",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "History.dc.html",
+      "x": 0,
+      "y": 2100,
+      "w": 1440,
+      "h": 1300,
+      "title": "Run history",
+      "expand": "fill",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "Reference.dc.html",
+      "x": 1520,
+      "y": 2100,
+      "w": 1440,
+      "h": 1400,
+      "title": "Vendors & POs",
+      "expand": "fill",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "Rules.dc.html",
+      "x": 3040,
+      "y": 2100,
+      "w": 1440,
+      "h": 1900,
+      "title": "Rules & policies",
+      "expand": "fill",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "States.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1900,
+      "title": "States: skipped, error, replay, offline, validation, empty, long",
+      "expand": "fill",
+      "page": "states",
+      "is_interactive": true
+    },
+    {
+      "file": "Sidebar.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 232,
+      "h": 900,
+      "title": "Sidebar component",
+      "page": "states"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "tProcess",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Process invoice: EC1 · EC6 · EC7, running and empty",
+      "kind": "title1",
+      "page": "process"
+    },
+    {
+      "id": "tEvidence",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1440,
+      "text": "Evidence renderers",
+      "kind": "title1",
+      "page": "evidence"
+    },
+    {
+      "id": "tApp",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "App pages",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "tStates",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1752,
+      "text": "States & components",
+      "kind": "title1",
+      "page": "states"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "process"
+  },
+  "pages": [
+    {
+      "id": "process",
+      "name": "Process invoice"
+    },
+    {
+      "id": "evidence",
+      "name": "Evidence renderers"
+    },
+    {
+      "id": "app",
+      "name": "App pages"
+    },
+    {
+      "id": "states",
+      "name": "States & components"
+    }
+  ]
+}

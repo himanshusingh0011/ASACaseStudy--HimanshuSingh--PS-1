@@ -5,3 +5,6 @@ __pycache__/
 .pytest_cache/
 data/runtime/
 *.sqlite3
+
+# Claude Design download (unpacked copy kept in docs/ui/design_export)
+Invoice Agent UI-project.zip

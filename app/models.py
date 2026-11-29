@@ -102,6 +102,7 @@ class RunContext:
     extraction: "ExtractedInvoice | None" = None
     extraction_meta: dict[str, Any] = field(default_factory=dict)
     abort_reason: str | None = None      # set when later stages cannot run (e.g. unreadable file)
+    chain: Any = None                    # per-run extraction chain override (else the pipeline's)
     # filled by S4-S10
     invoice: "Invoice | None" = None     # normalised + grounded invoice (S4)
     # S6: the vendor-master row. If vendor_confirmed is False it is only a NAME candidate (P8):

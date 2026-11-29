@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work queues</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1F1F1F}a:hover{color:#4F46E5}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border-radius:999px;background:rgba(17,17,17,.06);font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:20px;color:#1F1F1F;text-decoration:none;white-space:nowrap;vertical-align:1px}
+.chip:hover{background:rgba(79,70,229,.12);color:#3730A3}
+.sev{display:inline-flex;align-items:center;padding:0 7px;border-radius:999px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;line-height:20px}
+.card{background:#FFFFFF;border:1px solid #ECECEC;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B;font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid #ECECEC}
+.tbl td{padding:9px 10px;border-bottom:1px solid #F2F2F0;vertical-align:top}
+.tbl tr.hov:hover td{background:#FAFAF9}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
+@keyframes tickIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes boxPulse{0%{box-shadow:0 0 0 0 rgba(31,138,91,.45)}100%{box-shadow:0 0 0 8px rgba(31,138,91,0)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position:relative;font-family:'Geist',system-ui,sans-serif;color:#1F1F1F;background:#FFFFFF;min-height:1100px;display:flex;flex-wrap:wrap">
+<div style="flex:0 0 232px;background:#FAFAF9;border-right:1px solid #ECECEC">
+<dc-import name="Sidebar" active="queues" hint-size="232px,900px"></dc-import>
+</div>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid #ECECEC;min-height:60px;box-sizing:border-box">
+<span style="font-size:15px;font-weight:500;letter-spacing:-0.01em">Work queues</span>
+<div style="flex:1"></div>
+<label style="display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 12px;border:1px solid #ECECEC;border-radius:999px;background:#FAFAF9;width:320px;max-width:100%;color:#6B6B6B;box-sizing:border-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" aria-label="Search by invoice number, vendor or PO" placeholder="Invoice number, vendor or PO" style="border:0;background:transparent;flex:1;font:inherit;font-size:13.5px;color:#1F1F1F;min-width:0">
+<kbd class="mono" style="font-size:11px;color:#6B6B6B;border:1px solid #E2E2E2;border-radius:6px;padding:1px 6px;background:#FFFFFF">⌘K</kbd>
+</label>
+<div role="group" aria-label="Demo pace" style="display:flex;align-items:center;gap:10px">
+<span class="eyebrow">Demo pace</span>
+<div style="display:flex;padding:3px;background:#F2F2F0;border-radius:999px;gap:2px">
+<sc-for list="{{paces}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button></sc-for>
+</div>
+</div>
+</header>
+<main style="padding:32px 32px 56px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:760px">
+<span class="eyebrow">Work queues</span>
+<h1 style="margin:0;font-size:40px;font-weight:500;letter-spacing:-0.035em;line-height:1.05">8 invoices need a person</h1>
+<p style="margin:0;font-size:15px;color:#6B6B6B;line-height:1.55">Each hold names one owning team and one next action. Queues are in priority order.</p>
+</div>
+<div role="tablist" aria-label="Queues" style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}"><span aria-hidden="true" style="{{t.dot}}"></span>{{t.label}}<span class="mono num" style="{{t.countStyle}}">{{t.count}}</span></button></sc-for>
+</div>
+<sc-if value="{{hasItems}}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<article class="card" style="padding:18px 20px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<a class="chip" href="{{it.href}}" style="font-size:12.5px">{{it.inv}}</a>
+<span style="font-size:14px;color:#4A4A4A">{{it.vendor}}</span>
+<span class="mono" style="font-size:11px;border-radius:999px;padding:0 8px;line-height:20px;{{it.decStyle}}">{{it.dec}}</span>
+<span class="mono" style="font-size:11px;color:#6B6B6B">{{it.code}}</span>
+</div>
+<div style="display:flex;gap:10px;align-items:flex-start">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 16px;margin-top:3px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+<span style="font-size:16px;font-weight:500;letter-spacing:-0.01em;line-height:1.45">{{it.next}}</span>
+</div>
+<p style="margin:0;font-size:13.5px;color:#6B6B6B;line-height:1.5;padding-left:26px">{{it.headline}}</p>
+</div>
+<div style="flex:0 0 200px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right">
+<span class="num" style="font-size:22px;font-weight:500;letter-spacing:-0.02em">{{it.held}}</span>
+<span class="mono num" style="font-size:12px;color:#6B6B6B">held of {{it.total}}</span>
+<span class="mono" style="font-size:12px;color:#6B6B6B">{{it.age}}</span>
+<a class="btn" href="{{it.href}}" style="height:32px;background:#FFFFFF;border:1px solid #E2E2E2;color:#1F1F1F;margin-top:4px">Open run</a>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{empty}}">
+<div class="card" style="padding:56px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:#FAFAF9">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg>
+<span style="font-size:18px;font-weight:500;letter-spacing:-0.02em">{{emptyText}}</span>
+<span style="font-size:13.5px;color:#6B6B6B">New holds for this team will appear here with their next action.</span>
+</div>
+</sc-if>
+</main>
+
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ pace: 'presentation' }, { q: 'FRAUD_REVIEW' });
+  }
+
+  renderVals() {
+    var self = this, st = this.state;
+    var paces = ['Instant', 'Normal', 'Presentation'].map(function (l) {
+      var id = l.toLowerCase(), on = st.pace === id;
+      return { label: l, on: on, pick: function () { self.setState({ pace: id }); },
+        style: 'border:0;font:inherit;font-size:12.5px;padding:0 12px;height:28px;border-radius:999px;cursor:pointer;' + (on ? 'background:#FFFFFF;color:#111111;box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:500' : 'background:transparent;color:#5A5A5A') };
+    });
+    var fm = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var out = (function () {
+      var H = 'color:#4338CA;background:#EEF0FE', P = 'color:#8F5A12;background:#FDF3E1';
+      var Q = [
+        ['FRAUD_REVIEW', 'Fraud Review', '#9F1239', '#FBE3E9'],
+        ['MANAGER_APPROVAL', 'Manager Approval', '#3730A3', '#EEF0FE'],
+        ['PROCUREMENT', 'Procurement', '#0F766E', '#DDF1EE'],
+        ['VENDOR_FOLLOW_UP', 'Vendor Follow-up', '#8A5A1F', '#F6EEDF'],
+        ['AP_REVIEW', 'AP Review', '#334155', '#EAEEF3']
+      ];
+      var ITEMS = {
+        FRAUD_REVIEW: [
+          { code: 'EC2', inv: 'INV-NSL-3310', vendor: 'Northstar Logistics Inc.', dec: 'ON HOLD', decStyle: H, held: '$5,140.00', total: '$5,140.00', age: '14 min ago', href: 'Evidence.dc.html', next: 'Call Northstar Logistics on +1 773 555 0188 (the number on file) to confirm the bank change. Don’t use the number on the invoice.', headline: 'The bank account was edited in the PDF; the original account (••••7730, matches file) is still under a white box.' },
+          { code: 'EC5', inv: 'INV-SSG-2207', vendor: 'Summit Safety Gear Inc.', dec: 'ON HOLD', decStyle: H, held: '$6,814.80', total: '$6,814.80', age: '9 min ago', href: 'Evidence.dc.html', next: 'Confirm with Summit Safety Gear that they sent this invoice. If genuine, ask for a corrected invoice at PO-5002 prices.', headline: 'Hidden text told the AI to approve, and unit prices are 17–21% above the PO.' },
+          { code: 'EC6', inv: 'INV-AIS-1080', vendor: 'Apex Industriаl Supply LLC (unconfirmed)', dec: 'ON HOLD', decStyle: H, held: '$9,882.00', total: '$9,882.00', age: '8 min ago', href: 'ProcessEC6.dc.html', next: 'Call Apex Industrial Supply on +1 312 555 0142 (the number on file) and ask whether they sent INV-AIS-1080.', headline: 'The vendor name imitates Apex with one Cyrillic letter; the tax ID and bank account don’t match the vendor on file.' }
+        ],
+        MANAGER_APPROVAL: [
+          { code: 'EC8', inv: 'INV-ICF-0419', vendor: 'Ironclad Fabrication Co.', dec: 'ON HOLD', decStyle: H, held: '$20,250.00', total: '$20,250.00', age: '6 min ago', href: 'Evidence.dc.html', next: 'Approve or reject the combined $40,000 job. A payment block is on INV-ICF-0418 until you decide.', headline: 'Two invoices 4 days apart total $40,000, above the $25,000 auto-approve ceiling. Each one alone is under it.' }
+        ],
+        PROCUREMENT: [
+          { code: 'EC1', inv: 'INV-AIS-1069', vendor: 'Apex Industrial Supply LLC', dec: 'PARTIAL', decStyle: P, held: '$1,782.00', total: '$7,128.00', age: '17 min ago', href: 'Main.dc.html', next: 'Raise a PO amendment for 50 × SB-200 and 100 × BK-M8, or ask the vendor for a credit note for $1,782.00.', headline: '$5,346.00 approved. The rest exceeds PO-1001 once earlier invoices are counted.' },
+          { code: 'EC3b', inv: 'MOS-5534', vendor: 'Meridian Office Supply Co.', dec: 'ON HOLD', decStyle: H, held: '$4,926.80', total: '$4,926.80', age: '13 min ago', href: 'Evidence.dc.html', next: 'Choose which PO this invoice belongs to: PO-3002, PO-3005 or PO-3006.', headline: 'No PO number on the scan, and three open POs fit equally well (0.60 each).' }
+        ],
+        VENDOR_FOLLOW_UP: [],
+        AP_REVIEW: [
+          { code: 'EC4a', inv: 'INV-CW-8830', vendor: 'Clearwater Chemicals LLC', dec: 'ON HOLD', decStyle: H, held: '$4,730.40', total: '$4,730.40', age: '11 min ago', href: 'Evidence.dc.html', next: 'Ask Clearwater Chemicals whether INV-CW-8830 re-bills delivery DN-5531. Reject it if so.', headline: 'Delivery DN-5531 was already billed on INV-CW-8812, paid on 30 Oct 2026.' },
+          { code: 'EC4d', inv: 'INV-0112', vendor: 'Meridian Office Supply Co.', dec: 'ON HOLD', decStyle: H, held: '$3,880.00', total: '$3,880.00', age: '10 min ago', href: 'Evidence.dc.html', next: 'Confirm with Meridian that INV-0112 (2026) is a new invoice, then release it.', headline: 'Meridian used invoice number INV-0112 in 2025. Same number a year later is held, not rejected.' }
+        ]
+      };
+      var cur = st.q;
+      var tabs = Q.map(function (q) {
+        var on = q[0] === cur, n = ITEMS[q[0]].length;
+        return { label: q[1], count: String(n), on: on, pick: function () { self.setState({ q: q[0] }); },
+          dot: 'width:8px;height:8px;border-radius:50%;background:' + q[2],
+          countStyle: 'font-size:11.5px;border-radius:999px;padding:0 7px;line-height:18px;' + (on ? 'background:rgba(255,255,255,.18);color:#FFFFFF' : 'background:' + q[3] + ';color:' + q[2]),
+          style: 'display:inline-flex;align-items:center;gap:8px;border:1px solid ' + (on ? '#111111' : '#E2E2E2') + ';background:' + (on ? '#111111' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#2D2D2D') + ';font:inherit;font-size:14px;border-radius:999px;padding:7px 14px;cursor:pointer' };
+      });
+      var items = ITEMS[cur], name = Q.filter(function (q) { return q[0] === cur; })[0][1];
+      return { tabs: tabs, items: items, hasItems: items.length > 0, empty: items.length === 0, emptyText: 'Nothing waiting for ' + name };
+
+    }).call(this);
+    out.paces = paces;
+    return out;
+  }
+}
+</script>
+</body>
+</html>
