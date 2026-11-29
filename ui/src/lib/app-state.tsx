@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api } from "../api/client";
 import type { AppConfig, RuleInfo, Sample } from "../api/types";
 
@@ -52,6 +52,20 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       .catch(() => alive && setOnline(false));
     return () => { alive = false; };
   }, [attempt]);
+
+  // Keep checking the backend so a server that stops mid-demo shows the banner, and the app
+  // reconnects (and refreshes every page's data) as soon as it is back.
+  const onlineRef = useRef(online);
+  onlineRef.current = online;
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      api.health()
+        .then(() => { if (onlineRef.current === false) { setAttempt((a) => a + 1); setVersion((v) => v + 1); } })
+        .catch(() => setOnline(false));
+    }, 10_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const setPace = useCallback((p: Pace) => { setPaceState(p); localStorage.setItem("ia.pace", JSON.stringify(p)); }, []);
   const setReplay = useCallback((v: boolean) => { setReplayState(v); localStorage.setItem("ia.replay", JSON.stringify(v)); }, []);

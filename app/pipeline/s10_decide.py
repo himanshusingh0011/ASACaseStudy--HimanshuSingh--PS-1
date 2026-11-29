@@ -54,7 +54,15 @@ def next_action(f: Finding | None, ctx: RunContext, decision: str) -> str:
     if r == "R02":
         return "No action: this exact file was already processed."
     if r == "R01":
-        return "Ask the vendor to resend the invoice as a normal, unprotected PDF."
+        # S1's message already says what to ask for (a PDF, an unlocked copy, a fresh copy); reuse it.
+        if "Ask " in f.message:
+            return f.message[f.message.index("Ask "):]
+        if "pages" in e:
+            return ("Check whether the file holds several invoices or backup documents; upload each invoice "
+                    "on its own, or ask the vendor to send them separately.")
+        if "size_mb" in e:
+            return "Ask the vendor for a smaller file: one invoice per PDF."
+        return "Ask the vendor to resend the invoice as a PDF."
     if r in ("R13", "R11", "R12", "SYS"):
         return "Open the PDF and check the flagged values by eye, then key or confirm them."
     if r == "R03":
@@ -131,7 +139,8 @@ def run(ctx: RunContext) -> tuple[list[Finding], dict]:
         owner_finding = next(f for f in holds if f.queue == owner) if any(f.queue == owner for f in holds) else holds[0]
         held = total or 0.0
         n = len(holds)
-        headline = (f"Hold {who} ({money(total)}) for {QUEUE_LABEL[owner]}: "
+        amount = f" ({money(total)})" if total is not None else ""   # no amount when nothing was read
+        headline = (f"Hold {who}{amount} for {QUEUE_LABEL[owner]}: "
                     f"{owner_finding.message}" + (f" (+{n - 1} more issue{'s' if n > 2 else ''})" if n > 1 else ""))
     elif partials:
         held = round(min(ctx.held.get("amount", 0.0), total or 0.0), 2)

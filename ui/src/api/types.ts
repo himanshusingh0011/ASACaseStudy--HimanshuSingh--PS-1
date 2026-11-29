@@ -198,7 +198,7 @@ export interface AppConfig {
   extraction_mode: string;
   providers: { gemini: boolean; groq: boolean };
   company: string | null;
-  policies: { overbilling: string; po_inference: string; auto_approve_ceiling: number; price_tolerance: number };
+  policies: { overbilling: string; po_inference: string; auto_approve_ceiling: number; price_tolerance: number; max_upload_mb: number; max_pages: number };
   stages: Record<string, string>;
 }
 

@@ -87,7 +87,9 @@ def create_app(settings: Settings | None = None, db_path: str | Path | None = No
                 "policies": {"overbilling": r["amounts"]["overbilling"],
                              "po_inference": r["po_match"]["inference"],
                              "auto_approve_ceiling": r["amounts"]["auto_approve_ceiling"],
-                             "price_tolerance": r["po_match"]["price_tolerance"]},
+                             "price_tolerance": r["po_match"]["price_tolerance"],
+                             "max_upload_mb": r["ingest"]["max_upload_mb"],
+                             "max_pages": r["ingest"]["max_pages"]},
                 "stages": STAGES}
 
     @app.get("/api/rules")
@@ -310,12 +312,20 @@ class _SpaFiles(StaticFiles):
     """Serve the UI; any unknown path that is not an API call gets index.html (client-side routes like /runs/abc)."""
 
     async def get_response(self, path, scope):
+        url_path = path.replace("\\", "/")             # Starlette gives an OS path (backslashes on Windows)
         try:
-            return await super().get_response(path, scope)
+            response = await super().get_response(path, scope)
         except StarletteHTTPException as exc:
-            if exc.status_code != 404 or path.startswith("api"):
-                raise
-            return await super().get_response("index.html", scope)
+            if exc.status_code != 404 or url_path.startswith(("api", "assets/")):
+                raise                                  # a missing asset is a real 404, not the page
+            response = await super().get_response("index.html", scope)
+        # Built assets have a content hash in their name, so they can be kept forever. The page that
+        # points at them must be re-checked every time, or a browser keeps running an old build.
+        if url_path.startswith("assets/") and response.status_code == 200:
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        else:
+            response.headers["Cache-Control"] = "no-cache"
+        return response
 
 
 def __getattr__(name: str):

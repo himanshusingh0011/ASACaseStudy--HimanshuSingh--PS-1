@@ -5,7 +5,8 @@ import { api } from "../api/client";
 import { useApp, useFetch } from "../lib/app-state";
 import { decisionPill, DECISION, money } from "../lib/format";
 
-const MAX_MB = 20;
+// Fallback until /api/config arrives; the real limit is ingest.max_upload_mb in config/rules.yaml.
+const DEFAULT_MAX_MB = 10;
 
 export function ReplaySwitch() {
   const { replay, setReplay } = useApp();
@@ -24,7 +25,8 @@ export function ReplaySwitch() {
 }
 
 export function ProcessPage() {
-  const { replay, setPickerOpen } = useApp();
+  const { replay, setPickerOpen, config } = useApp();
+  const MAX_MB = config?.policies.max_upload_mb ?? DEFAULT_MAX_MB;
   const navigate = useNavigate();
   const input = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);

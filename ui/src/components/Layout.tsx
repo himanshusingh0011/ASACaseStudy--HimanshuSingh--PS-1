@@ -162,7 +162,12 @@ function OfflineBanner() {
   return (
     <div role="alert" style={{ margin: "16px 24px 0", display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 12, background: "#FDECE4", color: "#8A2D08", fontSize: 13.5 }}>
       <WifiOff size={16} strokeWidth={1.8} />
-      <span style={{ flex: 1 }}><b style={{ fontWeight: 600 }}>The backend can’t be reached.</b> Start it with <span className="mono">python -m uvicorn app.api.main:app --port 8000</span>, then retry.</span>
+      <span style={{ flex: 1 }}>
+        <b style={{ fontWeight: 600 }}>The backend can’t be reached.</b> Reconnecting on its own every 10 seconds.{" "}
+        {/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+          ? <>Start it with <span className="mono">python -m uvicorn app.api.main:app --port 8000</span>.</>
+          : "A free host can take up to a minute to wake after being idle."}
+      </span>
       <button type="button" className="btn btn-light" style={{ height: 30 }} onClick={retry}>Retry</button>
     </div>
   );

@@ -147,3 +147,25 @@ def test_per_run_mode_switch(client):
     result = wait(client, run_id)
     assert "R12" in result["decision"]["rules_fired"] and result["decision"]["approved_amount"] == 2851.20
     assert result["extraction_meta"]["source"] == "replay:simulated"
+
+
+def test_a_text_file_renamed_pdf_is_held_with_a_clear_ask(client):
+    """Gets past the browser's checks (name ends in .pdf); S1 must catch it from the bytes."""
+    start = client.post("/api/runs", files={"file": ("renamed.pdf", b"Invoice 123 total 500", "application/pdf")})
+    res = wait(client, start.json()["run_id"])
+    d = res["decision"]
+    assert d["decision"] == "ON_HOLD" and d["owner_queue"] == "AP_REVIEW" and d["rules_fired"] == ["R01"]
+    assert "n/a" not in d["headline"]                       # no amount when nothing was read
+    assert d["next_action"] == "Ask the vendor for the invoice as a PDF."
+    assert client.get("/api/config").json()["policies"]["max_upload_mb"] > 0   # the UI's upload limit
+
+
+def test_the_ui_page_is_never_cached_but_its_assets_are(client):
+    from app.api.main import UI_DIST
+    if not (UI_DIST / "index.html").exists():
+        pytest.skip("UI not built")
+    page = client.get("/runs/anything")                     # a client-side route gets the page
+    assert page.status_code == 200 and page.headers["cache-control"] == "no-cache"
+    asset = next((UI_DIST / "assets").glob("*.js")).name
+    assert "immutable" in client.get(f"/assets/{asset}").headers["cache-control"]
+    assert client.get("/assets/missing.js").status_code == 404
