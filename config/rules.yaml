@@ -28,6 +28,8 @@ company:                     # assumption A1: one buyer, one currency
 grounding:                   # S4
   min_confidence: 0.80       # R11: below this a critical field needs an independent confirmation
   ocr_dpi: 200
+  ocr_det_max_side: 1024     # text detection runs on the page scaled to this longest side (px); reading
+                             # still uses the full-size crops. Keeps OCR under ~350 MB (default was ~870)
   ocr_fuzzy_min: 90          # OCR text: approximate match allowed for names (never for bank / tax IDs)
 
 consistency:                 # S5

@@ -65,7 +65,7 @@ def build_page_text(ctx: RunContext) -> tuple[PageText, dict]:
                 segs.append(Segment(p.number, s.text, s.bbox, "pdf ocr layer"))
     scanned = [p.number for p in ctx.pages if p.kind == "scanned"]
     ocr_segs, info = ocr.ocr_pages(ctx.doc, scanned, ctx.sha256, ctx.settings.ocr_cache_dir,
-                                   cfg.get("ocr_dpi", 200))
+                                   cfg.get("ocr_dpi", 200), cfg.get("ocr_det_max_side"))
     segs.extend(ocr_segs)
     # reading order: page, then line (rounded vertical centre), then left to right
     segs.sort(key=lambda s: (s.page, round((s.bbox[1] + s.bbox[3]) / 2 / 4), s.bbox[0]))
