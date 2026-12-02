@@ -63,6 +63,17 @@ While editing the UI, run `npm run dev` in `ui/` instead (http://localhost:5173,
 
 Demo pace (top right) slows the stage ticks for a recording without changing results.
 
+### Deploy (one Docker container)
+
+The [Dockerfile](Dockerfile) builds the UI and runs the API on port 7860, so it runs as a Hugging Face Space (Docker, free CPU) or on any host that takes a Dockerfile. Test it locally first:
+
+```powershell
+docker build -t invoice-agent .
+docker run --rm -p 7860:7860 -e GEMINI_API_KEY invoice-agent      # http://localhost:7860, key passed from your shell
+```
+
+To a Hugging Face Space: `hf auth login` once, then `.venv\Scripts\python scripts\deploy_space.py <user>/invoice-agent`. The script uploads only the files git tracks (never `.env`); add `GEMINI_API_KEY` as a secret in the Space's settings. History resets when the Space restarts; without a key, or when the free quota runs out, runs fall back to the offline answers.
+
 The API keeps history in `data/runtime/invoices.db`. Runs go through the same pipeline as the CLI, in background threads; history checks and writes (S7–S11) are serialised so two invoices can never use the same PO balance.
 
 Without `--db`, every command starts from the seed history in memory, so results are reproducible. Policies are switches in [config/rules.yaml](config/rules.yaml): over-billing (`partial` / `hold_all` / `reject_and_request_new_invoice`), strict PO inference, the approval ceiling, tolerances.

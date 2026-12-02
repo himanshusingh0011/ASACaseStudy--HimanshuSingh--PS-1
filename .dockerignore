@@ -1,0 +1,13 @@
+# Never in the image: secrets, local history, build output (rebuilt inside), caches.
+.env
+.env.*
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+data/runtime
+ui/node_modules
+ui/dist
+ui/tsconfig.tsbuildinfo
+*.zip
