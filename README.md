@@ -65,14 +65,22 @@ Demo pace (top right) slows the stage ticks for a recording without changing res
 
 ### Deploy (one Docker container)
 
-The [Dockerfile](Dockerfile) builds the UI and runs the API on port 7860, so it runs as a Hugging Face Space (Docker, free CPU) or on any host that takes a Dockerfile. Test it locally first:
+**Live:** https://asacasestudy-himanshusingh-ps-1-onrender.onrender.com (Render free plan; asleep after 15 minutes idle, about a minute to wake).
+
+The [Dockerfile](Dockerfile) builds the UI and runs the API on the port the host gives in `PORT` (7860 by default), so it runs on any host that takes a Dockerfile. Test it locally first:
 
 ```powershell
 docker build -t invoice-agent .
 docker run --rm -p 7860:7860 -e GEMINI_API_KEY invoice-agent      # http://localhost:7860, key passed from your shell
 ```
 
-To a Hugging Face Space: `hf auth login` once, then `.venv\Scripts\python scripts\deploy_space.py <user>/invoice-agent`. The script uploads only the files git tracks (never `.env`); add `GEMINI_API_KEY` as a secret in the Space's settings. History resets when the Space restarts; without a key, or when the free quota runs out, runs fall back to the offline answers.
+On Render (free, no card): New → Web Service → this GitHub repo. Language **Docker**, instance type **Free**, environment variable `GEMINI_API_KEY`, health check path `/api/health`. Each push to `main` redeploys.
+
+- **Region: Oregon (US West).** Gemini refused calls from Render's Singapore servers ("User location is not supported"), and a service's region can't be changed later.
+- **Memory:** the free plan has 512 MB and 0.1 CPU. OCR on a scanned page peaked near 870 MB and restarted the server, so text detection now runs on the page scaled to 1024 px (`ocr_det_max_side` in [config/rules.yaml](config/rules.yaml)) while each line is still read at full size: about 345 MB, same results. The image sets `OCR_THREADS=1`. Scanned invoices take about 20 s there (4 s on a laptop); all 25 test invoices match.
+- History and cached answers reset on every deploy and every wake. Without a key, or when the free quota runs out, the 25 test invoices fall back to the offline answers and unknown files are held for a person.
+
+[scripts/deploy_space.py](scripts/deploy_space.py) uploads the same files to a Hugging Face Docker Space, but Hugging Face now requires a PRO subscription for Docker Spaces on its free CPU.
 
 The API keeps history in `data/runtime/invoices.db`. Runs go through the same pipeline as the CLI, in background threads; history checks and writes (S7–S11) are serialised so two invoices can never use the same PO balance.
 
